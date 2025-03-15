@@ -34,7 +34,14 @@ For Linux platform, may need to turn off `Enable Bypass Window Manager` option f
 ### Q: How to display overlay in VR?
 TinyPedal does not natively support displaying overlay in VR.
 
-However there are some VR programs capable of projecting application windows into VR. One of the known program is `CrewChief`.
+However there are some VR programs capable of projecting application windows into VR. Some known third party programs include `CrewChief`, `OpenKneeboard`, etc.
+
+### Q: VR Compatibility is enabled but overlay doesn't appear in VR?
+`VR Compatibility` option does not by itself support to show overlay in VR.
+
+You will still need a third party program (such as `OpenKneeboard`) to project overlay windows (widgets) into VR, as mentioned earlier.
+
+`VR Compatibility` option simply enables the ability for those third party programs to discover and project overlay windows into VR. If `VR Compatibility` option is disabled, then those third party programs may not be able to detect overlay windows, hence this option is provided.
 
 ### Q: Track map is not shown in Track map Widget or Navigation Widget?
 Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap to be done first in order to generate map. And map recording function is handled by Mapping Module, make sure it is enabled.
