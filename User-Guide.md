@@ -429,6 +429,8 @@ Enable grid-snap effect while moving widget for easy alignment and repositioning
     vr_compatibility
 Enable widget visibility as windows on taskbar in order to be used in VR via APPs such as `OpenKneeboard`. Non-VR user should not enable this option.
 
+Note, you will still need a third party program (such as `OpenKneeboard`) to project overlay windows (widgets) into VR.
+
 [**`Back to Top`**](#)
 
 
