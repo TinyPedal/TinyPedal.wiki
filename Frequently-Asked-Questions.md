@@ -74,6 +74,9 @@ Currently the game API does not provide separate compound info for tyres on the 
 ### Q: Why some telemetry data is not displayed (or returns 0) from some vehicles?
 Some vehicles (such as DLC) have certain telemetry data disabled from game API outputs for various reasons, which is not available for displaying.
 
+### Q: Why battery usage info is not available from some hybrid or electric vehicles in RF2?
+There are some hybrid and electric vehicles in `RF2` that are not based on the new electric motor and battery charge system, thus no battery usage info available from them.
+
 ### Q: Why some data is not correctly updated or synchronized while in multi-player session?
 Due to limitation from game's API, some multi-player session data, such as `weather forecast` and `track clock time scale`, currently cannot be synchronized with game server, which is why they cannot be displayed correctly.
 
