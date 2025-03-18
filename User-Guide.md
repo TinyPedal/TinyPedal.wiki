@@ -469,8 +469,8 @@ Set character encoding for displaying text in correct encoding. Available encodi
 [**`Back to Top`**](#)
 
 
-## Units and symbols
-**Units and symbols options can be accessed from `Config` menu in main window.**
+## Units
+**Units options can be accessed from `Config` menu in main window.**
 
     distance_unit
 2 unit types are available: `Meter`, `Feet`.
@@ -563,7 +563,7 @@ Enable `Manually Select Pace Notes File` check box to disable auto-file-name mat
 
 On the left side is calculation panel, which handles `fuel` and `virtual energy` usage calculation and results display.
 
-Fuel value and unit symbol depend on `Fuel Unit` setting from [Units And Symbols](#units-and-symbols) config dialog, `L` = liter, `gal` = gallon. Virtual energy unit is `%` = percentage. Note, after changed `Fuel Unit` setting, it is required to close and reopen `Fuel calculator` in order to update units info for calculation.
+Fuel value and unit symbol depend on `Fuel Unit` setting from [Units](#units) config dialog, `L` = liter, `gal` = gallon. Virtual energy unit is `%` = percentage. Note, after changed `Fuel Unit` setting, it is required to close and reopen `Fuel calculator` in order to update units info for calculation.
 
 On the right side is fuel consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `virtual energy consumption`, `battery drain`, `battery regen`, `tank capacity` data from [Consumption History](#consumption-history) data.
 Invalid lap time or consumption data is highlighted in red.
@@ -655,11 +655,11 @@ To reset personal best lap time to default, right-click on personal best lap tim
 
 `PB` column is personal best lap time. This value can be reset via right-click menu.
 
-`Km` column is total driven distance in kilometers. Note, `odometer_unit` setting from [Units And Symbols](#units-and-symbols) affects how this column is displayed.
+`Km` column is total driven distance in kilometers. Note, `odometer_unit` setting from [Units](#units) affects how this column is displayed.
 
 `Hours` column is total time spent in driving (only counts when vehicle speed higher than 1 m/s).
 
-`Liter` column is total fuel consumed. Note, `fuel_unit` setting from [Units And Symbols](#units-and-symbols) affects how this column is displayed.
+`Liter` column is total fuel consumed. Note, `fuel_unit` setting from [Units](#units) affects how this column is displayed.
 
 `Valid` column is total valid laps completed.
 
@@ -1006,6 +1006,9 @@ Set minimum recording distance (in meters) between each delta sample. Default va
     module_hybrid
 Enable hybrid module.
 
+    minimum_delta_distance
+Set minimum recording distance (in meters) between each delta sample. Default value is `5` meters. Lower value may result more samples recorded and bigger file size; higher value may result less samples recorded and inaccuracy. Recommended value range in `5` to `10` meters.
+
 [**`Back to Top`**](#)
 
 
@@ -1142,6 +1145,8 @@ Each widget can be configured by accessing `Config` button from `Widget` tab in 
 ## Battery
 **This widget displays battery usage info.**
 
+Note, there are some electric vehicles in `RF2` that are not based on the new electric motor and battery charge system, which there is no battery usage info available.
+
     show_battery_charge
 Show percentage available battery charge.
 
@@ -1150,6 +1155,13 @@ Show percentage battery charge drained in current lap.
 
     show_battery_regen
 Show percentage battery charge regenerated in current lap.
+
+    show_estimated_net_change
+Show estimated battery charge net change from current lap. Positive value indicates net gain (regen higher than drain); negative indicates net loss (drain higher than regen).
+
+Total net change reading is more accurate for vehicles that constantly consume battery charge, such as `FE` or `Hypercar` class. It is less useful for vehicles that only utilize electric motor for a short duration, such as `P2P`.
+
+Note, at least one full lap (excludes pit-out or first lap) is required to generate estimated net change data.
 
     show_activation_timer
 Show electric boost motor activation timer.
@@ -1227,6 +1239,8 @@ Set percentage threshold for counting wheel lock duration under braking. `0.3` m
 ## Brake temperature
 **This widget displays brake temperature info.**
 
+Note, if temperature drops below `-100` degrees Celsius, temperature readings will be replaced by unavailable sign as `-`. This usually indicates brake failure, or brake is not available on one of the wheels.
+
     layout
 2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
 
@@ -1276,8 +1290,8 @@ For example, if `brake thickness` is `40`mm, and `failure thickness` is `25`mm, 
 Since brake failure thickness threshold data is not available from game API, it may require testing to find out, and may vary from vehicle to vehicle. Front brake failure thickness threshold can be different from rear brake. Thickness threshold value should not exceed brake maximum thickness, otherwise brake wear readings will not be displayed correctly.
 
 Some reference brake failure thickness threshold:
-Hypercar and P2 classes in `LMU` usually have `25`mm brake failure threshold.
-GTE and LMGT3 class in `LMU` usually has `30`mm brake failure threshold.
+`Hypercar` and `P2` classes in `LMU` usually have `25`mm brake failure threshold.
+`GTE` and `LMGT3` class in `LMU` usually has `30`mm brake failure threshold.
 
     show_remaining
 Show total remaining brake in percentage that changes color according to wear.
@@ -1813,6 +1827,10 @@ Set reference circle line width in pixels.
 
 ## Fuel
 **This widget displays fuel usage info.**
+
+Note, for non-hybrid pure electric vehicle, this widget will show `battery charge` usage (in percentage) info instead. Since multiple different electric systems exist in `RF2`, there is no reliable way to distinguish pure electric vehicles from fuel or hybrid vehicles, it is important to make sure `fuel_unit` option in [Units](#units) setting is set to `Liter` in order to correctly display battery charge usage in `percentage` for pure electric vehicles.
+
+---
 
 Differences between `relative` and `absolute` refueling:
 
@@ -3106,6 +3124,8 @@ Set draw order of plot lines.
 ## Tyre carcass temperature
 **This widget displays tyre carcass temperature info.**
 
+Note, if temperature drops below `-100` degrees Celsius, temperature readings will be replaced by unavailable sign as `-`.
+
     enable_heatmap_auto_matching
 Enable automatically heatmap style matching for specific tyre compounds defined in `compounds.json` preset. This option applies matching heatmap style to front and rear tyre compounds separately.
 
@@ -3137,6 +3157,8 @@ Show tyre compound symbols (front and rear) that matches specific tyre compounds
 
 ## Tyre inner layer
 **This widget displays tyre inner layer temperature info.**
+
+Note, if temperature drops below `-100` degrees Celsius, temperature readings will be replaced by unavailable sign as `-`.
 
     enable_heatmap_auto_matching
 Enable automatically heatmap style matching for specific tyre compounds defined in `compounds.json` preset. This option applies matching heatmap style to front and rear tyre compounds separately.
@@ -3181,6 +3203,8 @@ Show percentage ratio of tyre load between each and total tyre load. Set `false`
 
 ## Tyre temperature
 **This widget displays tyre surface temperature info.**
+
+Note, if temperature drops below `-100` degrees Celsius, temperature readings will be replaced by unavailable sign as `-`.
 
     enable_heatmap_auto_matching
 Enable automatically heatmap style matching for specific tyre compounds defined in `compounds.json` preset. This option applies matching heatmap style to front and rear tyre compounds separately.
@@ -3251,6 +3275,8 @@ Set warning threshold for estimated tyre lifespan in minutes. Default is `5` lap
 **This widget displays virtual energy usage info.**
 
 Note, most options are inherited from [Fuel](#fuel) widget, with some additions noted below.
+
+Virtual energy is not `real energy`, and different from `battery charge`. For battery charge usage info, see [Battery](#battery) widget.
 
     show_absolute_refilling
 Show absolute refilling value instead of relative refilling when enabled. Note, `+` or `-` sign is not displayed with absolute refilling.
