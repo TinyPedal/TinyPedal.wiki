@@ -4,10 +4,12 @@ TinyPedal offers a wide range of customization options for `widget` and `module`
 
 # Global user configuration
 TinyPedal stores global user configuration in `config.json` file, which is used for none-preset specific options.
+
 * For Windows, `config.json` is stored under `username\AppData\Roaming\TinyPedal` folder.
 * For Linux, `config.json` is stored under `home/username/.config/TinyPedal` folder.
 
-Available settings:  
+Available settings:
+
 * `Application`, can be accessed from `Config` menu in main window, see [Application](#application) section for details.
 * `Compatibility`, can be accessed from `Config` menu in main window, see [Compatibility](#compatibility) section for details.
 * `User path`, can be accessed from `Config` menu in main window, see [User Path](#user-path) section for details.
@@ -23,6 +25,14 @@ All user preset files, by default, are located in `TinyPedal\settings` folder. T
 
 `Right-Click` on a preset name in `Preset` tab opens up a context menu that provides additional preset file management options:
 
+* Lock Preset  
+    Lock selected preset, which prevents any changes that made through TinyPedal from saving to locked preset file. APP `version` tag will be attached to the preset that is locked with.
+
+    Note, this feature does not prevent user from modifying or deleting locked preset file by other means. Locked preset file info is stored in `config.lock` file in [Global User Configuration](#global-user-configuration) folder.
+
+* Unlock Preset  
+    Unlock selected preset.
+
 * Set primary for *  
     Add `primary sim` tag to selected preset, which will be auto loaded by `Auto load preset` system. Note, a single preset can have tags from multiple games.
 
@@ -33,10 +43,10 @@ All user preset files, by default, are located in `TinyPedal\settings` folder. T
     Duplicate selected preset with a new name.
 
 * Rename  
-    Rename selected preset with a new name.
+    Rename selected preset with a new name. This option is not available for locked preset.
 
 * Delete  
-    Delete selected preset with confirmation.
+    Delete selected preset with confirmation. This option is not available for locked preset.
 
 [**`Back to Top`**](#)
 
@@ -118,7 +128,7 @@ TinyPedal generates and saves user session data in specific folders defined in `
 
 
 ## Driver stats
-Driver stats data is stored as `JSON` format (.stats extension) under `global user configuration` folder. Driver stats can be viewed with [Driver Stats Viewer](#driver-stats-viewer) from `Tools` menu in main window.
+Driver stats data is stored as `JSON` format (.stats extension) under [Global User Configuration](#global-user-configuration) folder. Driver stats can be viewed with [Driver Stats Viewer](#driver-stats-viewer) from `Tools` menu in main window.
 
 Data recording is handled by [Stats Module](#stats-module).
 
@@ -2327,10 +2337,19 @@ Fade out radar edge.
 Set fade in/out radius relative to radar radius, value range in `0.0` to `1.0`.
 
     show_overlap_indicator
-Show overlap indicator when there is nearby side by side vehicle.
+Show overlap indicator when there are nearby side by side vehicles. This option shows `boundary style` indicator if `show_overlap_indicator_in_cone_style` option is disabled.
 
-    overlap_detection_range_multiplier
-Set overlap detection range multiplier that scales with vehicle width.
+    show_overlap_indicator_in_cone_style
+Show overlap indicator in `cone style` instead of `boundary style`.
+
+    overlap_cone_angle
+Set cone display angle in degrees. This option does not affect overlap detection range. Default is `120` degrees.
+
+    overlap_nearby_range_multiplier
+Set nearby vehicle overlap detection range multiplier that scales with vehicle width. A value of `5` would result a 5-vehicle-wide detection range. Default is `5` vehicle-wide.
+
+    overlap_critical_range_multiplier
+Set nearby vehicle critical overlap detection range multiplier that scales with vehicle width. Default is `1` vehicle-wide.
 
     indicator_size_multiplier
 Set indicator size multiplier that scales with vehicle width.
@@ -2346,6 +2365,9 @@ Set center mark size by radius(unit meter).
 
     center_mark_width
 Set center mark line width in pixels.
+
+    show_angle_mark
+Show angle mark (fixed 45 degrees) on radar.
 
     show_distance_circle
 Show distance circle line on radar for distance reference.
@@ -2407,6 +2429,12 @@ Set font color for lap difference. Note, `font_color_laps_ahead` and `font_color
     show_position
 Show overall position standings.
 
+    show_position_change
+Show overall driver position change relative to overall qualification position.
+
+    show_position_change_in_class
+Show driver position change in class instead of overall. This option is enabled by default.
+
     show_driver_name
 Show driver name.
 
@@ -2451,6 +2479,9 @@ Show plus or minus sign for time gap. `-` sign indicates opponent's relative pos
 
     time_gap_width
 Set time gap display width, value is in chars, 5 = 5 chars wide.
+
+    time_gap_align_center
+Align time gap in the center when enabled. Default is right alignment when disabled.
 
     show_highlighted_nearest_time_gap
 Show highlighted color on opponents within nearest time gap threshold.
@@ -2669,6 +2700,9 @@ Set ride height offset for bottoming indicator. Value in millimeters, but withou
 
 Note, most options are inherited from [Relative](#relative) and [Standings](#standings) widgets, with some additions noted below.
 
+    time_interval_align_center
+Align time interval in the center when enabled. Default is right alignment when disabled.
+
     *_color_time_interval_ahead, *_color_time_interval_behind
 Set custom time interval color of opponent ahead and behind.
 
@@ -2807,6 +2841,17 @@ Show driver's last lap time or pit timer if available. If `show_best_laptime` is
 
     show_best_laptime
 Show driver's session best lap time.
+
+    show_delta_laptime
+Show lap time difference (delta) between player and opponents from most recent laps (up to 5 recent lap time records). The default layout order shows delta lap time records from right side column (most recent lap) to left.
+
+A green color (default) delta indicates that player's recent lap time is faster than opponent, while orange color delta indicates the opposite.
+
+    show_inverted_delta_laptime_layout
+Enable this option to invert layout order for delta lap time records.
+
+    number_of_delta_laptime
+Set number of delta lap time records to display. Minimum number is limited to `2`, maximum is limited to `5`.
 
 [**`Back to Top`**](#)
 
