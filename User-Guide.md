@@ -15,6 +15,12 @@ Available settings:
 * `User path`, can be accessed from `Config` menu in main window, see [User Path](#user-path) section for details.
 * `Auto load preset`, can be accessed from `Preset` tab in main window, see [Preset Management](#preset-management) section for details.
 
+Reload or Restart:
+
+* To reload all presets, select `Reload` from `Overlay` menu in main window.
+* To restart game API, select `Restart API` from `Overlay` menu in main window.
+* To restart TinyPedal, select `Restart TinyPedal` from `Window` menu in main window.
+
 [**`Back to Top`**](#)
 
 
@@ -122,7 +128,7 @@ Heatmap preset can be customized by accessing `Heatmap editor` from `Tools` menu
 
 
 # User files
-TinyPedal generates and saves user session data in specific folders defined in `User path`. Session data can be reset by accessing `Reset data` submenu from `Overlay` menu in main window; or, delete data file from corresponding folder.
+TinyPedal generates and saves user session data in specific folders defined in `User path`. Session data can be reset by accessing `Reset data` menu from `Overlay` menu in main window; or, delete data file from corresponding folder.
 
 [**`Back to Top`**](#)
 
@@ -239,7 +245,7 @@ Set logging output level. Supported values are:
 
 Log location:
   * On windows, `tinypedal.log` is located under `username\AppData\Roaming\TinyPedal` folder.
-  * On linux, `tinypedal.log` is located under `home/username/.config/TinyPedal` folder.
+  * On Linux, `tinypedal.log` is located under `home/username/.config/TinyPedal` folder.
 
 Default logging output level is set on `1` if argument is not set.
 
@@ -251,6 +257,9 @@ Set running mode. `0` allows running multiple instances (copies) of TinyPedal. `
 To run multiple copies of TinyPedal at same time: `python .\run.py -s 0` or `.\tinypedal.exe --single-instance 0`
 
 Single instance mode saves `pid.log` file in the same folder as `tinypedal.log`, which is used for instance identification.
+
+    -p, --pyside
+Set PySide (Qt for Python) module version. Set `2` for PySide2 (default). Set `6` for PySide6. Currently, this option is only available while `running from source`, and mainly for testing purpose or used on platform where PySide2 is no longer available.
 
 [**`Back to Top`**](#)
 
@@ -333,8 +342,14 @@ Remember main window last position.
     remember_size
 Remember main window last size.
 
-    show_confirmation_for_batch_toggle
-Show confirmation dialog for enabling or disabling all widgets or modules. This option is enabled by default.
+    enable_high_dpi_scaling
+Enable window dialog and overlay widget auto-scaling under high DPI screen resolution. This option requires restarting TinyPedal to take effect. This option is disabled by default.
+
+High DPI scaling mode can be quickly toggled via `Scale` button on main window status bar.
+
+On Windows, scaling is determined by percentage value set in `Display` > `Scale and Layout` setting. For example, `200%` scale in windows setting will double the size of main window dialog and also every widget.
+
+On Linux, DPI scaling may already be forced `ON` in some system, which this option may not have effect.
 
     enable_auto_load_preset
 Enable `Auto load preset` system to allow auto loading user-defined game-specific preset depends on active game (currently supports `RF2` and `LMU`).
@@ -342,6 +357,9 @@ Enable `Auto load preset` system to allow auto loading user-defined game-specifi
 Auto loading preset is triggered when a new or different game is started and active. Auto loading will only trigger once per game change. A preset must be tagged as `primary` for specific game before it can be auto loaded. See [Preset Management](#preset-management) section for details.
 
 This option is disabled by default.
+
+    show_confirmation_for_batch_toggle
+Show confirmation dialog for enabling or disabling all widgets or modules. This option is enabled by default.
 
     grid_move_size
 Set grid size for grid move, value in pixel. Default is `8` pixel. Minimum value is limited to `1`.
@@ -358,6 +376,11 @@ Define main window position on screen in pixels. Those values will be auto updat
     window_width, window_height
 Define main window size on screen in pixels. Those values will be auto updated and saved while `remember_size` option is enabled.
 
+    window_color_theme
+Set color theme for main window and dialog. Default theme is `Dark`. This option does not affect overlay widget.
+
+Color theme can be quickly toggled via `UI` button on main window status bar.
+
 [**`Back to Top`**](#)
 
 
@@ -365,13 +388,16 @@ Define main window size on screen in pixels. Those values will be auto updated a
 **Compatibility options can be accessed from `Config` menu in main window.**
 
     enable_bypass_window_manager
-Set `true` to bypass window manager on X11 system, such as linux. This option does not affect windows system. This option is enabled by default on linux. Note, while this option is enabled, OBS may not be able to capture overlay widgets in streaming on linux.
+Set `true` to bypass window manager on Linux. This option does not affect windows system. This option is enabled by default on Linux. Note, while this option is enabled, OBS may not be able to capture overlay widgets in streaming on Linux.
 
     enable_translucent_background
 Set `false` to disable translucent background.
 
     enable_window_position_correction
 Set `true` to enable main application window position correction, which is used to correct window-off-screen issue with multi-screen. This option is enabled by default.
+
+    enable_x11_platform_plugin_override
+Set Qt platform plugin type to `X11` via environment variable on Linux. This option may help work around some issues with overlay dragging and position on `Wayland`. This option requires restarting TinyPedal to take effect. This option is enabled by default on Linux.
 
     global_bkg_color
 Sets global background color for all widgets.
@@ -412,7 +438,7 @@ To share user path across multiple copies of TinyPedal, user must set path to pl
         pacenotes/
         tracknotes/
 
-* On linux, all user paths are set outside TinyPedal root folder as absolute paths:
+* On Linux, all user paths are set outside TinyPedal root folder as absolute paths:
 
         home/username/.config/TinyPedal/brandlogo/
         home/username/.config/TinyPedal/settings/
@@ -462,7 +488,7 @@ Set access mode for API. Mode value `0` uses copy access and additional data che
 Set process ID string for accessing API from server. Currently this option is only relevant to `RF2`.
 
     enable_active_state_override
-Set `true` to enable `active state` manual override. While enabled, `state overriding` notification will be shown on API status bar from main window.
+Set `true` to enable `active state` manual override. While enabled, `overriding` notification will be shown on API status bar from main window.
 
     active_state
 This option overrides local player on-track status check, and updates or stops overlay and data processing accordingly. Set `true` to activate state. Set `false` to deactivate state. This option works only when `enable_active_state_override` enabled.
@@ -761,7 +787,7 @@ Brake editor is used for editing [Brakes Preset](#brakes-preset). Note, any chan
 
 `Brake name` column is full vehicle class name plus brake name that must match in-game vehicle.
 
-`Failure Thickness (mm)` column is millimeter thickness threshold at brake failure and affects brake wear calculation. See [Brake Wear](#brake-wear) widget for details.
+`Failure (mm)` column is millimeter thickness threshold at brake failure and affects brake wear calculation. See [Brake Wear](#brake-wear) widget for details.
 
 `Heatmap name` column is heatmap style name selector. Click on heatmap selector to open drop down list and select a heatmap style.
 
@@ -805,15 +831,15 @@ To reset all tyre compounds setting to default, click `Reset` button; or manuall
 
 Heatmap editor is used for editing [Heatmap Preset](#heatmap-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
 
-Each row represents a target temperature and corresponding color. First column is temperature degree value in `Celsius`. Second column is corresponding color (HEX code). Double-click on color to open color dialog.
+Each row represents a target temperature and corresponding color. First column is temperature degree value in `Celsius`, and up to one decimal place is kept. Second column is corresponding color (HEX code). Double-click on color to open color dialog.
 
 To add temperature, click `Add` button.
 
 To sort temperature list in orders, click `Sort` button.
 
-To batch offset temperature values, click `Offset` button. Click `Scale Mode` check box to scale temperature values. Note, offset option will be reset to `0` each time after applying. Last applied offset value is displayed on top of dialog.
+To batch offset temperature values, select one or more temperature from `temperature` column, then click `Offset` button. Click `Scale Mode` check box to scale temperature values. Note, offset option will be reset to `0` each time after applying. Last applied offset value is displayed on top of dialog.
 
-To remove a temperature, click `X` button of a temperature row.
+To remove a temperature, select one or more temperature and click `Remove` button.
 
 To select a different heatmap preset, click `drop-down list` at top, and select a preset name. Note: by selecting a different preset, any changes to previously selected heatmap will be saved in cache, and only be saved to file after clicking `Apply` or `Save` Button.
 
@@ -1345,11 +1371,16 @@ Show current in-game clock time of the circuit.
     enable_track_clock_synchronization
 Enable auto track clock and time scale synchronization. RestAPI module must be enabled to synchronize track clock from Rest API.
 
+Note, for `RF2`, synchronization only works in singleplayer; for `LMU`, synchronization works in both singleplayer and multiplayer.
+
     track_clock_time_scale
-Maually set time multiplier for time-scaled session. Default is `1`, which matches `Time Scale: Normal` setting in-game. Note, this option will only be used if `enable_track_clock_synchronization` option is disabled.
+Manually set time multiplier for time-scaled session. Default is `1`, which matches `Time Scale: Normal` setting in-game. Note, this option will only be used if `enable_track_clock_synchronization` option is disabled.
 
     track_clock_format
 Set track clock format string. To show seconds, add `%S`, such as `%H:%M:%S %p`. See [link](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) for full list of format codes.
+
+    show_time_scale
+Show current session track clock time scale multiplier.
 
     show_compass
 Show compass directions with three-figure bearings that matches game's cardinal directions.
