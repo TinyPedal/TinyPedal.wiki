@@ -58,7 +58,7 @@ Here are a few tips that could help improve smoothness:
 1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed and enabled in game. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
 2. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
 
-## Q: Cannot see Weather Forecast or Virtual Energy data?
+### Q: Cannot see Weather Forecast or Virtual Energy data?
 1. Make sure `RestAPI Module` is enabled from `Module` tab.
 2. Make sure `URL Port` setting in `RestAPI Module` matches `WebUI port` value from game setting file.  
 For LMU, setting file is found in `UserData\player\Settings.JSON`.  
