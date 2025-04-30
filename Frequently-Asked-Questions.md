@@ -37,14 +37,12 @@ TinyPedal does not natively support displaying overlay in VR.
 However there are some VR programs capable of projecting application windows into VR. Some known third party programs include `CrewChief`, `OpenKneeboard`, etc.
 
 ### Q: VR Compatibility is enabled but overlay doesn't appear in VR?
-`VR Compatibility` option does not by itself support to show overlay in VR.
+`VR Compatibility` option does not by itself support to show overlay in VR; this option only enables the ability for other programs to discover and project overlay windows into VR.
 
-You will still need a third party program (such as `OpenKneeboard`) to project overlay windows (widgets) into VR, as mentioned earlier.
-
-`VR Compatibility` option simply enables the ability for those third party programs to discover and project overlay windows into VR. If `VR Compatibility` option is disabled, then those third party programs may not be able to detect overlay windows, hence this option is provided.
+You will still need a third party program (such as `OpenKneeboard`) to project overlay windows (widgets) into VR.
 
 ### Q: Track map is not shown in Track map Widget or Navigation Widget?
-Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap to be done first in order to generate map. And map recording function is handled by Mapping Module, make sure it is enabled.
+Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap to be done first in order to generate map. And map recording function is handled by `Mapping Module`, make sure it is enabled.
 
 
 ## rFactor 2 & Le Mans Ultimate
@@ -57,11 +55,16 @@ Here are a few tips that could help improve smoothness:
 * Reduce `Post Effects` setting in game.
 
 ### Q: Overlay does not appear while on track?
-1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
-2. Make sure the plugin is enabled in game.  
-For `rFactor 2`, in game `Settings` -> `Gameplay` page, find `Plugins` section and toggle on `rFactor2SharedMemoryMapPlugin64.dll`.  
-For `Le Mans Ultimate`, user may have to manually enable plugin by editing `CustomPluginVariables.JSON` file (set `" Enabled"` value to `1` ) under `Le Mans Ultimate\UserData\player` folder. After plugin enabled, must restart game to take effect.
-3. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
+1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed and enabled in game. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
+2. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
+
+## Q: Cannot see Weather Forecast or Virtual Energy data?
+1. Make sure `RestAPI Module` is enabled from `Module` tab.
+2. Make sure `URL Port` setting in `RestAPI Module` matches `WebUI port` value from game setting file.  
+For LMU, setting file is found in `UserData\player\Settings.JSON`.  
+For RF2, setting file is found in `UserData\player\player.JSON`.  
+See User Guide `RestAPI Module` section for details.
+3. Make sure no firewall or antivirus program that would block TinyPedal from accessing network (as required to connect to game's Rest API).
 
 ### Q: Why temperature from Tyre Carcass Widget does not match LMU's multi-function display (MFD)?
 The tyre temperature displayed on `LMU` MFD is not `carcass temperature`, but it is the average `inner layer` temperature, and should not be confused with carcass temperature that shown on `Tyre Carcass` widget.
