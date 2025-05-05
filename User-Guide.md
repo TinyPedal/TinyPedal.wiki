@@ -719,6 +719,8 @@ Note, race completion and final standings stats are retrieved at the moment when
 
 Vehicle brand editor is used for editing [Brands Preset](#brands-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
 
+For brand logo image preparation, see [Brand Logo](#brand-logo) section.
+
 `Vehicle name` is full vehicle name that must match in-game vehicle name.
 
 `Brand name` is custom brand name.
