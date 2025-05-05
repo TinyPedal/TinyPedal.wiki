@@ -58,13 +58,20 @@ Here are a few tips that could help improve smoothness:
 1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed and enabled in game. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
 2. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
 
-### Q: Cannot see Weather Forecast or Virtual Energy data?
+### Q: Cannot connect to Rest API, or see Weather Forecast or Virtual Energy data?
 1. Make sure `RestAPI Module` is enabled from `Module` tab.
 2. Make sure `URL Port` setting in `RestAPI Module` matches `WebUI port` value from game setting file.  
 For LMU, setting file is found in `UserData\player\Settings.JSON`.  
 For RF2, setting file is found in `UserData\player\player.JSON`.  
 See User Guide `RestAPI Module` section for details.
 3. Make sure no firewall or antivirus program that would block TinyPedal from accessing network (as required to connect to game's Rest API).
+
+### Q: How to get brand logo displayed in standings?
+Make sure TinyPedal can connect to game's `Rest API`. Since brand logo depends on vehicle name data from `Rest API`, you will need to make sure TinyPedal has access to `network` and game's `Rest API`. See above [FAQ about Rest API](#q-cannot-connect-to-rest-api-or-see-weather-forecast-or-virtual-energy-data) for how to check and setup `Rest API` connection correctly.
+
+Next, use `Vehicle Brand Editor` to `import` vehicle brand data from game's `Rest API`.
+
+Prepare brand logo file as described in User Guide `Brand Logo` section.
 
 ### Q: Why temperature from Tyre Carcass Widget does not match LMU's multi-function display (MFD)?
 The tyre temperature displayed on `LMU` MFD is not `carcass temperature`, but it is the average `inner layer` temperature, and should not be confused with carcass temperature that shown on `Tyre Carcass` widget.
