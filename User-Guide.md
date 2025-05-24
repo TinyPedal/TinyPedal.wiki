@@ -1142,6 +1142,9 @@ Set number of attempts to retry connection. Value range in `0` to `10`. Default 
     connection_retry_delay
 Set time delay in seconds to retry connection. Value range in `0` to `60`. Default is `1` second.
 
+    enable_pit_strategy_access
+Set `false` to turn off "pit strategy" data accessing completely. Note, [Pit stop estimate](#pit-stop-estimate) Widget will not be able to display pit data if this option is turned off.
+
 [**`Back to Top`**](#)
 
 
@@ -1823,8 +1826,8 @@ Set widget size in pixels.
     display_radius_g
 Set viewable g force range by radius(g).
 
-    display_orientation
-Set display orientation for longitudinal and lateral g force axis. Default is `0`, which shows brake at top, acceleration at bottom, right-turn at left, left-turn at right. Set to `1` to inverted orientation.
+    show_inverted_orientation
+Set `true` to invert display orientation for longitudinal and lateral g force axis. Default is `false`, which shows brake at top, acceleration at bottom, right-turn at left, left-turn at right.
 
     show_readings
 Show values from g force reading. Value at top is current longitudinal g force, and value at bottom is max longitudinal g force. Value at left is max lateral g force, and value at right is current lateral g force.
@@ -2379,6 +2382,9 @@ Show estimated pit stop time while making a service stop or serving a penalty, c
 
     maximum_delay
 Show maximum total random delay which game may add on top of pit stop time. For example, if estimated pit stop time is `12.0`s, and maximum delay is `+3.0`s, then final pit stop time will be between `12.0`s and `15.0`s.
+
+    stop_go_penalty_time
+Set stop go penalty time in seconds. Default value is `10` seconds.
 
     additional_pitstop_time
 Set additional pit stop time that is not part of `pass_duration` or `stop_duration`. Default value is `2` seconds, which is the average time it takes to decelerate and accelerate towards and away from pit spot.
@@ -3039,11 +3045,23 @@ Set the minimum stint time threshold in minutes for updating stint history. This
 [**`Back to Top`**](#)
 
 
+## Suspension force
+**This widget displays visualized suspension force and ratio info.**
+
+    show_force_ratio
+Show percentage force ratio between each and total suspension force. Set `false` to show individual suspension force in Newtons.
+
+[**`Back to Top`**](#)
+
+
 ## Suspension position
 **This widget displays visualized suspension position info.**
 
     position_max_range
 Set visualized maximum suspension position display range (millimeter).
+
+    show_third_spring_position_mark
+Show front and rear third spring position mark relative to each suspension position.
 
 [**`Back to Top`**](#)
 
@@ -3101,6 +3119,9 @@ Show personal current average lap time pace, this reading is also used in real-t
 
 ## Track map
 **This widget displays track map and standings. Note: at least one complete and valid lap is required to generate track map.**
+
+    display_orientation
+Set track map display orientation in degrees. For example, a `270` value will rotate map by `270` degrees clockwise. Default value is `0`, which always displays track map `North Up` in game's coordinate system.
 
     display_detail_level
 Sets detail level for track map. Default value is `1`, which auto adjusts map detail according to display size. Higher value reduces map detail and RAM usage, and may also help reduce rough edges from large map. Set to `0` for full detail.
@@ -3338,10 +3359,10 @@ Show tyre compound symbols (front and rear) that matches specific tyre compounds
 
 
 ## Tyre load
-**This widget displays visualized tyre load info.**
+**This widget displays visualized tyre load and ratio info.**
 
     show_tyre_load_ratio
-Show percentage ratio of tyre load between each and total tyre load. Set `false` to show individual tyre load in Newtons.
+Show percentage load ratio between each and total tyre load. Set `false` to show individual tyre load in Newtons.
 
 [**`Back to Top`**](#)
 
