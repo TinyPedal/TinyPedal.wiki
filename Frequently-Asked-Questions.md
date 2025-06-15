@@ -144,3 +144,22 @@ Because every track has pit lane entry position located at different track secti
 For example, Sebring circuit (WEC configuration) has pit entry located at roughly `28%` (4200m) of the track length (5800m) from finish line, which means each pit stop refueling requires an additional of `28%` lap of fuel in order to reach finish line. If one refuels according to the end of lap estimates, he will lose that `28%` lap of fuel that is vital for finishing the race.
 
 As such, showing absolute refueling value at the end of current lap is inaccurate. While it is possible to add additional options for manually configure and add the missing `28%` fuel into absolute refueling display for this particular track, it will not work for other tracks that has different pit entry positions. Those additional options or displays may only bring unnecessary confusion and distractions, and not suitable under complicated situations as based on some testing results, which is why they are not provided.
+
+### Q: How to check if there will be an extra final lap before race timer ends?
+It is often to get into a situation where race leader would initiate an extra final lap just a few seconds before race timer reaches zero, especially in multi-class racing, which would require an extra lap of fuel or virtual energy in order to finish race.
+
+Below example visualizes the relative finish position when race timer ends, and how it affects extra final lap chances:
+
+![example 1](https://github.com/user-attachments/assets/35f1be7b-6623-4527-af98-41ee73267742)
+
+In example 1, estimated leader's relative finish position is 0.10 (10% into lap), and estimated your (player) relative finish position is 0.90 (90% into lap). Since 0.90 > 0.10, it indicates that you are relatively ahead of leader when timer reaches zero, which requires an extra lap of fuel to finish the race.
+
+![example 2](https://github.com/user-attachments/assets/a8f01f66-8b2b-4212-afda-ac0bb37ab75b)
+
+In example 2, estimated leader's relative finish position is 0.20 (20% into lap), and estimated your (player) relative finish position is 0.25 (25% into lap). Since 0.25 > 0.20, it indicates that you are relatively ahead of leader when timer reaches zero, with a lap time difference of 5% (0.25 - 0.20 = 0.05). However, if we assume the average lap time difference is 10% per lap between leader (Hypercar) and you (LMGT3), then 10% > 5% would indicate that leader can overtake player on this lap, and there will be no extra final lap for player.
+
+![example 3](https://github.com/user-attachments/assets/c696d8c2-8b05-4778-b6f1-6d18237657f5)
+
+In example 3, estimated leader's relative finish position is approximately between 0.98 and 0.01 (98% to 1% into lap), and estimated your (player) relative finish position is 0.90 (90% into lap). Since leader is very close to finish line when timer reaches zero, there is a chance that leader may drive fast enough to catch up that 2% lap time distance before finish line, and initiate an extra final lap before timer reaches zero. So it could result either 0.98 (leader) > 0.90 (you) which there is no extra final lap; or, 0.90 (you) > 0.01 (leader) which there is an extra final lap.
+
+Finally, `Relative Finish Order` widget provides estimates to relative finish position and lap time difference, which helps to determine the chance of extra lap and refueling as mentioned above. See `Relative Finish Order` section in User Guide for details.
