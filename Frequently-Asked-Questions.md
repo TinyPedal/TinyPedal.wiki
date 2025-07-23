@@ -84,10 +84,10 @@ Next, use `Vehicle Brand Editor` to `import` vehicle brand data from game's `Res
 
 Prepare brand logo file as described in User Guide `Brand Logo` section.
 
-### Q: Why temperature from Tyre Carcass Widget does not match LMU's multi-function display (MFD)?
-The tyre temperature displayed on `LMU` MFD is not `carcass temperature`, but it is the average `inner layer` temperature, and should not be confused with carcass temperature that shown on `Tyre Carcass` widget.
+### Q: Why temperature from Tyre Temperature/Inner Layer/Carcass Widget does not exactly match value from LMU's multi-function display (MFD)?
+As of LMU's v1.0 update, the tyre temperature values, as displayed on `LMU` MFD, is neither the `surface` or `inner layer` or `carcass` temperature readings from Sharedmemory API (this is not bug).
 
-To see the same tyre temperature readings as from `LMU` MFD, just enable `Tyre Inner Layer` widget, then manually disable `Show Inner Center Outer` option to show average inner layer temperature instead.
+Currently it is unknown which source of tyre temperature it represents in game's MFD, but its value appears to be somewhere in between `surface` and `inner layer` temperature.
 
 ### Q: Is it possible to show tyre compounds for left and right tyres separately?
 Currently the game API does not provide separate compound info for tyres on the same axle, so it is not possible to show left and right compounds separately. Due to this limitation, when set left tyre compound differently than right tyre, the API will only output and show compound info from left tyre.
