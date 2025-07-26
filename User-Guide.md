@@ -803,6 +803,10 @@ For brand logo image preparation, see [Brand Logo](#brand-logo) section.
 
 To import vehicle brand data from `Rest API`, click `Import from` menu, and select either `RF2 Rest API` or `LMU Rest API`. Note, game updates may introduce new vehicles, it is recommended to re-import after each game update to keep brand info updated.
 
+Note, there are currently two sources for importing from `LMU Rest API`:
+- Primary: allows to import brands from both original and custom vehicle skins.
+- Alternative: may allow to import some brands that are missing from Primary source. This is normally not required.
+
 **Important notes**
 
 Game must be running in order to import from `Rest API`. Newly imported data will be appended on top of existing data, existing data will not be changed.
@@ -818,6 +822,7 @@ Alternatively, to import vehicle brand data from vehicle `JSON` file, click `Imp
 
     How to manually export vehicle brand data from LMU Rest API:
     1. Start LMU, then open following link in web browser:
+    localhost:6397/rest/race/car
     localhost:6397/rest/sessions/getAllVehicles
     2. Click "Save" button which saves vehicle data to JSON file.
 
@@ -1199,6 +1204,9 @@ Set number of attempts to retry connection. Value range in `0` to `10`. Default 
 
     connection_retry_delay
 Set time delay in seconds to retry connection. Value range in `0` to `60`. Default is `1` second.
+
+    enable_energy_remaining
+Enable access to `remaining energy` data from `LMU Rest API`. This is required for showing remaining energy data in widgets such as Relative, Rivals, Standings.
 
 [**`Back to Top`**](#)
 
@@ -3030,6 +3038,25 @@ Enable this option to invert layout order for delta lap time records.
 
     number_of_delta_laptime
 Set number of delta lap time records to display. Minimum number is limited to `2`, maximum is limited to `5`.
+
+    show_energy_remaining
+Show remaining virtual energy reading in percentage from each driver, with 4 different states:
+- Unavailable: virtual energy reading is not available currently, default color grey.
+- High: above 30% remaining, default color green.
+- low: from 30% to 10% remaining, default color orange.
+- critical: 10% or lower remaining, default color red.
+
+**Known limitation with remaining virtual energy readings**
+
+Currently, remaining virtual energy data from `LMU's Rest API` is updated only when driver completes a lap, which means the data from API will not change during a lap, but only at the moment a lap is done by a driver. And due to this, the data will not tell how much energy was refilled in pit until the driver finished his pit out lap. This makes the data less useful by itself.
+
+To workaround this API limitation, a special interpolation algorithm is implemented, which enables accurate estimates to remaining energy progressively during a lap for each driver. The average accuracy of estimation is within 1%.
+
+Some cases where interpolation may not be applied:
+- Interpolation may require at least 1 full lap (not counting pit out lap) done before it can take effect.
+- During pit stop, refilled energy reading may not be updated until driver finishes his pit out lap (as mentioned earlier), which means old energy reading persists during pit out lap and would result wrong estimates with interpolation. For this reason, interpolation is disabled during pit out lap.
+
+In either case, just wait another lap and energy readings will be synchronized.
 
 [**`Back to Top`**](#)
 
