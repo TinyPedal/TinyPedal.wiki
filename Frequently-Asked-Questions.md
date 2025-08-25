@@ -42,6 +42,20 @@ For windows platform, currently it is only possible to capture overlay by using 
 
 For Linux platform, may need to turn off `Enable Bypass Window Manager` option from main menu -> Compatibility dialog.
 
+### Q: Track map is not shown in Track map Widget or Navigation Widget?
+Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap to be done first in order to generate map. And map recording function is handled by `Mapping Module`, make sure it is enabled.
+
+## VR (Virtual Reality)
+
+### Q: Where to get support for VR issues?
+It is important to note that TinyPedal is not made or designed for VR gaming purpose.
+
+Although various contributors have done various efforts to add supports to VR as much as possible in TinyPedal, there are limitations to what can be done.
+
+VR functionality can only be achieved via other third-party software, where we have no control of how things will work in other third-party software. That means any VR related-issue (or VR feature request) you may encounter, should be reported to those third-party software instead.
+
+Finally, currently there are very few developers here who are actually owning a VR device, which means it is impossible to help with testing or answering VR related questions. For this reason, it is recommended to seek help from other users who may be experienced with VR instead.
+
 ### Q: How to display overlay in VR?
 TinyPedal does not natively support displaying overlay in VR.
 
@@ -51,10 +65,6 @@ However there are some VR programs capable of projecting application windows int
 `VR Compatibility` option does not by itself support to show overlay in VR; this option only enables the ability for other programs to discover and project overlay windows into VR.
 
 You will still need a third party program (such as `OpenKneeboard`) to project overlay windows (widgets) into VR.
-
-### Q: Track map is not shown in Track map Widget or Navigation Widget?
-Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap to be done first in order to generate map. And map recording function is handled by `Mapping Module`, make sure it is enabled.
-
 
 ## rFactor 2 & Le Mans Ultimate
 
