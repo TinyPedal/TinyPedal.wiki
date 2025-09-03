@@ -1364,7 +1364,7 @@ Show both front and rear bias. Default is `false`.
 Set `true` to show percentage sign for brake bias value.
 
     show_baseline_bias_delta
-Show delta between current and baseline brake bias, which can be useful for keeping track of brake bias changes easier during a long race. Baseline brake bias is automatically set (and reset) while vehicle is stationary in pit lane.
+Show delta between current and baseline brake bias, which can be useful for keeping track of brake bias changes easier during a long race. Baseline brake bias is automatically set (and reset) while vehicle is stationary in pit lane or stationary during formation lap.
 
     show_brake_migration
 Show real-time brake migration change, as commonly seen in LMH and LMDh classes.
@@ -1839,13 +1839,15 @@ Show speed limiter indicator.
 Set custom pit speed limiter text which shows when speed limiter is engaged.
 
     show_yellow_flag
-Show yellow flag indicator and distance display which shows nearest yellow flag vehicle distance.
+Show yellow flag indicator and distance display which shows nearest yellow flag vehicle distance. Note, positive distance reading indicates yellow flag that ahead of driver, negative indicates behind.
 
     show_yellow_flag_for_race_only
 Only show yellow flag indicator during race session.
 
-    yellow_flag_maximum_range
-Only show yellow flag indicator when there is yellow flag within the maximum range (track distance in meters).
+    yellow_flag_maximum_range_ahead, yellow_flag_maximum_range_behind
+Set maximum range (meters) for displaying yellow flags that ahead of or behind driver. Default range ahead is `500` meters, range behind is `50` meters. To disable yellow flag that behind driver, set range behind to `0`.
+
+Note, yellow flags that ahead of driver take priority over those from behind.
 
     show_blue_flag
 Show blue flag indicator with timer.
@@ -2115,7 +2117,7 @@ Show consumption type in `FUEL` or `NRG` (if virtual energy available).
 Show last lap consumption.
 
     layout
-Set target laps horizontal display order. Set `0` to show from left (less laps) to right (more laps). Set 1` to show from right to left instead.
+Set target laps horizontal display order. Set `0` to show from left (less laps) to right (more laps). Set `1` to show from right to left instead.
 
     minimum_reserve
 Set minimum amount fuel or virtual energy in tank that is excluded from saving calculation and reserved for the end of stint. Default is `0.2` Liter for fuel (or % for virtual energy).
@@ -3160,6 +3162,8 @@ Show rotation line only while vehicle is stationary (less than 1m/s).
 
 This widget consists of five columns from left to right (default order): `Total completed laps`, `Total driving time`, `Total fuel or virtual energy consumption`, `Tyre compound`, `Total average tyre wear (percent)`.
 
+Note, stint history is not recorded while in garage or during formation lap.
+
     layout
 2 layouts are available: `0` = vertical layout, `1` = reversed vertical layout.
 
@@ -3364,7 +3368,7 @@ Set maximum display duration (seconds) of each note. Set to `-1` to always displ
 
 
 ## Trailing
-**This widget displays pedal input and force feedback plots.**
+**This widget displays pedal, steering input and force feedback plots.**
 
     display_width
 Set pedal plot display width in pixels.
@@ -3392,6 +3396,12 @@ Show unfiltered throttle instead.
 
     show_absolute_ffb
 Convert force feedback value to absolute value before plotting. Set to `false` to show force feedback plot in both positive and negative range.
+
+    show_steering
+Show steering plot.
+
+    show_inverted_steering
+Invert steering plot direction.
 
     *_line_width
 Set trailing line width in pixels.
