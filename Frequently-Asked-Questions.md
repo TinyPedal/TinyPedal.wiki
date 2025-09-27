@@ -43,7 +43,9 @@ For windows platform, currently it is only possible to capture overlay by using 
 For Linux platform, may need to turn off `Enable Bypass Window Manager` option from main menu -> Compatibility dialog.
 
 ### Q: Track map is not shown in Track map Widget or Navigation Widget?
-Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap to be done first in order to generate map. And map recording function is handled by `Mapping Module`, make sure it is enabled.
+Game does not provide track map data. Map data has to be recorded from player's driving route, which requires at least one complete & valid lap (not counting pit-out lap) to be done first in order to generate map. And map recording function is handled by `Mapping Module`, make sure it is enabled.
+
+Note, Track map Widget will show a circular map if track map data has not been recorded yet.
 
 ## VR (Virtual Reality)
 
