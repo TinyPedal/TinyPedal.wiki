@@ -36,26 +36,41 @@ Click `Transfer` button to transfer settings from currently loaded preset to ano
 `Right-Click` on a preset name in `Preset` tab opens up a context menu that provides additional preset file management options:
 
 * Lock Preset
+
     Lock selected preset, which prevents any changes that made through TinyPedal from saving to locked preset file. APP `version` tag will be attached to the preset that is locked with.
 
     Note, this feature does not prevent user from modifying or deleting locked preset file by other means. Locked preset file info is stored in `config.lock` file in [Global User Configuration](#global-user-configuration) folder.
 
 * Unlock Preset
+
     Unlock selected preset.
 
-* Set primary for *
-    Add `primary sim` tag to selected preset, which will be auto loaded by `Auto load preset` system. Note, a single preset can have tags from multiple games.
+* Set Primary for Class
 
-* Clear primary tag
-    Clear all tags from selected preset.
+    Add primary `class` tag to selected preset, which will be auto loaded by `Auto load preset` system. Class tags and colors are defined in `classes.json` file, which can be modified in [Vehicle Class Editor](#vehicle-class-editor).
+
+    Note, a single preset can have tags from multiple classes. Auto loading `primary class` preset (if available) always takes priority over `primary sim`.
+
+* Set Primary for * (Sim)
+
+    Add primary `sim` tag to selected preset, which will be auto loaded by `Auto load preset` system.
+
+    Note, a single preset can have tags from multiple games. This option is ignored if `primary class` is found.
+
+* Clear Primary Tag
+
+    Clear all primary tags from selected preset.
 
 * Duplicate
+
     Duplicate selected preset with a new name.
 
 * Rename
+
     Rename selected preset with a new name. This option is not available for locked preset.
 
 * Delete
+
     Delete selected preset with confirmation. This option is not available for locked preset.
 
 [**`Back to Top`**](#)
@@ -1101,7 +1116,7 @@ Enable delta module.
 Set minimum recording distance (in meters) between each lap time sample. Default value is `5` meters. Lower value may result more samples recorded and bigger file size; higher value may result less samples recorded and inaccuracy. Recommended value range in `5` to `10` meters.
 
     delta_smoothing_samples
-Set number of samples for delta data smoothing calculation using exponential moving average (EMA) method. Value range in `1` to `100`. Higher value results more smoothness, but may lose accuracy. Default is `30` samples. Set to `1` to disable smoothing.
+Set number of samples for reducing data fluctuation. Value range in `1` to `100`. Higher value results more smoothness, but may lose accuracy. Default is `30` samples. Set to `1` to disable smoothing.
 
     laptime_pace_samples
 Set number of samples for average laptime pace calculation (EMA). Value range in `1` to `20`. Default is `6` samples. Set `1` to disable averaging. Note, initial laptime pace is always based on player's all time personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
@@ -1439,10 +1454,13 @@ Set `true` to show degree sign for each temperature value.
 Set amount leading zeros for each temperature value. Default is `2`. Minimum value is limited to `1`.
 
     show_average
-Show average brake temperature calculated from a full lap.
+Show average brake temperature calculated from most recent braking period. The braking period is defined by `average_sampling_duration` and `off_brake_duration` options.
 
-    highlight_duration
-Set duration (seconds) for highlighting average brake temperature from previous lap after crossing finish line. Default is `5` seconds.
+    average_sampling_duration
+Set duration (seconds) for calculating average brake temperature from most recent braking period. Default is `10` seconds. Maximum duration is limited to `600` seconds.
+
+    off_brake_duration
+Set duration (seconds) for continuously updating average brake temperature for a short period after fully released brakes. Default is `1` seconds.
 
 [**`Back to Top`**](#)
 
@@ -1898,7 +1916,7 @@ Show finish or disqualify state.
 Show longitudinal and lateral g force with direction indicator.
 
     show_downforce_ratio
-Show front vs rear downforce ratio. 50% means equal downforce; higher than 50% means front has more downforce.
+Show downforce ratio between front and rear. 50% indicates equal downforce; higher than 50% indicates front has more downforce.
 
     show_front_downforce, show_rear_downforce
 Show front and rear downforce reading in Newtons.
@@ -2016,6 +2034,12 @@ Also see `estimated laps` display option in [Session](#session) widget that can 
     show_absolute_refueling
 Show absolute refueling value instead of relative refueling when enabled. Note, `+` or `-` sign is not displayed with absolute refueling.
 
+    show_estimated_pitstop_count
+Show estimated number of pit stop counts column.
+
+    show_delta_and_end_remaining
+Show delta consumption and estimated end stint remaining fuel column.
+
     *remain
 Remaining fuel in tank.
 
@@ -2026,11 +2050,25 @@ Note, for `relative refueling` (`show_absolute_refueling` disabled), positive va
 
 For `absolute refueling` (`show_absolute_refueling` enabled), total remaining fuel at the end of race can be found by subtracting `refuel` value from `remain` value. For example, `6` (remain column) - `4.5` (refuel column) = `1.5` remaining fuel after crossed finish line.
 
+    *laps
+Estimated laps reading that current fuel can last.
+
+    *minutes
+Estimated minutes reading that current fuel can last.
+
     *used
 Estimated fuel consumption reading, which is calculated from last-valid-lap fuel consumption and delta fuel consumption. Note, when vehicle is in garage stall, this reading only shows last-valid-lap fuel consumption without delta calculation.
 
+    *save
+Estimated fuel saving target consumption reading for making one less pit stop.
+
     *delta
 Estimated delta fuel consumption reading. Positive value indicates an increase in consumption, while negative indicates a decrease in consumption.
+
+    *end
+Estimated remaining fuel reading at the end of current stint before next pit stop, which reflects fuel usage efficiency.
+
+Note, this value does not count towards the end of race; instead, this value always counts towards the end of last completeable lap. To find out total remaining fuel at the end of race, see `refuel` column and explanation.
 
     *pits
 Estimate number of pit stop counts when making a pit stop at end of current stint. Any non-zero decimal places would be considered for an additional pit stop.
@@ -2043,20 +2081,6 @@ Example 1: When this value is just below `1.0` (such as `0.97`), it indicates an
 Example 2: When this value is just below `2.0` (such as `1.96`), and `pits` value is also in `1.x` range (such as `1.32`),  it indicates 2 required pit stops, and an early pit stop can be made right at the end of current lap with tank fully refueled according to `refuel` reading. After refueling, `pits` reading would show an approximately `0.96` value which indicates one more required pit stop.
 
 Example 3: If this value is one or more integers higher than `pits` value, then additional pit stops would be required after making a pit stop at the end of current lap.
-
-    *laps
-Estimated laps reading that current fuel can last.
-
-    *minutes
-Estimated minutes reading that current fuel can last.
-
-    *save
-Estimated fuel consumption reading for one less pit stop.
-
-    *end
-Estimated remaining fuel reading at the end of current stint before next pit stop, which reflects fuel usage efficiency.
-
-Note, this value does not count towards the end of race; instead, this value always counts towards the end of last completeable lap. To find out total remaining fuel at the end of race, see `refuel` column and explanation.
 
     bar_width
 Set each column width, value in chars, such as 10 = 10 chars. Default is `5`. Minimum width is limited to `3`.
@@ -2314,7 +2338,9 @@ Show empty lap time history. Default is `false`, which hides empty rows.
 **This widget displays lap number, driver overall position, position in class info.**
 
     show_lap_number
-Show your current lap number (lap progression) and max laps if available.
+Show your current lap number (lap progression) and total race laps. If total race laps is not available, such as in time-based session, estimated total laps will be displayed instead, and a `~` sign will be displayed before estimated total laps reading, and up to two decimal places will be kept.
+
+Note, estimated total laps reading is calculated based on local player's lap time pace data from Delta Module, which can be different from in-game HUD reading. This reading does not concern about race leader's lap time pace, which means there may be an extra final lap on top of it.
 
     bkg_color_maxlap_warn
 Set warning color that shows 1 lap before exceeding max-lap in qualify (or indicates the last lap of a lap-type race).
@@ -2626,10 +2652,13 @@ The three values define an invisible rectangle area(unit meter) that hides any v
 
 
 ## Rake angle
-**This widget displays vehicle rake info.**
+**This widget displays vehicle rake angle info.**
 
     wheelbase
 Set wheelbase in millimeters, for used in rake angle calculation.
+
+    rake_angle_smoothing_samples
+Set number of samples for reducing data fluctuation. Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
 
     show_degree_sign
 Set `true` to show degree sign for rake angle value.
@@ -2935,6 +2964,27 @@ Set custom time interval color of opponent ahead and behind.
 [**`Back to Top`**](#)
 
 
+## Roll angle
+**This widget displays vehicle front and rear roll angles info.**
+
+    show_degree_and_percentage_sign
+Set `true` to show degree and percentage sign.
+
+    wheel_track_front, wheel_track_rear
+Set front and rear wheel track in millimeters, for used in roll angle calculation. Default is `2000` millimeters.
+
+    roll_angle_smoothing_samples, roll_angle_ratio_smoothing_samples
+Set number of samples for reducing data fluctuation. Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
+
+    show_roll_angle_difference
+Show roll angle difference between front and rear roll angles.
+
+    show_roll_angle_ratio
+Show roll angle ratio between front and rear. 50% indicates equal roll angle; less than 50% indicates rear rolls more than front.
+
+[**`Back to Top`**](#)
+
+
 ## Sectors
 **This widget displays sectors timing info.**
 
@@ -3097,6 +3147,14 @@ Some cases where interpolation may not be applied:
 - During pit stop, refilled energy reading may not be updated until driver finishes his pit out lap (as mentioned earlier), which means old energy reading persists during pit out lap and would result wrong estimates with interpolation. For this reason, interpolation is disabled during pit out lap.
 
 In either case, just wait another lap and energy readings will be synchronized.
+
+    show_vehicle_integrity
+Show opponent vehicle integrity reading.
+
+The integrity reading is calculated from hull damage, detachable wheels and parts, and displayed as:
+- Full integrity (no damage), as `-` (default color grey).
+- High integrity (lightly damaged hull), from `9` to `5` (default color blue).
+- Low integrity (severely damaged hull, and most likely has detached wheels or parts), from `4` to `0` (default color red).
 
 [**`Back to Top`**](#)
 
@@ -3465,7 +3523,7 @@ Show carcass temeperature rate of change for a specific time interval.
 Set time interval in seconds for rate of change calculation. Default interval is `5` seconds. Minimum interval is limited to `1` second, maximum interval is limited to `60` seconds.
 
     rate_of_change_smoothing_samples
-Set number of samples for rate of change data smoothing calculation (EMA). Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
+Set number of samples for reducing data fluctuation. Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
 
     show_tyre_compound
 Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
@@ -3515,6 +3573,21 @@ Show percentage load ratio between each and total tyre load. Set `false` to show
 
 ## Tyre pressure
 **This widget displays tyre pressure info.**
+
+    hot_pressure_temperature_threshold
+Set minimum temperature threshold (measured from tyre carcass in Celsius) for hot pressure indication. Default is `65` degrees Celsius. Default color for cold pressure is blue, and orange for hot pressure.
+
+    show_pressure_deviation
+Show average tyre pressure deviation between each tyre and the tyre with highest pressure.
+
+    average_sampling_duration
+Set duration (seconds) for calculating average tyre pressure. Default is `10` seconds. Maximum duration is limited to `600` seconds.
+
+    swap_style
+Swap cold and hot pressure color.
+
+    show_tyre_compound
+Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
 
 [**`Back to Top`**](#)
 
@@ -3596,6 +3669,9 @@ Note, most options are inherited from [Fuel](#fuel) widget, with some additions 
     show_absolute_refilling
 Show absolute refilling value instead of relative refilling when enabled. Note, `+` or `-` sign is not displayed with absolute refilling.
 
+    show_fuel_ratio_and_bias
+Show fuel ratio and fuel bias column.
+
     *ratio
 Show fuel ratio between estimated fuel and energy consumption, which can help balance fuel and energy usage, as well as providing refueling reference for adjusting pit stop `Fuel ratio` during race.
 
@@ -3652,6 +3728,30 @@ Set number of forecasts to display. Value range in `1` to `4`. Default is `4` fo
 
     show_unavailable_data
 Show columns with unavailable weather data. Set `False` to auto hide columns with unavailable data. Note, auto hide only works for time-based race.
+
+[**`Back to Top`**](#)
+
+
+## Weight distribution
+**This widget displays weight distribution info.**
+
+Note, to get accurate static weight distribution readings, test setup on level ground.
+
+Weight distribution is calculated from tyre load data, which may not be available from certain vehicles in game API (such as LMGT3).
+
+To workaround this limitation, suspension load data, while not entirely the same, will be used for calculation instead.
+
+    show_front_to_rear_distribution
+Show front to rear weight distribution in percentage.
+
+    show_left_to_right_distribution
+Show left to right weight distribution in percentage.
+
+    show_cross_weight
+Show cross weight (known as `wedge`) in percentage.
+
+    smoothing_samples
+Set number of samples for reducing data fluctuation. Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
 
 [**`Back to Top`**](#)
 
