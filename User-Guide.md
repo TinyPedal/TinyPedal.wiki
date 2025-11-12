@@ -559,8 +559,8 @@ Note, you will still need a third party program (such as `OpenKneeboard`) to pro
 [**`Back to Top`**](#)
 
 
-## Shared memory API
-**Shared Memory API options can be accessed from `Config` menu in main window. Some options may only be relevant to certain API.**
+## Telemetry API
+**Telemetry API options can be accessed from `Config` menu in main window. Some options may only be relevant to certain API.**
 
     api_name
 Set API name for accessing data from supported API.
@@ -590,6 +590,41 @@ Set `player index` override for displaying data from specific player. Valid play
 
     character_encoding
 Set character encoding for displaying text in correct encoding. Available encoding: `UTF-8`, `ISO-8859-1`. Default encoding is `UTF-8`, which works best in `LMU` game. Note, `UTF-8` may not work well for some Latin characters in `RF2`, try use `ISO-8859-1` instead.
+
+    enable_restapi_access
+Enable Rest API accessing (RF2 & LMU), which connects to game's Rest API for accessing additional data that is not available through sharedmemory API.
+
+    url_host*
+Set `RF2` or `LMU` Rest API host address. Default is `localhost`.
+
+    url_port*
+Set port for Rest API host address. Port value must match `WebUI port` value that sets in `LMU` (UserData\player\Settings.JSON) or `RF2` (UserData\player\player.JSON) setting file in order to successfully connect to Rest API and receive data. The default port value for `RF2` is `5397`, and `6397` for `LMU`.
+
+Note, `WebUI port` value from game setting file may change in some situations, and would require manual correction to match `WebUI port` value.
+
+    connection_timeout
+Set connection timeout duration in seconds for Rest API. Value range in `0.5` to `10`. Default is `1` second.
+
+    connection_retry
+Set number of attempts to retry connection for Rest API. Value range in `0` to `10`. Default is `3` retries.
+
+    connection_retry_delay
+Set time delay in seconds to retry connection for Rest API. Value range in `0` to `60`. Default is `1` second.
+
+    enable_energy_remaining
+Enable access to `remaining energy` data from Rest API (LMU only). This is required for showing remaining energy data in widgets such as Relative, Rivals, Standings.
+
+    enable_garage_setup_info
+Enable access to `garage setup` data from Rest API (RF2 & LMU). This is required for accessing various vehicle setup data.
+
+    enable_session_info
+Enable access to `session` data from Rest API (RF2 & LMU). This is required for accessing various session data, such as time-scale.
+
+    enable_vehicle_info
+Enable access to `vehicle` data from Rest API (LMU only). This is essential for accessing `virtual energy`, `brake wear`, `vehicle damage`, `pit stop timing` data.
+
+    enable_weather_info
+Enable access to `weather` data from Rest API (RF2 & LMU). This is required for showing weather forecast.
 
 [**`Back to Top`**](#)
 
@@ -642,7 +677,7 @@ Set font weight to replace `font_weight` setting of all widgets. Default selecti
 ## Spectate mode
 **Spectate mode can be accessed from `Spectate` tab in main window.**
 
-Click `Enabled` or `Disabled` button to toggle spectate mode on and off. Note, spectate mode can also be enabled by setting `enable_player_index_override` option to `true` in [Shared Memory API](#shared-memory-api) config.
+Click `Enabled` or `Disabled` button to toggle spectate mode on and off. Note, spectate mode can also be enabled by setting `enable_player_index_override` option to `true` in [Telemetry API](#telemetry-api) config.
 
 While Spectate mode is enabled, `double-click` on a player name in the list to access telemetry data and overlay readings from selected player; alternatively, select a player name and click `Spectate` button. Current spectating player name is displayed on top of player name list. Player names are listed in alphabetical order.
 
@@ -846,7 +881,7 @@ Note, there are currently two sources for importing from `LMU Rest API`:
 
 Game must be running in order to import from `Rest API`. Newly imported data will be appended on top of existing data, existing data will not be changed.
 
-If importing fails while game is running, check if `URL Port` option in `RestAPI` module that matches `WebUI port` value that sets in `LMU` (UserData\player\Settings.JSON) or `RF2` (UserData\player\player.JSON) setting file. See [RestAPI Module](#restapi-module) section for details.
+If importing fails while game is running, check if `URL Port` option in `RestAPI` module that matches `WebUI port` value that sets in `LMU` (UserData\player\Settings.JSON) or `RF2` (UserData\player\player.JSON) setting file. See [Telemetry API](#telemetry-api) section for details.
 
 Alternatively, to import vehicle brand data from vehicle `JSON` file, click `Import from` menu, and select `JSON file`.
 
@@ -1217,47 +1252,6 @@ Enable relative module.
 [**`Back to Top`**](#)
 
 
-## RestAPI module
-**This module connects to game's Rest API for accessing additional data that is not available through Sharedmemory API.**
-
-    module_restapi
-Enable RestAPI module.
-
-    url_host*
-Set `RF2` or `LMU` Rest API host address. Default is `localhost`.
-
-    url_port*
-Set port for host address. Port value must match `WebUI port` value that sets in `LMU` (UserData\player\Settings.JSON) or `RF2` (UserData\player\player.JSON) setting file in order to successfully connect to Rest API and receive data. The default port value for `RF2` is `5397`, and `6397` for `LMU`.
-
-Note, `WebUI port` value from game setting file may change in some situations, and would require manual correction to match `WebUI port` value.
-
-    connection_timeout
-Set connection timeout duration in seconds. Value range in `0.5` to `10`. Default is `1` second.
-
-    connection_retry
-Set number of attempts to retry connection. Value range in `0` to `10`. Default is `3` retries.
-
-    connection_retry_delay
-Set time delay in seconds to retry connection. Value range in `0` to `60`. Default is `1` second.
-
-    enable_energy_remaining
-Enable access to `remaining energy` data (LMU only). This is required for showing remaining energy data in widgets such as Relative, Rivals, Standings.
-
-    enable_garage_setup_info
-Enable access to `garage setup` data (RF2 & LMU). This is required for accessing various vehicle setup data.
-
-    enable_session_info
-Enable access to `session` data (RF2 & LMU). This is required for accessing various session data, such as time-scale.
-
-    enable_vehicle_info
-Enable access to `vehicle` data (LMU only). This is essential for accessing `virtual energy`, `brake wear`, `vehicle damage`, `pit stop timing` data.
-
-    enable_weather_info
-Enable access to `weather` data (RF2 & LMU). This is required for showing weather forecast.
-
-[**`Back to Top`**](#)
-
-
 ## Sectors module
 **This module provides sectors timing data.**
 
@@ -1273,7 +1267,7 @@ Calculate sectors timing based on all time best sectors and affects [Sectors](#s
 ## Stats module
 **This module records driver stats data.**
 
-Note, while `enable_player_index_override` or `enable_active_state_override` option is enabled in [Shared Memory API](#shared-memory-api), driver stats will not be recorded. Stats are only saved when driver returned to garage.
+Note, while `enable_player_index_override` or `enable_active_state_override` option is enabled in [Telemetry API](#telemetry-api), driver stats will not be recorded. Stats are only saved when driver returned to garage.
 
     module_stats
 Enable stats module.
@@ -1362,6 +1356,18 @@ Show electric boost motor activation timer.
 
     high_battery_threshold, low_battery_threshold
 Set percentage threshold for displaying low or high battery charge warning indicator. Default high threshold is `95` percent (default color purple), low threshold is `10` percent (default color red).
+
+    show_battery_charge_warning_flash
+Show battery charge warning flash effect when battery charge decreased below `low_battery_threshold` or increased above `high_battery_threshold`.
+
+    number_of_warning_flashes
+Set number of warning flashes that will be played for a limited number of times. Default is `10` flashes. Minimum value is limited to `3`.
+
+    warning_flash_highlight_duration
+Set color highlight duration for each warning flash. Default is `0.4` seconds. Minimum value is limited to `0.2`.
+
+    warning_flash_interval
+Set minimum time interval between each warning flash. Default is `0.4` seconds. Minimum value is limited to `0.2`.
 
     freeze_duration
 Set freeze duration (seconds) for displaying previous lap total drained/regenerated battery charge after crossing finish line. Value range in `0` to `30` seconds. Default is `10` seconds.
@@ -1486,7 +1492,9 @@ For example, if `brake thickness` is `40`mm, and `failure thickness` is `25`mm, 
 
 Since brake failure thickness threshold data is not available from game API, it may require testing to find out, and may vary from vehicle to vehicle. Front brake failure thickness threshold can be different from rear brake. Thickness threshold value should not exceed brake maximum thickness, otherwise brake wear readings will not be displayed correctly.
 
-Some reference brake failure thickness threshold:
+Note, failure thickness values from most recent brake failure are logged and can be found in `Show Log` dialog from Help menu.
+
+Some reference brake failure thickness threshold (may not be accurate):
 `Hypercar` and `P2` classes in `LMU` usually have `25`mm brake failure threshold.
 `GTE` and `LMGT3` class in `LMU` usually has `30`mm brake failure threshold.
 
@@ -1524,7 +1532,7 @@ Set warning threshold for estimated brake lifespan in minutes. Default is `5` la
 Show current in-game clock time of the circuit.
 
     enable_track_clock_synchronization
-Enable auto track clock and time scale synchronization. RestAPI module must be enabled to synchronize track clock from Rest API.
+Enable auto track clock and time scale synchronization. `enable_restapi_access` must be enabled to synchronize track clock from Rest API.
 
 Note, for `RF2`, synchronization only works in singleplayer; for `LMU`, synchronization works in both singleplayer and multiplayer.
 
@@ -2637,7 +2645,7 @@ Set distance circle line width in pixels.
 Auto hides radar display when no nearby vehicles.
 
     auto_hide_in_private_qualifying
-Auto hides radar in private qualifying session, requires both `auto_hide` and [RestAPI Module](#restapi-module) enabled.
+Auto hides radar in private qualifying session, requires both `auto_hide` and `enable_restapi_access` enabled.
 
     auto_hide_time_threshold
 Set amount time(unit second) before triggering auto hide. Default is `1` second. Note, this option has no effect while `enable_radar_fade` is enabled.
@@ -2745,7 +2753,10 @@ Show highlighted color on opponents within nearest time gap threshold.
 Set nearest time gap threshold (in seconds) for opponent who is in front of or behind player. Default is `1` second for front, and `2` seconds for behind.
 
     show_laptime
-Show driver's last lap time and pit timer if available.
+Show driver's last lap time or pit stop duration if available.
+
+    show_pitstop_duration_while_requested_pitstop
+Show driver's last recorded pit stop duration (in lap time column) while you have requested pit stop.
 
     show_highlighted_fastest_last_laptime
 Highlight the fastest last lap time within the same class if available.
@@ -2760,16 +2771,19 @@ Show vehicle class categories. Class name and color are fully customizable, see 
 Show random color for unknown class name that is not defined in `classes.json` preset.
 
     class_width
-Set class name display width, value is in chars, 4 = 4 chars wide.
+Set class name display width, value is in chars, `4` = 4 chars wide. Set to `0` to hide class name while showing only class color.
 
     show_pit_status
-Show indicator whether driver is currently in pit or garage.
+Show indicator whether driver is currently in pit or garage, or causes yellow flag.
 
     pit_status_text
 Set custom pit status text which shows when driver is in pit.
 
     garage_status_text
 Set custom garage status text which shows when driver is in garage.
+
+    yellow_flag_status_text
+Set custom yellow flag status text which shows when driver causes (or likely to) yellow flag. Note, unlike in-game yellow flag, the indicator is always displayed when driver's speed is below 28kph (outside of pit lane), regardless whether driver has caused yellow flag on track.
 
     show_tyre_compound
 Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
@@ -3129,6 +3143,11 @@ Enable this option to invert layout order for delta lap time records.
     number_of_delta_laptime
 Set number of delta lap time records to display. Minimum number is limited to `2`, maximum is limited to `5`.
 
+    show_stint_laps
+Show number of completed laps from current stint and estimated total stint laps.
+
+Note, this option is only available for LMU, and `enable_restapi_access` must be enabled for accessing stint data.
+
     show_energy_remaining
 Show remaining virtual energy reading in percentage from each driver, with 4 different states:
 - Unavailable: virtual energy reading is not available currently, default color grey.
@@ -3368,7 +3387,7 @@ Note, pit out position prediction is based on `delta best` data which scaled wit
 For accurate prediction, the location of `pit out line` must be found first. And since each track has different pit out line location, it is required to `pit out` at least `once per session` to mark the correct pit out line location. This can be easily done by driving out of pit lane.
 
     show_pitout_prediction_while_requested_pitstop
-Show estimated pit out on-track position indication while player has requested pitstop and not in pit lane.
+Show estimated pit out on-track position indication while player has requested pit stop and not in pit lane.
 
     number_of_prediction
 Set number of pit out prediction to display. Value range is limited in `1` to `20`.
