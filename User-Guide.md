@@ -938,7 +938,7 @@ To reset all classes setting to default, click `Reset` button; or manually delet
 
 Brake editor is used for editing [Brakes Preset](#brakes-preset). Note, any changes will only be saved and take effect after clicking `Apply` or `Save` Button.
 
-`Brake name` column is full vehicle class name plus brake name that must match in-game vehicle.
+`Brake name` column is full vehicle class name plus brake name that must match in-game vehicle. Brand name may also be added if vehicle brand data is available.
 
 `Failure (mm)` column is millimeter thickness threshold at brake failure and affects brake wear calculation. See [Brake Wear](#brake-wear) widget for details.
 
@@ -1488,18 +1488,20 @@ Note, brake maximum thickness (for percentage wear calculation) is retrieved at 
 
 Brake failure thickness is millimeter thickness threshold at brake failure, which affects brake wear calculation accuracy, and can be customized for specific vehicle class in [Brake Editor](#brake-editor).
 
-For example, if `brake thickness` is `40`mm, and `failure thickness` is `25`mm, then `effective thickness` is `40 - 25 = 15mm`.
+For example, if `brake thickness` is `40`mm, and `failure thickness` is `25`mm, then `effective thickness` is `40 - 25 = 15mm`. And brake fails upon reaching `25`mm thickness. Note, each installed brake may have a random failure thickness variation of `±0.1`mm.
 
-Since brake failure thickness threshold data is not available from game API, it may require testing to find out, and may vary from vehicle to vehicle. Front brake failure thickness threshold can be different from rear brake. Thickness threshold value should not exceed brake maximum thickness, otherwise brake wear readings will not be displayed correctly.
+Since brake failure thickness threshold data is not available from game API, it requires testing to find out, and may vary from vehicle to vehicle. Front brake failure thickness threshold can be different from rear brake. Thickness threshold value should not exceed brake maximum thickness, otherwise brake wear readings will not be displayed correctly.
 
-Note, failure thickness values from most recent brake failure are logged and can be found in `Show Log` dialog from Help menu.
+Note, failure thickness values are automatically saved to `brakes.json` preset when brakes failed, and most recent brake failures are logged and can be found in `Show Log` dialog from Help menu.
 
-Some reference brake failure thickness threshold (may not be accurate):
-`Hypercar` and `P2` classes in `LMU` usually have `25`mm brake failure threshold.
-`GTE` and `LMGT3` class in `LMU` usually has `30`mm brake failure threshold.
+**Tips for testing failure thickness:**
+
+Before start, make sure vehicle brand data is imported via [Vehicle Brand Editor](#vehicle-brand-editor). This is necessary to save brake failure thickness settings per vehicle brand.
+
+First, set all `brake duct` settings to `closed` in car setup, then keeps brakes on while driving at around 100kph speed until brakes failed (use brake bias to control front and rear wear rate), and failure thickness value will be automatically saved for this vehicle. Be aware that testing may take a very long time for some vehicles.
 
     show_remaining
-Show total remaining brake in percentage that changes color according to wear.
+Show total remaining brake in percentage that changes color according to wear. A `FAIL` text will be shown on failed brakes.
 
     show_wear_difference
 Show estimated brake wear difference per lap (at least one valid lap is required).
@@ -2520,16 +2522,22 @@ Show filtered pedal input if available. Note, some vehicles may not provide filt
 
 Note, this widget is designed for `LMU`. Most readings are not available for `RF2` due to lack of API data.
 
+    lengthy_stop_duration_threshold
+Set warning threshold for lengthy pit stop duration in seconds. Default is `60` seconds. This option can be useful to check for unusually long pit stop duration, such as repairing.
+
     pass_duration
 Show estimated pit-lane pass through (drive-through) time, calculated from pit-entry to pit-exit line. Average accuracy is within `0.5` seconds. Note, for any new tracks, at least one pit-lane pass through is required to record data for pass through time calculation.
+
+    pit_timer
+Show pit timer, useful for comparing against other pit time readings.
 
     stop_duration
 Show estimated pit stop time while making a service stop or serving a penalty, calculated according to each setting from MFD `Pitstop` page and underlying service timing and concurrency differences. Average accuracy is within `1` seconds.
 
 Note, for unscheduled pit stop (without requesting pit), game sometimes will add random amount extra delay (as part of pit crew preparation time) on top of pit stop time. To avoid this, always requests pit before entering pit.
 
-    maximum_delay
-Show maximum total random delay which game may add on top of pit stop time. For example, if estimated pit stop time is `12.0`s, and maximum delay is `+3.0`s, then final pit stop time will be between `12.0`s and `15.0`s.
+    minimum_total_duration
+Show estimated minimum total pit time, which is the sum of `pass_duration`, `stop_duration`, and `additional_pitstop_time`. Note, this reading is recalculated only while not in pit lane.
 
     stop_go_penalty_time
 Set stop go penalty time in seconds. Default value is `10` seconds. Note, this value is only used if penalty time data is not available from game API.
@@ -2537,14 +2545,17 @@ Set stop go penalty time in seconds. Default value is `10` seconds. Note, this v
     additional_pitstop_time
 Set additional pit stop time that is not part of `pass_duration` or `stop_duration`. Default value is `2` seconds, which is the average time it takes to decelerate and accelerate towards and away from pit spot.
 
-    minimum_total_duration
-Show estimated minimum total pit time, which is the sum of `pass_duration`, `stop_duration`, and `additional_pitstop_time`. Note, this reading is recalculated only while not in pit lane.
+    show_maximum_delay
+Show `maximum_delay` and `maximum_total_duration` column.
+
+    maximum_delay
+Show maximum total random delay which game may add on top of pit stop time. For example, if estimated pit stop time is `12.0`s, and maximum delay is `+3.0`s, then final pit stop time will be between `12.0`s and `15.0`s.
 
     maximum_total_duration
 Show estimated maximum total pit time, which is the sum of `minimum_total_duration` and `maximum_delay`. Note, this reading is recalculated only while not in pit lane.
 
-    pit_timer
-Show pit timer, useful for comparing against other pit time readings.
+    show_relative_refilling
+Show `actual_relative_refill` and `total_relative_refill` column.
 
     actual_relative_refill
 Show actual relative refilling, as the total additional fuel or virtual energy that will be added in next pit stop according to remaining fuel or virtual energy and user refill setting from MFD `Pitstop` page.
