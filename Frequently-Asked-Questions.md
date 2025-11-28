@@ -37,6 +37,23 @@ It works as following:
 2. `Shared memory plugin` gets data from `game API`, then outputs API data into `Shared memory` blocks.
 3. TinyPedal reads data from `Shared memory` blocks, then displays data on screen.
 
+### Q: Can TinyPedal change or modify game data by accessing Rest API?
+No, TinyPedal cannot do that. Same with `shared memory API`, TinyPedal only reads API data from `Rest API`, TinyPedal does not change or modify game API data.
+
+There is a common misunderstanding that accessing LMU's Rest API can cause game setting to be changed, but this is not entirely true.
+
+Rest API uses specific HTTP methods, notably the `GET`, `POST`, `PUT`, `DELETE` methods, where only `POST`, `PUT`, `DELETE` methods can modify game API data, while `GET` method can only retrieve and read data. That means any third party software that uses one of the `POST`, `PUT`, `DELETE` methods can modify API data, while `GET` method cannot.
+
+However, in TinyPedal, Rest API accessing is solely based on `HTTP GET` method (feel free to check out source code if in doubt), which only retrieves data from game API, and this `HTTP GET` method cannot change or modify game API data, as mentioned above.
+
+If you see game API/data changed, check out other `third party software` or `plugins` that may have been accessing game's Rest API using `POST`, `PUT`, or `DELETE` methods which may cause unwanted issues.
+
+For those still hold doubts, you can always disable Rest API accessing by turning off `Enable RestAPI Access` option in `Telemetry API` dialog.
+
+Some reference links to HTTP methods, explanations, and specifications:
+- https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
+- https://httpwg.org/specs/rfc9110.html#GET
+
 ### Q: How to capture overlay in OBS stream?
 For windows platform, currently it is only possible to capture overlay by using `Display Capture` to capture entire screen in OBS.
 
