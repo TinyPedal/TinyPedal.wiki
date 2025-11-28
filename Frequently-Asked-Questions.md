@@ -54,6 +54,12 @@ Some reference links to HTTP methods, explanations, and specifications:
 - https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods
 - https://httpwg.org/specs/rfc9110.html#GET
 
+Additional notes to the known `LMU MFD pitstop menu flickering` issue:
+
+Since TinyPedal only uses `HTTP GET` method, it cannot change pitstop menu setting, so the flickering is only "visual", as long as you use TinyPedal only.
+
+However, if there are other third party software or plugins that are also running the same time and using `POST`, `PUT`, or `DELETE` methods, then those software or plugins can change game data (such as MFD setting) unexpectedly.
+
 ### Q: How to capture overlay in OBS stream?
 For windows platform, currently it is only possible to capture overlay by using `Display Capture` to capture entire screen in OBS.
 
