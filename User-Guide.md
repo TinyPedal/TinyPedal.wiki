@@ -339,6 +339,9 @@ Set PySide (Qt for Python) module version. Set `2` for PySide2 (default). Set `6
     api_name
 Set API name for accessing data from supported API.
 
+    enable_api_selection_from_preset
+Set `true` to remember and load API selection from preset; set `false` to select API globally for all presets.
+
 [**`Back to Top`**](#)
 
 
@@ -750,6 +753,8 @@ Note, [Notes Module](#notes-module) must be enabled to allow pace notes playback
 
 Click `Playback Enabled` or `Playback Disabled` button to quickly enable or disable pace notes playback. Disabling this option does not affect `Notes Module` or `Pace notes Widget`.
 
+Click `Enable Playback While in Pit Lane` check box to enable or disable pace notes playback while in pit lane. This option takes immediate effect when changed.
+
 Enable `Manually Select Pace Notes File` check box to disable auto-file-name matching, and manually select a pace notes file that can be played on any track. By default, pace notes file is automatically loaded from `pace_notes_path` if a file that matches current track name is found. This option takes immediate effect when changed.
 
 `Sound file path` sets path for loading pace notes sound files that matches name value (exclude file extension) from `pace note` column found in pace notes file. If no sound file found, sound won't be played. This option takes immediate effect when changed.
@@ -892,6 +897,10 @@ To reset personal best lap time to default, right-click on personal best lap tim
 
 `PB` column is personal best lap time. This value can be reset via right-click menu.
 
+`Qualifying` column is personal best lap time from qualifying session only. This value can be reset via right-click menu.
+
+`Race` column is personal best lap time from race session only. This value can be reset via right-click menu.
+
 `Km` column is total driven distance in kilometers. Note, `odometer_unit` setting from [Units](#units) affects how this column is displayed.
 
 `Hours` column is total time spent in driving (only counts when vehicle speed higher than 1 m/s).
@@ -904,7 +913,7 @@ To reset personal best lap time to default, right-click on personal best lap tim
 
 `Penalties` column is total penalties received in race. Non-race penalties are not recorded.
 
-`Races` column is total races completed.
+`Finishes` column is total races completed.
 
 `Wins` column is total races won.
 
@@ -1206,10 +1215,10 @@ Enable delta module.
 Set minimum recording distance (in meters) between each lap time sample. Default value is `5` meters. Lower value may result more samples recorded and bigger file size; higher value may result less samples recorded and inaccuracy. Recommended value range in `5` to `10` meters.
 
     delta_smoothing_samples
-Set number of samples for reducing data fluctuation. Value range in `1` to `100`. Higher value results more smoothness, but may lose accuracy. Default is `30` samples. Set to `1` to disable smoothing.
+Set number of samples for reducing data fluctuation. Higher value results more smoothness, but may lose accuracy. Default is `30` samples. Set to `1` to disable smoothing.
 
     laptime_pace_samples
-Set number of samples for average laptime pace calculation (EMA). Value range in `1` to `20`. Default is `6` samples. Set `1` to disable averaging. Note, initial laptime pace is always based on player's all time personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
+Set number of samples for average laptime pace calculation. Default is `6` samples. Set `1` to disable averaging. Note, initial laptime pace is always based on player's all time personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
 
     laptime_pace_margin
 Set additional margin for laptime pace that cannot exceed the sum of previous `laptime pace` and `margin`. This option is used to minimize the impact of unusually slow laptime. Default value is `5` seconds. Minimum value is limited to `0.1`.
@@ -1649,6 +1658,9 @@ Set body parts inner gap in pixels.
     part_width
 Set body parts width in pixels. Minimum value is limited to `1`.
 
+    parts_width_ratio
+Set width ratio between side and center body parts. Value range in `0.1` to `1.0`.
+
     parts_max_width, parts_max_height
 Set maximum body parts width, height in pixels. Minimum value is limited to `4`.
 
@@ -1660,6 +1672,15 @@ Show widget background.
 
     suspension_damage_*_threshold
 Set suspension damage level percentage threshold for suspension damage color indication, which better reflects severity of suspension damage that would affect handling.
+
+    show_detached_warning_flash
+Show warning flash for detached parts, such as wings and wheels.
+
+    warning_flash_highlight_duration
+Set color highlight duration for each warning flash. Default is `0.5` seconds. Minimum value is limited to `0.2`.
+
+    warning_flash_interval
+Set minimum time interval between each warning flash. Default is `0.5` seconds. Minimum value is limited to `0.2`.
 
     show_last_impact_cone
 Show cone indicator towards last known impact (collision) position.
@@ -2509,6 +2530,12 @@ Set maximum P2P activation time per lap, unit in seconds.
     show_background
 Show background color. Turn off to show text only.
 
+    show_pit_notes_while_in_pit
+Show custom notes while in pit lane.
+
+    pit_notes_text, pit_comments_text
+Set custom notes and comments to be displayed while in pit lane.
+
     show_pace_notes
 Show nearest pace notes info behind current vehicle position.
 
@@ -2635,6 +2662,9 @@ Sets global scale of radar display. Default is `6`, which is 6 times of original
     radar_radius
 Set the radar display area by radius(unit meter). Default is `30` meters. Minimum value is limited to `5`.
 
+    show_vehicle_orientation
+Show opponent vehicle orientation (heading) relative to player. Disable this option to show player and opponent vehicle headings in parallel.
+
     vehicle_length, vehicle_width
 Set vehicle overall size (length and width), value in meters.
 
@@ -2735,7 +2765,7 @@ The three values define an invisible rectangle area(unit meter) that hides any v
 Set wheelbase in millimeters, for used in rake angle calculation.
 
     rake_angle_smoothing_samples
-Set number of samples for reducing data fluctuation. Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
+Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
 
     show_degree_sign
 Set `true` to show degree sign for rake angle value.
@@ -2833,11 +2863,13 @@ Highlight the fastest last lap time within the same class if available.
     show_position_in_class
 Show driver's position standing in class.
 
-    show_class
-Show vehicle class categories. Class name and color are fully customizable, see [Vehicle Class Editor](#vehicle-class-editor) section for details.
+    show_class_style_for_position_in_class
+Show class style background color for position in class.
 
-    show_random_color_for_unknown_class
-Show random color for unknown class name that is not defined in `classes.json` preset.
+    show_class
+Show vehicle class categories. Class alias name and color are fully customizable in `classes.json` preset, see [Vehicle Class Editor](#vehicle-class-editor) section for details.
+
+Note, random color will be displayed for unknown class name that is not defined in `classes.json` preset.
 
     class_width
 Set class name display width, value is in chars, `4` = 4 chars wide. Set to `0` to hide class name while showing only class color.
@@ -2994,7 +3026,7 @@ Set detection range (in seconds) near (after) start/finish line to show color in
 Set detection range (in seconds) near (before) start/finish line to show color indicator when vehicle is within the range (or less). Default is `20` seconds. Default color is orange.
 
     leader_laptime_pace_samples
-Set number of samples for average laptime pace calculation (EMA). Value range in `1` to `20`. Default is `6` samples. Set `1` to disable averaging.
+Set number of samples for average laptime pace calculation. Default is `6` samples. Set `1` to disable averaging.
 
 Note, initial laptime pace is always based on leader's session personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
 
@@ -3057,7 +3089,7 @@ Set `true` to show degree and percentage sign.
 Set front and rear wheel track in millimeters, for used in roll angle calculation. Default is `2000` millimeters.
 
     roll_angle_smoothing_samples, roll_angle_ratio_smoothing_samples
-Set number of samples for reducing data fluctuation. Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
+Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
 
     show_roll_angle_difference
 Show roll angle difference between front and rear roll angles.
@@ -3359,7 +3391,7 @@ Show system's overall CPU utilization (percent) and memory usage (GB). Note, sam
 Show TinyPedal's CPU utilization (percent) and memory usage (MB).
 
     average_samples
-Set number of samples for average CPU utilization calculation (EMA). Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable averaging.
+Set number of samples for average CPU utilization calculation. Lower value may result more fluctuated reading. Set `1` to disable averaging.
 
 [**`Back to Top`**](#)
 
@@ -3403,6 +3435,9 @@ Show personal current average lap time pace, this reading is also used in real-t
 ## Track map
 **This widget displays track map and standings. Note: at least one complete and valid lap is required to generate track map.**
 
+    vehicle_scale, vehicle_scale_player
+Set vehicle scale that multiplies base vehicle size. Note, base vehicle size is determined by `font size` and `bar padding`. Minimum scale is limited to `1.0`.
+
     display_orientation
 Set track map display orientation in degrees. For example, a `270` value will rotate map by `270` degrees clockwise. Default value is `0`, which always displays track map `North Up` in game's coordinate system.
 
@@ -3433,6 +3468,12 @@ Show start line mark.
     show_sector_line
 Show sector line mark.
 
+    show_proximity_circle
+Show proximity circle around player's position, which helps to quickly spot player and nearby opponents on map.
+
+    proximity_circle_radius
+Set proximity circle radius in meters. Default radius is `150` meters.
+
     show_vehicle_standings
 Show vehicle standings info on track map. Note, if `enable_multi_class_styling` is enabled, position in class will be displayed for each vehicle class instead.
 
@@ -3441,6 +3482,9 @@ Show vehicles in multi-class color styles on map instead. Multi-class color can 
 
 Note, while multi-class styling is enabled, following color styles will not be displayed:
 `vehicle_color_player`, `vehicle_color_leader`, `vehicle_color_same_lap`, `vehicle_color_laps_ahead`, `vehicle_color_laps_behind`.
+
+    show_custom_player_color_in_multi_class
+Show custom player vehicle color (defined in `vehicle_color_player` option) while `enable_multi_class_styling` option is enabled.
 
     show_position_in_class
 Show position in class while `enable_multi_class_styling` option is also enabled, otherwise this option has no effect.
@@ -3617,7 +3661,7 @@ Show carcass temeperature rate of change for a specific time interval.
 Set time interval in seconds for rate of change calculation. Default interval is `5` seconds. Minimum interval is limited to `1` second, maximum interval is limited to `60` seconds.
 
     rate_of_change_smoothing_samples
-Set number of samples for reducing data fluctuation. Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
+Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
 
     show_tyre_compound
 Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
@@ -3848,18 +3892,34 @@ Show left to right weight distribution in percentage.
 Show cross weight (known as `wedge`) in percentage.
 
     smoothing_samples
-Set number of samples for reducing data fluctuation. Value range in `1` to `500`. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
+Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
 
 [**`Back to Top`**](#)
 
 
-## Wheel alignment
-**This widget displays camber and toe-in info.**
+## Wheel camber
+**This widget displays wheel camber info.**
 
-    show_camber
-Show camber in degree.
+Note, all camber readings are in degrees.
 
-    show_toe_in
-Show toe-in in degree.
+    show_camber_difference
+Show camber difference between left and right wheel on the same axle, useful for quickly checking misalignment while driving.
+
+    camber_smoothing_samples, camber_difference_smoothing_samples
+Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
+
+[**`Back to Top`**](#)
+
+
+## Wheel toe
+**This widget displays wheel toe info.**
+
+Note, all toe readings are in degrees. Positive reading indicates toe-in; negative indicates toe-out.
+
+    show_total_toe_angle
+Show total toe angle between left and right wheel on the same axle, useful for quickly checking amount total toe angle while driving.
+
+    toe_in_smoothing_samples, total_toe_angle_smoothing_samples
+Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
 
 [**`Back to Top`**](#)
