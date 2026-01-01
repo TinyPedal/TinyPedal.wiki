@@ -369,6 +369,11 @@ Set character encoding for displaying text in correct encoding. Available encodi
     enable_restapi_access
 Enable Rest API accessing, which connects to game's Rest API for accessing additional data that is not available through sharedmemory API.
 
+    restapi_update_interval
+Set update interval (in milliseconds) for requesting data from Rest API.
+
+Note, minimum update interval is hard-limited to `200` milliseconds or higher, and some data are accessed `only once` per garage-exit. Update interval is auto-delayed up to `5` seconds if has not received new data recently. See individual data description for details.
+
     url_host
 Set Rest API host address. Default is `localhost`.
 
@@ -430,6 +435,11 @@ Set character encoding for displaying text in correct encoding. Available encodi
 
     enable_restapi_access
 Enable Rest API accessing, which connects to game's Rest API for accessing additional data that is not available through sharedmemory API.
+
+    restapi_update_interval
+Set update interval (in milliseconds) for requesting data from Rest API.
+
+Note, minimum update interval is hard-limited to `200` milliseconds or higher, and some data are accessed `only once` per garage-exit. Update interval is auto-delayed up to `5` seconds if has not received new data recently. See individual data description for details.
 
     url_host
 Set Rest API host address. Default is `localhost`.
@@ -2241,6 +2251,20 @@ Set number of target slots for more completable laps. Default is `3`. Range in `
     number_of_less_laps
 Set number of target slots for less completable laps. Default is `0`. Range in `0` to `5`.
 
+    enable_pit_entry_bias
+Auto calibrate target fuel (or energy) saving bias towards either pit entry position or finish line, depending on number of estimated remaining pit stops.
+
+This feature is made specially for tracks that have pit entry position located far away from finish line, which it is necessary to take pit entry position into fuel saving calculation for increased accuracy.
+
+While enabled, a new `BIAS` column will be added, which shows amount added fuel (or energy) bias towards pit entry position, as well as percentage pit entry bias from finish line, When bias is `0`, it means there is no pit entry bias added.
+
+**Important notes:** Do not enable this feature if you are not sure what it does. You must enter pit at least once to record pit entry position of the track for this feature to work.
+
+    remaining_pitstop_threshold
+Set number of remaining pit stops threshold for auto calibrating target fuel (or energy) saving bias. Default value is `0.1`.
+
+Fuel (or energy) saving calculation is biased towards pit entry position when number of estimated remaining pit stops is greater than the threshold, otherwise biased towards finish line.
+
 [**`Back to Top`**](#)
 
 
@@ -2296,7 +2320,7 @@ Show RPM reading text on RPM bar.
 This value multiplies max RPM value, which sets relative safe RPM range for RPM color indicator (changes gear widget background color upon reaching this RPM value).
 
     rpm_multiplier_redline
-This value multiplies max RPM value, which sets relative near-max RPM range for RPM color indicator.
+This value multiplies max RPM value, which sets relative redline RPM range for RPM color indicator.
 
     rpm_multiplier_critical
 This value multiplies max RPM value, which sets critical RPM range for RPM color indicator.
@@ -3100,6 +3124,45 @@ Show roll angle ratio between front and rear. 50% indicates equal roll angle; le
 [**`Back to Top`**](#)
 
 
+## RPM LED
+**This widget displays RPM LED info.**
+
+    number_of_led
+Set number of LED to display. Minimum LED is limited to `3`.
+
+    enable_double_side_led
+Enable `Outside to Center` LED layout (as opposite to `Left to Right` layout). While this option is enabled, total number of LED is doubled.
+
+    led_width, led_height, led_radius
+Set LED width, height, radius in pixels. To achieve circle LED, set a higher radius value.
+
+    rpm_multiplier_low
+This value multiplies max RPM value, which sets starting range of RPM LED.
+
+    rpm_multiplier_safe
+This value multiplies max RPM value, which sets safe range of RPM LED.
+
+    rpm_multiplier_redline
+This value multiplies max RPM value, which sets redline range of RPM LED.
+
+    rpm_multiplier_critical
+This value multiplies max RPM value, which sets critical range of RPM LED.
+
+    rpm_multiplier_over_rev
+This value multiplies max RPM value, which sets over rev range of RPM LED.
+
+    show_rpm_flickering_above_critical
+Show flickering effects when RPM is above critical range and gear is lower than max gear.
+
+    show_speed_limiter_flash
+Show RPM LED flash effect when speed limiter is activated.
+
+    speed_limiter_flash_interval
+Set minimum time interval between each LED flash. Default is `0.25` seconds. Minimum value is limited to `0.2`.
+
+[**`Back to Top`**](#)
+
+
 ## Sectors
 **This widget displays sectors timing info.**
 
@@ -3232,6 +3295,9 @@ Show driver's last lap time or pit timer if available. If `show_best_laptime` is
 
     show_best_laptime
 Show driver's session best lap time.
+
+    show_best_laptime_from_recent_laps_in_race
+Show driver's best lap time from (five) most recent laps in race session. This option provides a better view of driver's recent performance during longer race.
 
     show_delta_laptime
 Show lap time difference (delta) between player and opponents from most recent laps (up to 5 recent lap time records). The default layout order shows delta lap time records from right side column (most recent lap) to left.
@@ -3837,6 +3903,36 @@ Show rain precipitation in percentage.
 
     show_wetness
 Show average surface wetness in percentage.
+
+    show_rubber_coverage_while_dry
+Show rough estimate of rubber coverage (percent) based on total number of laps done by all drivers while road surface is dry.
+
+Note, rubber coverage reading may not be accurate during `practice session` in multiplayer, as some API data will be lost or reset while people joining or leaving server. This does not affect `qualifying` and `race` session.
+
+| Rubber Coverage | Equivalent Grip | Equivalent Laps (LMU) | Equivalent Laps (RF2) |
+|:-:|:-:|:-:|:-:|
+| 0.0 (0%) | Green | 0+ | 0+ |
+| 0.25 (25%) | Light | 600+ | 300+ |
+| 0.5 (50%) | Medium |  1200+ | 600+ |
+| 0.75 (75%) | Heavy (High) | 2000+ (Median) | 1000+ (Median) |
+| 1.0 (100%) | Saturated | 4000+ | 2000+ |
+
+**Note, all data from above table are rough estimate based on testing.*
+
+    rubber_median_laps
+Set median laps at the point when grip becomes `Heavy (High)` for calculating accurate rubber coverage. Default median laps is `2000`. This value may vary from different games, see above table for reference.
+
+    rubber_time_scale_*
+Set time scale multiplier for calculating rubber coverage in corresponding sessions (practice, qualifying, race). This value should match `Realroad Time Scale` session setting from game. For `static` rubber, set time scale to `0`.
+
+Note, since Realroad Time Scale data is not available from game API, it is required to manually set the value.
+
+Most online servers use default `1.0` Realroad Time Scale setting during `qualifying` and `race` session, while some servers may use `static` setting during `practice` session only.
+
+    starting_rubber_*
+Set starting rubber coverage (percent) in corresponding sessions (practice, qualifying, race).
+
+Note, since session starting rubber coverage data is not available from game API, it is required to manually set the value.
 
     temperature_trend_interval, raininess_trend_interval, wetness_trend_interval
 Set weather change trend interval in seconds for temperature, raininess, surface wetness readings. Default interval is `60` seconds.
