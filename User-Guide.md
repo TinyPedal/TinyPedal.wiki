@@ -1042,6 +1042,8 @@ Track info editor is used for editing [Tracks Preset](#tracks-preset). Note, any
 
 `Pit speed (m/s)` column is pit lane speed limit (in meters per second). This value is automatically recorded or updated by [Mapping Module](#mapping-module). Note, vehicle pit limiter must be activated while in pit lane to allow recording speed limit.
 
+`Speed trap (m)` column is speed trap position (in meters) relative to track length. To manually set speed trap position at your current on-track position, `Right-Click` on corresponding track's speed trap column and select `Set from Telemetry`.
+
 To add new track, click `Add` button. Note, the editor can auto-detect and fill-in missing track found from current active session, existing data will not be changed.
 
 To sort track name in orders, click `Sort` button.
@@ -1391,6 +1393,18 @@ Set position sampling interval for cornering radius calculation. Value range in 
     minimum_delta_distance
 Set minimum recording distance (in meters) between each tyre wear sample. Default value is `5` meters. Lower value may result more samples recorded and bigger file size; higher value may result less samples recorded and inaccuracy. Recommended value range in `5` to `10` meters.
 
+    enable_suspension_measurement_while_offroad
+Enable suspension travel measurement while vehicle is offroad. This option should be disabled for road racing for more accurate suspension measurement. This option is disabled by default.
+
+    average_suspension_position_samples
+Set amount samples for calculating average suspension position, which helps to filter out unusual data. Default is `20`. Minimum value is limited to `3`.
+
+    average_suspension_position_margin
+Set additional margin that cannot exceed the sum of previous `average suspension position` and `margin`. This option is used to minimize the impact of unusual data. Default value is `1` millimeter. Minimum value is limited to `0.1`.
+
+    wheel_lift_off_threshold
+Set millimeter threshold of tyre vertical deflection for detecting lifted wheels. Suspension travel is not calculated from wheel that is lifted off the ground (as below the threshold). Default threshold is `1` millimeter. Set to `-1` to always calculate suspension travel even if wheel is lifted off.
+
 [**`Back to Top`**](#)
 
 
@@ -1506,6 +1520,9 @@ Set percentage threshold for counting wheel lock duration under braking. `0.3` m
 
 ## Brake pressure
 **This widget displays visualized percentage brake pressure info.**
+
+    show_brake_input
+Show raw brake input on each brake. This option can be useful to check amount difference between brake input and applied brake pressure.
 
 [**`Back to Top`**](#)
 
@@ -2654,17 +2671,8 @@ Set stop go penalty time in seconds. Default value is `10` seconds. Note, this v
     additional_pitstop_time
 Set additional pit stop time that is not part of `pass_duration` or `stop_duration`. Default value is `2` seconds, which is the average time it takes to decelerate and accelerate towards and away from pit spot.
 
-    show_maximum_delay
-Show `maximum_delay` and `maximum_total_duration` column.
-
-    maximum_delay
-Show maximum total random delay which game may add on top of pit stop time. For example, if estimated pit stop time is `12.0`s, and maximum delay is `+3.0`s, then final pit stop time will be between `12.0`s and `15.0`s.
-
-    maximum_total_duration
-Show estimated maximum total pit time, which is the sum of `minimum_total_duration` and `maximum_delay`. Note, this reading is recalculated only while not in pit lane.
-
     show_relative_refilling
-Show `actual_relative_refill` and `total_relative_refill` column.
+Show `actual_relative_refill` and `total_relative_refill` columns.
 
     actual_relative_refill
 Show actual relative refilling, as the total additional fuel or virtual energy that will be added in next pit stop according to remaining fuel or virtual energy and user refill setting from MFD `Pitstop` page.
@@ -2673,6 +2681,15 @@ Show actual relative refilling, as the total additional fuel or virtual energy t
 Show total relative refilling, as the total additional fuel or virtual energy that is required to finish the race. This is the same value as seen from `refill` column of Fuel Widget or Virtual energy Widget.
 
 With both `actual` and `total` relative refilling readings, users can determine precisely how much fuel or virtual energy that will be added in next pit stop, and whether the refilling will be enough or more pit stops are required.
+
+    show_pit_occupancy
+Show `pit_occupancy` and `pit_requests` columns.
+
+    pit_occupancy
+Show number of vehicles that stopped in pit lane, and number of vehicles currently in pit lane (whether passing or stopped). This does not include vehicles that are parked in garage.
+
+    pit_requests
+Show number of vehicles that requested for pit stop, and number of vehicles currently outside pit lane.
 
 [**`Back to Top`**](#)
 
@@ -2908,7 +2925,7 @@ Set custom pit status text which shows when driver is in pit.
 Set custom garage status text which shows when driver is in garage.
 
     yellow_flag_status_text
-Set custom yellow flag status text which shows when driver causes (or likely to) yellow flag. Note, unlike in-game yellow flag, the indicator is always displayed when driver's speed is below 28kph (outside of pit lane), regardless whether driver has caused yellow flag on track.
+Set custom yellow flag status text which shows when driver causes (or likely to) yellow flag. Note, unlike in-game yellow flag, the indicator is always displayed when driver's speed is below 28kph (outside pit lane), regardless whether driver has caused yellow flag on track.
 
     show_tyre_compound
 Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
@@ -3342,6 +3359,11 @@ The integrity reading is calculated from hull damage, detachable wheels and part
 - High integrity (lightly damaged hull), from `9` to `5` (default color blue).
 - Low integrity (severely damaged hull, and most likely has detached wheels or parts), from `4` to `0` (default color red).
 
+    show_speed_trap
+Show fastest recorded speed of each driver per lap at user-defined speed trap position on track. This option can be useful to keep track of each driver's straight line performance from most recent lap.
+
+Note, speed trap position is defined in `tracks.json` preset, which can be customized via [Track Info Editor](#track-info-editor). Default speed trap position is set at start/finish line.
+
 [**`Back to Top`**](#)
 
 
@@ -3439,10 +3461,51 @@ Show percentage force ratio between each and total suspension force. Set `false`
 **This widget displays visualized suspension position info.**
 
     position_max_range
-Set visualized maximum suspension position display range (millimeter).
+Set visualized maximum display range of suspension position (millimeter).
 
     show_third_spring_position_mark
 Show front and rear third spring position mark relative to each suspension position.
+
+    show_maximum_position_range
+Show a visualized line indicating maximum suspension position range under compression, which can be useful to check suspension travel limits. While this option enabled, the suspension position line will also change its color to match `maximum_position_range_color` when reaching maximum position. The visualized line will not be displayed if maximum position range is negative (such as with too much packers).
+
+Note, maximum suspension position calculation is handled by [Wheels Module](#wheels-module), and is not updated while in pit lane, and resets when exiting pit lane. A minimum of two laps are required to get sensible readings.
+
+[**`Back to Top`**](#)
+
+
+## Suspension travel
+**This widget displays suspension travel info.**
+
+Note, suspension travel data calculation is handled by [Wheels Module](#wheels-module), and is not updated while in pit lane, and resets when exiting pit lane.
+
+Static suspension position is measured only while car is stationary on track or in garage stall (neutral gear and no throttle). Measurement is disabled in pit lane, as car can be lifted by pit crew which would result incorrect readings.
+
+A minimum of two laps are required to get sensible readings.
+
+    show_total_travel
+Show total travel (millimeter) between minimum and maximum recorded suspension position.
+
+    show_bump_travel
+Show bump travel (millimeter) between static and maximum recorded suspension position. Note, bump travel may not be available if static suspension position was not recorded.
+
+    show_rebound_travel
+Show rebound travel (millimeter) between static and minimum recorded suspension position. Note, rebound travel may not be available if static suspension position was not recorded.
+
+    show_travel_ratio
+Show travel ratio (percentage) between bump travel and total travel. For example, a `70%` reading indicates 70% of travel is spent in bump, and 30% of travel in rebound. A `50%` reading indicates equal travel in bump and rebound travel.
+
+    show_minimum_position
+Show minimum recorded suspension position under extension (millimeter).
+
+    show_maximum_position
+Show maximum recorded suspension position under compression (millimeter).
+
+    show_live_position
+Show current suspension position (millimeter).
+
+    show_live_position_relative_to_static_position
+Show current suspension position (millimeter) relative to static position instead.
 
 [**`Back to Top`**](#)
 
