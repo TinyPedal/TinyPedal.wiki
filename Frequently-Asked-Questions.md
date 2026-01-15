@@ -1,5 +1,18 @@
 ## General
 
+### Q: Game is stuttering, is TinyPedal using too much CPU?
+This is a common question regarding TinyPedal and game performance. There are usually wild speculations on third party APPs that would cause game performance issue when game is stuttering.
+
+Fortunately, TinyPedal comes with a `System Performance` Widget, which allows user to monitor `CPU` and `Memory` usage from both `TinyPedal` and `Operation System`. So if there is any game stuttering or performance issue, be sure to check out "System Performance" Widget first to rule out any unrelated performance issue that may be caused by other things. See [System Performance](../User-Guide#system-performance) section in User Guide for details.
+
+Note, widgets and modules in TinyPedal are highly optimized and extensively tested before release.
+
+**Notes on G-Sync (or similar issues):**
+
+Since currently TinyPedal only utilizes CPU, it may not be compatible with G-Sync, especially when game is running in borderless or windowed mode. So it is possible that game may stutter if TinyPedal is running while G-Sync is enabled, as already reported by a number of users who running with G-Sync.
+
+Unfortunately, it is not possible for TinyPedal to support G-Sync.
+
 ### Q: Widget appears too small on big screen, how to increase widget size?
 For big screen such as 2K or 4K resolution, the recommended way is to enable `High DPI Scaling` mode by toggling `Scale` button on main window status bar, which allows auto-scaling all widgets size and position according to system scaling setting.
 
@@ -22,9 +35,9 @@ Just extract all contents that are inside TinyPedal folder from a newer released
 Note, a newer released version will auto-update old user setting and add new setting after first-time loading. It may still be a good idea to manually backup old setting before updating.
 
 ### Q: Some anti-virus detected potential malware in build files, are the files safe to use?
-All build files currently available from [Releases page](https://github.com/s-victor/TinyPedal/releases) were remotely built from source code using automated [github actions](https://github.com/s-victor/TinyPedal/actions), which the entire `build > upload > release` process is fully automated and there is no intervention. Additional `SHA256` hash sum for each build file was also generated during the build process and included in release notes. Workflow configuration code is in `.github/workflows` directory in repository, and build log can be viewed from `Workflows` in [Actions](https://github.com/s-victor/TinyPedal/actions) page. As long as the build files are downloaded from [Releases page](https://github.com/s-victor/TinyPedal/releases) with matching `SHA256` hash sum, those files are clean and safe to use.
+All build files currently available from [Releases page](https://github.com/TinyPedal/TinyPedal/releases) were remotely built from source code using automated [github actions](https://github.com/TinyPedal/TinyPedal/actions), which the entire `build > upload > release` process is fully automated and there is no intervention. Additional `SHA256` hash sum for each build file was also generated during the build process and included in release notes. Workflow configuration code is in `.github/workflows` directory in repository, and build log can be viewed from `Workflows` in [Actions](https://github.com/TinyPedal/TinyPedal/actions) page. As long as the build files are downloaded from [Releases page](https://github.com/TinyPedal/TinyPedal/releases) with matching `SHA256` hash sum, those files are clean and safe to use.
 
-Alternatively, for those still hold doubts and worried about `false positive` reports, see [Run from source](https://github.com/s-victor/TinyPedal#run-from-source) or [Build executable for windows](https://github.com/s-victor/TinyPedal#build-executable-for-windows) for instructions on how to `run` or `build` the app from `source code`. 
+Alternatively, for those still hold doubts and worried about `false positive` reports, see [Run from source](https://github.com/TinyPedal/TinyPedal#run-from-source) or [Build executable for windows](https://github.com/TinyPedal/TinyPedal#build-executable-for-windows) for instructions on how to `run` or `build` the app from `source code`.
 
 ### Q: Can TinyPedal crash game or cause game to malfunction?
 No, TinyPedal cannot crash game or cause game to malfunction. TinyPedal only accesses (reads) shared memory data that output by shared memory plugin. TinyPedal does not directly interact with game.
@@ -95,7 +108,7 @@ Here are a few tips that could help improve smoothness:
 * Reduce `Post Effects` setting in game.
 
 ### Q: Overlay does not appear while on track?
-1. Make sure The Iron Wolf’s rF2 Shared Memory Map Plugin is installed and enabled in game. See [Requirements](https://github.com/s-victor/TinyPedal#requirements) section for details.
+1. Make sure required plugins are installed and enabled in game. See [Requirements](https://github.com/TinyPedal/TinyPedal#requirements) section for details.
 2. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
 
 ### Q: Cannot connect to Rest API, or see Weather Forecast or Virtual Energy data?
