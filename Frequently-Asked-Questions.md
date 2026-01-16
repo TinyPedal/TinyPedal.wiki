@@ -11,6 +11,11 @@ Since currently TinyPedal only utilizes CPU, it may not be compatible with G-Syn
 
 Unfortunately, it is not possible for TinyPedal to support G-Sync.
 
+### Q: How to prevent overlay from gaining focus over game window?
+This can be easily done by toggling on `Lock Overlay` option from `Overlay` menu in main window (or from tray menu). When overlay is `locked`, widgets cannot be clicked on, nor gaining focus over game window.
+
+It is recommended to `Lock Overlay` after done with widget position adjustment, to avoid clicking on widgets accidentally.
+
 ### Q: Widget appears too small on big screen, how to increase widget size?
 For big screen such as 2K or 4K resolution, the recommended way is to enable `High DPI Scaling` mode by toggling `Scale` button on main window status bar, which allows auto-scaling all widgets size and position according to system scaling setting.
 
@@ -110,12 +115,12 @@ Here are a few tips that could help improve smoothness:
 2. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
 
 ### Q: Cannot connect to Rest API, or see Weather Forecast or Virtual Energy data?
-1. Make sure `RestAPI Module` is enabled from `Module` tab.
-2. Make sure `URL Port` setting in `RestAPI Module` matches `WebUI port` value from game setting file.  
+1. Make sure `Enable RestAPI Access` and related data options are enabled in `Telemetry API` dialog.
+2. Make sure `URL Port` setting in `Telemetry API` dialog matches `WebUI port` value from game setting file.  
 For LMU, setting file is found in `UserData\player\Settings.JSON`.  
 For RF2, setting file is found in `UserData\player\player.JSON`.  
-See User Guide `RestAPI Module` section for details.
-3. Make sure no firewall or antivirus program that would block TinyPedal from accessing network (as required to connect to game's Rest API).
+See User Guide `Telemetry API` section for details.
+3. Make sure no firewall or antivirus program that would block TinyPedal from accessing network as required to connect to game's Rest API.
 
 ### Q: How to get brand logo displayed in standings?
 Make sure TinyPedal can connect to game's `Rest API`. Since brand logo depends on vehicle name data from `Rest API`, you will need to make sure TinyPedal has access to `network` and game's `Rest API`. See above [FAQ about Rest API](#q-cannot-connect-to-rest-api-or-see-weather-forecast-or-virtual-energy-data) for how to check and setup `Rest API` connection correctly.
