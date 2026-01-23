@@ -190,6 +190,16 @@ Track info recording is handled by [Mapping Module](#mapping-module).
 [**`Back to Top`**](#)
 
 
+## Shortcuts preset
+**Shortcuts preset is used for customizing global hotkey binding.**
+
+Shortcuts preset can be customized by accessing [Hotkey Tab](#hotkey) in main window.
+
+`shortcuts.json` preset will be generated and saved in [Global User Configuration](#global-user-configuration) folder after first time launch of the APP.
+
+[**`Back to Top`**](#)
+
+
 # User files
 TinyPedal generates and saves user session data in specific folders defined in `User path`. Session data can be reset by accessing `Reset data` menu from `Overlay` menu in main window; or, delete data file from corresponding folder.
 
@@ -327,6 +337,22 @@ Set PySide (Qt for Python) module version. Set `2` for PySide2 (default). Set `6
 [**`Back to Top`**](#)
 
 
+## Console Log
+**Console log can be accessed in `Show Log` dialog from `Help` menu in main window.**
+
+To save all log, click `Save` button.
+
+To copy all log to clipboard, click `Copy` button.
+
+To clear all log, click `Clear` button.
+
+To refresh log, click `Refresh` button.
+
+To enable auto-refreshing, toggle on `Auto Refresh` check box.
+
+[**`Back to Top`**](#)
+
+
 # Telemetry API
 **Telemetry API options can be accessed from `API` menu in main window.**
 
@@ -341,6 +367,9 @@ Set API name for accessing data from supported API.
 
     enable_api_selection_from_preset
 Set `true` to remember and load API selection from preset; set `false` to select API globally for all presets.
+
+    enable_legacy_api_selection
+Enable legacy API selection. This option is disabled on Windows by default, and enabled on Linux.
 
 [**`Back to Top`**](#)
 
@@ -579,6 +608,9 @@ Auto loading preset is triggered when a new or different game is started and act
 
 This option is disabled by default.
 
+    enable_global_hotkey
+Enable `Global Hotkey` support. This option can be toggled from [Hotkey Tab](#hotkey) in main window.
+
     show_confirmation_for_batch_toggle
 Show confirmation dialog for enabling or disabling all widgets or modules. This option is enabled by default.
 
@@ -677,6 +709,26 @@ To share user path across multiple copies of TinyPedal, user must set path to pl
 [**`Back to Top`**](#)
 
 
+## Notification
+**Notification options can be accessed from `Config` menu in main window.**
+
+Note, notifications are displayed in main window. Click on any notification to quickly switch to corresponding tab. It's recommended to keep all notifications enabled.
+
+    notify_locked_preset
+Show notification for loading locked preset.
+
+    notify_spectate_mode
+Show notification while spectate mode is enabled.
+
+    notify_pace_notes_playback
+Show notification while pace notes playback is enabled.
+
+    notify_global_hotkey
+Show notification while global hotkey is enabled.
+
+[**`Back to Top`**](#)
+
+
 ## Overlay
 **Overlay options can be accessed from `Overlay` menu in main window, or from tray icon menu.**
 
@@ -745,7 +797,7 @@ Set font weight to replace `font_weight` setting of all widgets. Default selecti
 ## Spectate mode
 **Spectate mode can be accessed from `Spectate` tab in main window.**
 
-Click `Enabled` or `Disabled` button to toggle spectate mode on and off. Note, spectate mode can also be enabled by setting `enable_player_index_override` option to `true` in [Telemetry API](#telemetry-api) config.
+Click `Enabled` or `Disabled` button to toggle spectate mode on and off. Note, spectate mode can also be enabled by setting `enable_player_index_override` option to `true` in [Telemetry API](#telemetry-api) dialog.
 
 While Spectate mode is enabled, `double-click` on a player name in the list to access telemetry data and overlay readings from selected player; alternatively, select a player name and click `Spectate` button. Current spectating player name is displayed on top of player name list. Player names are listed in alphabetical order.
 
@@ -757,7 +809,7 @@ Click `Refresh` button to manually refresh player name list.
 
 
 ## Pace notes playback
-**Pace notes playback control panel can be accessed from `Pace Notes` tab in main window.**
+**Pace notes playback control panel can be accessed from `Pacenotes` tab in main window.**
 
 Note, [Notes Module](#notes-module) must be enabled to allow pace notes playback.
 
@@ -778,6 +830,60 @@ Enable `Manually Select Pace Notes File` check box to disable auto-file-name mat
 `Max Queue` sets maximum number of sound files in playback queues. Default is `5` sound files. This option only takes effect after clicked `Apply` button.
 
 `Playback volume` sets output volume for sound file. This option takes immediate effect when adjusted.
+
+[**`Back to Top`**](#)
+
+
+## Hotkey
+**Hotkey control panel can be accessed from `Hotkey` tab in main window.**
+
+Note, hotkey bindings are non-exclusive in TinyPedal, which means they will not interfere with other programs. Hotkey history can be view in [Show Log](#console-log) dialog from `Help` menu. Currently global hotkey feature is not supported on Linux.
+
+Click `Enabled` or `Disabled` button to toggle global hotkey on and off. Note, global hotkey can also be enabled by setting `enable_global_hotkey` option to `true` in [Application](#application) dialog.
+
+To change key binding, click key button on right side of each hotkey option, then in `Key Binding` dialog, press a `key` or `key combination` to register new key binding.
+
+To clear key binding, click `Clear` button from `Key Binding` dialog.
+
+To clear all key bindings, click `Clear All` from `Hotkey Tab`.
+
+### Available options:
+
+    overlay_visibility
+Show or hide overlay.
+
+    overlay_lock
+Lock or unlock overlay.
+
+    vr_compatibility
+Enable or disable VR Compatibility.
+
+    restart_api
+Restart current Telemetry API.
+
+    select_next_api, select_previous_api
+Select next or previous Telemetry API from available API list.
+
+    reload_preset
+Reload current preset.
+
+    load_next_preset, load_previous_preset
+Load next or previous preset relative to current preset (by preset name in ascending order).
+
+    spectate_mode
+Enable or disable spectate mode.
+
+    spectate_next_driver, spectate_previous_driver
+Spectate next or previous driver relative to current driver (by driver's overall standing).
+
+    pace_notes_playback
+Enable or disable pace notes playback.
+
+    restart_application
+Restart TinyPedal.
+
+    quit_application
+Quit TinyPedal.
 
 [**`Back to Top`**](#)
 
@@ -1583,7 +1689,7 @@ For example, if `brake thickness` is `40`mm, and `failure thickness` is `25`mm, 
 
 Since brake failure thickness threshold data is not available from game API, it requires testing to find out, and may vary from vehicle to vehicle. Front brake failure thickness threshold can be different from rear brake. Thickness threshold value should not exceed brake maximum thickness, otherwise brake wear readings will not be displayed correctly.
 
-Note, failure thickness values are automatically saved to `brakes.json` preset when brakes failed, and most recent brake failures are logged and can be found in `Show Log` dialog from Help menu.
+Note, failure thickness values are automatically saved to `brakes.json` preset when brakes failed, and most recent brake failures are logged and can be found in [Show Log](#console-log) dialog from `Help` menu.
 
 **Tips for testing failure thickness:**
 
@@ -2162,7 +2268,7 @@ Remaining fuel in tank.
     *refuel
 Estimated refueling reading, which is the total amount additional fuel required to finish race.
 
-Note, for `relative refueling` (`show_absolute_refueling` disabled), positive value indicates additional refueling and pit-stop would be required, while negative value indicates total remaining fuel at the end of race, and no extra pit-stop required. For example, a `-1.5` value indicates `1.5` remaining fuel after crossed finish line.
+Note, for `relative refueling` (`show_absolute_refueling` disabled), positive value indicates additional refueling and pit stop would be required, while negative value indicates total remaining fuel at the end of race, and no extra pit stop required. For example, a `-1.5` value indicates `1.5` remaining fuel after crossed finish line.
 
 For `absolute refueling` (`show_absolute_refueling` enabled), total remaining fuel at the end of race can be found by subtracting `refuel` value from `remain` value. For example, `6` (remain column) - `4.5` (refuel column) = `1.5` remaining fuel after crossed finish line.
 
@@ -3268,17 +3374,23 @@ Set cooldown duration (seconds) before resetting minimum or maximum speed value.
 
 Note, most options are inherited from [Relative](#relative) widget, with some additions noted below.
 
-    max_vehicles_combined_mode
-Set maximum amount vehicles to display, which takes effect when `enable_multi_class_split_mode` is not enabled. When total vehicle number is lower than this value, extra rows will auto-hide. When total vehicle number is above this value, the top 3 vehicles will always show, and rest of the vehicles will be selected from the nearest front and behind places related to player.
-
-    max_vehicles_split_mode
-Set maximum amount vehicles to display, which takes effect when in multi-class session and `enable_multi_class_split_mode` is enabled. If total vehicle number is above this value, any extra vehicles will not be shown. Default is `50`, which is sufficient in most case.
-
-    min_top_vehicles
-Set minimum amount top place vehicles to display. This value has higher priority than other `max_vehicles` settings. Default is `3`, which always shows top 3 vehicles if present.
+    enable_single_class_exclusive_mode
+Enable single-class exclusive mode, which displays vehicles from player's class only. This mode takes priority over all other display mode.
 
     enable_multi_class_split_mode
 Enable multi-class split mode, which splits and displays each vehicle class in separated groups. This mode will only take effect when there is more than one vehicle class present in a session, otherwise it will automatically fall back to normal single class mode.
+
+    min_top_vehicles
+Set minimum amount top place vehicles to display. This value has higher priority over other `max_vehicles` settings. Default is `3`, which always shows top 3 vehicles if present.
+
+    max_vehicles_exclusive_mode
+Set maximum amount vehicles to display in exclusive mode, which takes effect when `enable_single_class_exclusive_mode` is enabled.
+
+    max_vehicles_combined_mode
+Set maximum amount vehicles to display in combined mode, which takes effect when `enable_multi_class_split_mode` is not enabled. When total vehicle number is lower than this value, extra rows will auto-hide. When total vehicle number is above this value, the top 3 vehicles will always show, and rest of the vehicles will be selected from the nearest front and behind places related to player.
+
+    max_vehicles_split_mode
+Set maximum amount vehicles to display in split mode, which takes effect when in multi-class session and `enable_multi_class_split_mode` is enabled. If total vehicle number is above this value, any extra vehicles will not be shown. Default is `50`, which is sufficient in most case.
 
     max_vehicles_per_split_player
 Set maximum amount vehicles to display for class where player is in. Default is `7`. Note that, if player is not in first place, then at least one opponent ahead of player will always be displayed, even if this value sets lower.
@@ -3341,13 +3453,13 @@ Show remaining virtual energy reading in percentage from each driver, with 4 dif
 
 **Known limitation with remaining virtual energy readings**
 
-Currently, remaining virtual energy data from `LMU's Rest API` is updated only when driver completes a lap, which means the data from API will not change during a lap, but only at the moment a lap is done by a driver. And due to this, the data will not tell how much energy was refilled in pit until the driver finished his pit out lap. This makes the data less useful by itself.
+Currently, remaining virtual energy data from `LMU's Rest API` is updated only when driver completes a lap, which means the data from API will not change during a lap, but only at the moment a lap is done by a driver. And due to this, the data will not tell how much energy was refilled in pit until the driver finished his pit-out lap. This makes the data less useful by itself.
 
 To workaround this API limitation, a special interpolation algorithm is implemented, which enables accurate estimates to remaining energy progressively during a lap for each driver. The average accuracy of estimation is within 1%.
 
 Some cases where interpolation may not be applied:
-- Interpolation may require at least 1 full lap (not counting pit out lap) done before it can take effect.
-- During pit stop, refilled energy reading may not be updated until driver finishes his pit out lap (as mentioned earlier), which means old energy reading persists during pit out lap and would result wrong estimates with interpolation. For this reason, interpolation is disabled during pit out lap.
+- Interpolation may require at least 1 full lap (not counting pit-out lap) done before it can take effect.
+- During pit stop, refilled energy reading may not be updated until driver finishes his pit-out lap (as mentioned earlier), which means old energy reading persists during pit-out lap and would result wrong estimates with interpolation. For this reason, interpolation is disabled during pit-out lap.
 
 In either case, just wait another lap and energy readings will be synchronized.
 
@@ -3622,30 +3734,38 @@ Show position in class while `enable_multi_class_styling` option is also enabled
 Show outline color based on lap difference (ahead or behind) between player and opponents. This option is disabled by default.
 
     show_pitout_prediction
-Show estimated pit out on-track position indication for each pit stop duration. Default indication shows `circle` with `pit stop duration` displayed above.
+Show estimated pit-out on-track position indication for each pit stop duration. Default indication shows `circle` with `pit stop duration` displayed above.
 
-Note, pit out position prediction is based on `delta best` data which scaled with player's latest `lap time pace` for accurate real-time position prediction under various track conditions. Pit out prediction requires both valid `track map` and `delta best` data to display. At least `one valid lap` for any car and track combo is required to display pit out prediction.
+Note, pit-out position prediction is based on `delta best` data which scaled with player's latest `lap time pace` for accurate real-time position prediction under various track conditions. Pit-out prediction requires both valid `track map` and `delta best` data to display. At least `one valid lap` for any car and track combo is required to display pit-out prediction.
 
-For accurate prediction, the location of `pit out line` must be found first. And since each track has different pit out line location, it is required to `pit out` at least `once per session` to mark the correct pit out line location. This can be easily done by driving out of pit lane.
+For accurate prediction, the location of `pit-out line` must be found first. And since each track has different pit-out line location, it is required to `pit-out` at least `once per session` to mark the correct pit-out line location. This can be easily done by driving out of pit lane.
 
     show_pitout_prediction_while_requested_pitstop
-Show estimated pit out on-track position indication while player has requested pit stop and not in pit lane.
+Show estimated pit-out on-track position indication while player has requested pit stop and not in pit lane.
 
     number_of_prediction
-Set number of pit out prediction to display. Value range is limited in `1` to `20`.
+Set number of pit-out prediction to display. Value range is limited in `1` to `20`.
 
-    pitstop_duration_minimum
-Set pit stop duration (in seconds) of first prediction.
+    pitout_time_offset
+Set amount time offset (in seconds) for catching up with vehicle speed after pit-out. Default is `3` seconds.
 
-    pitstop_duration_increment
-Set each pit stop duration (in seconds) increment after previous prediction. Default increment is `10` seconds.
+Note, this value is important for accurate prediction, as initial vehicle speed is much slower after pit-out, so extra time is needed for driver to catch up, and also affected by pit-out line location. For most tracks, this extra time after pit-out is roughly within `1` to `5` seconds.
+
+    pitout_duration_minimum
+Set pit stop duration (in seconds) of first prediction. This option has no effect if `enabled_fixed_pitout_prediction` is enabled.
+
+    pitout_duration_increment
+Set each pit stop duration (in seconds) increment after previous prediction. Default increment is `10` seconds. This option has no effect if `enabled_fixed_pitout_prediction` is enabled.
 
 Note, each time when pit stop duration of the nearest prediction exceeded current pit stop timer, the prediction circle will be removed, and a new prediction circle will be appended with pit stop duration increment after the last prediction.
 
-    pitout_time_offset
-Set amount time offset (in seconds) for catching up with vehicle speed after pit out. Default is `3` seconds.
+    enabled_fixed_pitout_prediction
+Show pit-out prediction based on user-defined fixed pitstop duration instead. This option overrides `pitout_duration_minimum` and `pitout_duration_increment` options.
 
-Note, this value is important for accurate prediction, as initial vehicle speed is much slower after pit out, so extra time is needed for driver to catch up, and also affected by pit out line location. For most tracks, this extra time after pit out is roughly within `1` to `5` seconds.
+While this option is enabled, total pit-out duration is calculated from the sum of `pit-out time offset`, `fixed pit stop duration` and `estimated pit lane pass-through duration`. It's required to enter and exit pit lane at least once to get correct total pit-out duration.
+
+    fixed_pitstop_duration
+Set fixed amount pit stop duration (in seconds). Note, only `stopped` time should be considered for this option. Set to `0` if only passing through pit lane (such as `Drive Through`). Set to `-1` to disable this option.
 
     show_pitstop_duration
 Show pit stop duration reading on top of each prediction circle.
@@ -3727,6 +3847,11 @@ Show steering plot.
 
     show_inverted_steering
 Invert steering plot direction.
+
+    show_speed
+Show speed plot relative to player's top reference speed from current stint.
+
+Note, at least one lap is required to calibrate top reference speed. Top reference speed resets when vehicle stopped on track.
 
     *_line_width
 Set trailing line width in pixels.
