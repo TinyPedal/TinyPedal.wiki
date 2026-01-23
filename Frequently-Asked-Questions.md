@@ -104,7 +104,7 @@ You will still need a third party program (such as `OpenKneeboard`) to project o
 ## rFactor 2 & Le Mans Ultimate
 
 ### Q: Do I need "rF2 Shared Memory Map Plugin" for LMU?
-For `Windows` user, you don't this plugin for LMU, as LMU comes with a built-in native API, just make sure to select `Le Mans Ultimate` from API menu (the one without `legacy` tag).
+For `Windows` user, you don't need this plugin for LMU, as LMU comes with a built-in native API, just make sure to select `Le Mans Ultimate` from API menu (the one without `legacy` tag).
 
 However, for `Linux` user, LMU's native API is not supported on Linux currently, so it is required to use `rF2 Shared Memory Map Plugin` and select `Le Mans Ultimate (legacy)` from API menu for LMU. See [Run from source](https://github.com/TinyPedal/TinyPedal#run-from-source) for details.
 
