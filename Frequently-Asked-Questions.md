@@ -23,6 +23,9 @@ For individual widget, size can be adjusted from widget `Config` dialog. The siz
 
 To quickly increase or decrease size of most widgets, adjusting `Font Size Addend` option in `Global Font Override` dialog from main `Config` menu. For example, set `Font Size Addend` value to `+10` will make most widgets nearly doubled size.
 
+### Q: Is it possible to display overlay on external devices such as tablet?
+This is not possible, as overlay widgets are not web-based.
+
 ### Q: Can I disable some unused data modules from Module tab?
 Generally it is not recommended to disable any data modules from `Module` tab.
 
