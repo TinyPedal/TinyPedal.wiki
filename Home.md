@@ -1,8 +1,10 @@
-![](https://github.com/s-victor/TinyPedal/blob/master/images/icon.png)
+# Welcome
+Welcome to TinyPedal wiki page.
 
-* [Requirements](https://github.com/s-victor/TinyPedal#requirements)
-* [Quick Start](https://github.com/s-victor/TinyPedal#quick-start)
-* [Run on Linux](https://github.com/s-victor/TinyPedal#running-on-linux)
+## Info
+* [Requirements](/TinyPedal/TinyPedal#requirements)
+* [Quick Start](/TinyPedal/TinyPedal#quick-start)
+* [Run on Linux](/TinyPedal/TinyPedal#running-on-linux)
 * [[Frequently Asked Questions]]
 * [[User Guide]]
 * [[Appendix]]
