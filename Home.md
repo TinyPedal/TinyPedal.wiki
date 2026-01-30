@@ -1,7 +1,5 @@
 # Welcome
-Welcome to **TinyPedal** wiki page.
-
-**TinyPedal** is a Free and Open Source telemetry overlay application for racing simulation games. Originally made for `rFactor 2`, now also supports `Le Mans Ultimate`, and runs on `Windows` and `Linux`.
+Welcome to wiki page, this is the knowledge base for **TinyPedal** project.
 
 ## General Info
 
@@ -28,9 +26,9 @@ Welcome to **TinyPedal** wiki page.
 
 Thank you for your interests on **TinyPedal** project, any contribution is welcome.
 
-For **Feature Request** or **Bug Report**, please post to [**Issues**](/TinyPedal/TinyPedal/issues).
+For **Feature Request** or **Bug Report**, please open [**Issues**](/TinyPedal/TinyPedal/issues).
 
-Before posting new issue, please check out [[Frequently Asked Questions]] first, or
+Before opening new issue, make sure to check out [[Frequently Asked Questions]] first, or
 use github `search` for existing issues to avoid duplicates.
 
 For **Implementing Feature** or **Fixing Bug**, please open [**Pull Requests**](/TinyPedal/TinyPedal/pulls).
