@@ -26,9 +26,9 @@ Welcome to wiki page, this is the knowledge base for **TinyPedal** project.
 
 Thank you for your interests on **TinyPedal** project, any contribution is welcome.
 
-For **Feature Request** or **Bug Report**, please open [**Issues**](/TinyPedal/TinyPedal/issues).
+For **`Feature Request`** or **`Bug Report`**, please open [**Issues**](/TinyPedal/TinyPedal/issues).
+
+For **`Implementing Feature`** or **`Fixing Bug`**, please open [**Pull Requests**](/TinyPedal/TinyPedal/pulls).
 
 Before opening new issue, make sure to check out [[Frequently Asked Questions]] first, or
 use github `search` for existing issues to avoid duplicates.
-
-For **Implementing Feature** or **Fixing Bug**, please open [**Pull Requests**](/TinyPedal/TinyPedal/pulls).
