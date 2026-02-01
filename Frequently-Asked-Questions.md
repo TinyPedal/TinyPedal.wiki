@@ -1,9 +1,25 @@
 ## General
 
+### Q: What is TinyPedal?
+
+TinyPedal is a Free and Open Source telemetry overlay application that displays real-time telemetry info on-screen for racing simulation games.
+
+TinyPedal is free software, anyone is free to download, use, modify, or distribute it under the terms of the [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html).
+
+Currently supports `rFactor 2` and `Le Mans Ultimate`, and runs on `Windows` and `Linux`.
+
+### Q: Why another overlay application?
+
+The fundamental purpose of TinyPedal project is to create a racing simulation overlay application that is accessible to anyone.
+
+More importantly, we created TinyPedal for fun. Hope you will have fun too.
+
 ### Q: Game is stuttering, is TinyPedal using too much CPU?
 There are usually wild speculations on third party APPs that would cause game performance issue when game is stuttering.
 
-Fortunately, TinyPedal comes with a `System Performance` Widget, which helps user to monitor `CPU` and `Memory` usage from both `TinyPedal` and `Operation System`. So if there is any game stuttering or performance issue, be sure to check out `System Performance` Widget first to rule out any unrelated performance issue that may be caused by other things. See [System Performance](User-Guide#system-performance) section in User Guide for details.
+Fortunately, TinyPedal comes with a `System Performance` Widget, which helps user to monitor `CPU` and `Memory` usage from both `TinyPedal` and `Operation System`. So if there is any game stuttering or performance issue, be sure to check out `System Performance` Widget first to rule out any unrelated performance issue that may be caused by other things.
+
+See [System Performance](User-Guide#system-performance) section in User Guide for details.
 
 **Notes on G-Sync (or similar issues):**
 
