@@ -1,4 +1,3 @@
-# Welcome
 Welcome to wiki page, this is the knowledge base for **TinyPedal** project.
 
 ## General Info
