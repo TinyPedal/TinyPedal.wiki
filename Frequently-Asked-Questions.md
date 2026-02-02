@@ -24,6 +24,22 @@ For `requesting feature` or `reporting issue`, please open [Issues](/TinyPedal/T
 
 Before opening new issue, make sure to read [[Frequently Asked Questions]] and [[User Guide]], and use [github search](https://github.com/search?q=repo%3ATinyPedal%2FTinyPedal&type=issues) for existing issues to avoid duplicates.
 
+### Q: Why not implement certain features?
+
+Features may be missing or not implemented for various reasons, notably:
+
+- Lack of time, developer, or interest. It may take a long time for certain feature to be implemented.
+
+- Technical issues that prevent certain features from implementing.
+
+- Missing game API data, which makes it impossible to add certain features. Consider to seek game developer to add missing data to their game API.
+
+- Performance. Some features may have negative impact on efficiency and performance of this project, and unlikely to be implemented.
+
+- Design choice. Certain features may be against the design choice of this project, and unlikely to be implemented.
+
+Note that, people contribute their spare time to work on this project as a labor of love. This is not a job, there is no obligation to fulfill every requests (or any at all). Even then, there were more feature requests implemented than those were not.
+
 ### Q: Game is stuttering, is TinyPedal using too much CPU?
 There are usually wild speculations on third party APPs that would cause game performance issue when game is stuttering.
 
