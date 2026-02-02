@@ -16,7 +16,7 @@ The fundamental purpose of TinyPedal project is to create a racing simulation ov
 
 Since the initial release in March 2022, TinyPedal project continues to evolve with the help from various contributors and sim-racing community.
 
-More importantly, we created TinyPedal for fun. Hope you are having fun too.
+More importantly, we created TinyPedal for fun, and we are happy to share with everyone. Just have fun!
 
 ### Q: How to report issue or request feature?
 
