@@ -36,8 +36,6 @@ Features may be missing or not implemented for various reasons, notably:
 
 - Performance. Some features may have negative impact on efficiency and performance of this project, and unlikely to be implemented.
 
-- Design choice. Certain features may be against the design choice of this project, and unlikely to be implemented.
-
 Note that, people contribute their spare time to work on this project as a labor of love. This is not a job, there is no obligation to fulfill every requests (or any at all). Even then, there were more feature requests implemented than those were not.
 
 ### Q: Game is stuttering, is TinyPedal using too much CPU?
