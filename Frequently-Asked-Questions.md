@@ -4,15 +4,25 @@
 
 TinyPedal is a Free and Open Source telemetry overlay application that displays real-time telemetry info on-screen for racing simulation games.
 
-TinyPedal is free software, anyone is free to download, use, modify, or distribute it under the terms of the [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html).
+The primary focus of TinyPedal project is on minimalist design, light-weight and efficiency, with extensive user customization, data analysis, and editing tools.
 
-Currently supports `rFactor 2` and `Le Mans Ultimate`, and runs on `Windows` and `Linux`.
+TinyPedal is free software, anyone is free to download, use, modify, or distribute it under the terms of the [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html). See [License](/TinyPedal/TinyPedal#license) for more info.
 
-### Q: Why another overlay application?
+For a list of supported games, see [Requirements](/TinyPedal/TinyPedal#requirements).
 
-The fundamental purpose of TinyPedal project is to create a racing simulation overlay application that is accessible to anyone.
+### Q: Why TinyPedal?
+
+The fundamental purpose of TinyPedal project is to create a racing simulation overlay application that is freely accessible to anyone.
+
+Since the initial release in March 2022, TinyPedal project continues to evolve with the help from various contributors and sim-racing community.
 
 More importantly, we created TinyPedal for fun. Hope you will have fun too.
+
+### Q: How to report issue or request feature?
+
+For `requesting feature` or `reporting issue`, please open [Issues](/TinyPedal/TinyPedal/issues).
+
+Before opening new issue, make sure to read [[Frequently Asked Questions]] and [[User Guide]], and use [github search](https://github.com/search?q=repo%3ATinyPedal%2FTinyPedal&type=issues) for existing issues to avoid duplicates.
 
 ### Q: Game is stuttering, is TinyPedal using too much CPU?
 There are usually wild speculations on third party APPs that would cause game performance issue when game is stuttering.
@@ -31,6 +41,12 @@ Unfortunately, it is not possible for TinyPedal to support G-Sync.
 This can be easily done by toggling on `Lock Overlay` option from `Overlay` menu in main window (or from tray menu). When overlay is `locked`, widgets cannot be clicked on, nor gaining focus over game window.
 
 It is recommended to `Lock Overlay` after done with widget position adjustment, to avoid clicking on widgets accidentally.
+
+### Q: Hotkey is not working while game is focused?
+
+Make sure the game is not running as administrator. TinyPedal will not be able to detect keyboard state if the game is running under administrator privilege.
+
+Alternatively, though not recommended, if you really want to run the game as administrator, you can also run TinyPedal as administrator, which allows it to access keyboard state.
 
 ### Q: Widget appears too small on big screen, how to increase widget size?
 For big screen such as 2K or 4K resolution, the recommended way is to enable `High DPI Scaling` mode by toggling `Scale` button on main window status bar, which allows auto-scaling all widgets size and position according to system scaling setting.
