@@ -16,7 +16,7 @@ The fundamental purpose of TinyPedal project is to create a racing simulation ov
 
 Since the initial release in March 2022, TinyPedal project continues to evolve with the help from various contributors and sim-racing community.
 
-More importantly, we created TinyPedal for fun. Hope you will have fun too.
+More importantly, we created TinyPedal for fun. Hope you are having fun too.
 
 ### Q: How to report issue or request feature?
 
@@ -46,7 +46,7 @@ It is recommended to `Lock Overlay` after done with widget position adjustment, 
 
 Make sure the game is not running as administrator. TinyPedal will not be able to detect keyboard state if the game is running under administrator privilege.
 
-Alternatively, though not recommended, if you really want to run the game as administrator, you can also run TinyPedal as administrator, which allows it to access keyboard state.
+Alternatively, though not recommended, if you really need to run the game as administrator, you can also run TinyPedal as administrator, which allows it to access keyboard state with administrator privilege.
 
 ### Q: Widget appears too small on big screen, how to increase widget size?
 For big screen such as 2K or 4K resolution, the recommended way is to enable `High DPI Scaling` mode by toggling `Scale` button on main window status bar, which allows auto-scaling all widgets size and position according to system scaling setting.
