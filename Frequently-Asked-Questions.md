@@ -36,9 +36,9 @@ Features may be missing or not implemented for various reasons, notably:
 
 - Performance. Some features may have negative impact on efficiency and performance of this project, and unlikely to be implemented.
 
-Note that, people contribute their spare time to work on this project as a labor of love. This is not a job, there is no obligation to fulfill every request (or any at all).
+Please note that, this is not a job, there is no obligation to fulfill every or any request. People contribute their spare time to work on this project as a labor of love. Development is never easy, and often involves many hours of researching, coding and testing behind the scene.
 
-Even then, there were more feature requests implemented than those were not, and we work hard to bring more features whenever possible.
+Even then, there were more feature requests implemented than those were not, and we'd love to bring more features whenever possible.
 
 ### Q: Game is stuttering, is TinyPedal using too much CPU?
 There are usually wild speculations on third party APPs that would cause game performance issue when game is stuttering.
