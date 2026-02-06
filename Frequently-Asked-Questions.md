@@ -42,9 +42,9 @@ Even then, there were more feature requests implemented than those were not, and
 
 ### Q: Why so many widgets and options that seem redundant?
 
-It's indeed a lot of them, as there are over 3000 options in TinyPedal currently. Most of the features were implemented due to hundreds of user requests over the years.
+Most of the features were implemented as response to hundreds of user requests over the years.
 
-Each feature serves a particular purpose, which may not seem useful until there is a specific situation which could make use of it. Some features may also seem confusing or complex at first, feel free to check out `User Guide` for detailed explanation and use case.
+Many features may not seem useful until there is a specific situation which could make use of them. Some features may also seem confusing or complex at first, feel free to check out `User Guide` for detailed explanation and use case.
 
 ### Q: Game is stuttering, is TinyPedal using too much CPU?
 There are usually wild speculations on third party APPs that would cause game performance issue when game is stuttering.
