@@ -36,9 +36,7 @@ Features may be missing or not implemented for various reasons, notably:
 
 - Performance. Some features may have negative impact on efficiency and performance of this project, and unlikely to be implemented.
 
-Please note that, this is not a job, there is no obligation to fulfill every or any request. People contribute their spare time to work on this project as a labor of love. Development is never easy, and often involves many hours of researching, coding and testing behind the scene.
-
-Even then, there were more feature requests implemented than those were not, and we'd love to bring more features whenever possible.
+Please note that, this is not a job, the developers contribute their spare time to work on this project as a labor of love. We'd love to bring more features whenever possible, but there is no promise or obligation to fulfill every or any request.
 
 ### Q: Why so many widgets and options that seem redundant?
 
