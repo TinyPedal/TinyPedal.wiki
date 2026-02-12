@@ -24,11 +24,13 @@ For `requesting feature` or `reporting issue`, please open [Issues](/TinyPedal/T
 
 Before opening new issue, make sure to read [[Frequently Asked Questions]] and [[User Guide]], and use [github search](https://github.com/search?q=repo%3ATinyPedal%2FTinyPedal&type=issues) for existing issues to avoid duplicates.
 
+Please note that, we work on this project purely as a hobby and labour of love. We'd love to bring more features whenever possible, but this is not a job and there is no promise or obligation to fulfill every request.
+
 ### Q: Why not implement certain features?
 
 Features may be missing or not implemented for various reasons, notably:
 
-- Lack of time, developer, or interest. It may take a long time for certain feature to be implemented.
+- Lack of time, developer, or interest. It may take a long time to implement certain features.
 
 - Technical issues that prevent certain features from implementing.
 
@@ -36,13 +38,11 @@ Features may be missing or not implemented for various reasons, notably:
 
 - Performance. Some features may have negative impact on efficiency and performance of this project, and unlikely to be implemented.
 
-Please note that, this is not a job, the developers contribute their spare time to work on this project as a labor of love. We'd love to bring more features whenever possible, but there is no promise or obligation to fulfill every or any request.
-
 ### Q: Why so many widgets and options that seem redundant?
 
 Most of the features were implemented as response to hundreds of user requests over the years.
 
-Many features may not seem useful until there is a specific situation which could make use of them. Some features may also seem confusing or complex at first, feel free to check out `User Guide` for detailed explanation and use case.
+Many features are designed for specific purposes, which may not be useful otherwise. Some features may also seem confusing or complex at first, feel free to check out `User Guide` for detailed explanation and use case.
 
 ### Q: Game is stuttering, is TinyPedal using too much CPU?
 There are usually wild speculations on third party APPs that would cause game performance issue when game is stuttering.
