@@ -3,8 +3,8 @@
 ## LMU Track Sunrise & Sunset Reference Table
 
 > [!NOTE]
-> All data are recorded according to in-game sun position at horizon.
-> Time format is in "Hour:Minute".
+> All data are recorded according to in-game sun position at horizon.\
+> Time format is in "Hour:Minute".\
 > **Last updated: 2026/02/20**
 
 | Track name                     | Sunrise | Sunset |

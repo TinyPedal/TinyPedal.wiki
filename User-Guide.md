@@ -225,7 +225,7 @@ Data recording is handled by [Delta Module](#delta-module).
 ## Energy delta
 Energy delta data is stored as `CSV` format (.energy extension) under `TinyPedal\deltabest` folder (default). Those files can be opened in spreadsheet or notepad programs.
 
-Data recording is handled by [Energy Module](#energy-module).
+Data recording is handled by [Fuel Module](#fuel-module).
 
 [**`Back to Top`**](#)
 
@@ -386,7 +386,7 @@ This option overrides local player on-track status check, and updates or stops o
 Set `true` to enable `player index` manual override.
 
     player_index
-Set `player index` override for displaying data from specific player. Valid player index range starts from `0` to max number players minus one, and must not exceed `127`. Set value to `-1` for unspecified player, which can be useful for display general standings and trackmap data (ex. broadcasting). This option works only when `enable_player_index_override` enabled.
+Set `player index` override for displaying data from specific player. Valid player index range starts from `0` to maximum number players minus one, and must not exceed `127`. Set value to `-1` for unspecified player, which can be useful for display general standings and trackmap data (ex. broadcasting). This option works only when `enable_player_index_override` enabled.
 
     character_encoding
 Set character encoding for displaying text in correct encoding. Available encoding: `UTF-8`, `ISO-8859-1`. Default encoding is `UTF-8`.
@@ -453,7 +453,7 @@ This option overrides local player on-track status check, and updates or stops o
 Set `true` to enable `player index` manual override.
 
     player_index
-Set `player index` override for displaying data from specific player. Valid player index range starts from `0` to max number players minus one, and must not exceed `127`. Set value to `-1` for unspecified player, which can be useful for display general standings and trackmap data (ex. broadcasting). This option works only when `enable_player_index_override` enabled.
+Set `player index` override for displaying data from specific player. Valid player index range starts from `0` to maximum number players minus one, and must not exceed `127`. Set value to `-1` for unspecified player, which can be useful for display general standings and trackmap data (ex. broadcasting). This option works only when `enable_player_index_override` enabled.
 
     character_encoding
 Set character encoding for displaying text in correct encoding. Available encoding: `UTF-8`, `ISO-8859-1`. Default encoding is `UTF-8`. Note, `UTF-8` may not work well for some Latin characters in `RF2`, try use `ISO-8859-1` instead.
@@ -529,7 +529,9 @@ Mono type font is highly recommended. To set custom font, write `full font name`
 Set font size in pixel, increase or decrease font size will also apply to widget size.
 
     font_weight
-Acceptable value: `normal` or `bold`.
+Acceptable values: `Thin`, `Extra Light`, `Light`, `Normal`, `Medium`, `Semi Bold`, `Bold`, `Extra Bold`, `Black`.
+
+Note, not every weight may be available for selected font.
 
     enable_auto_font_offset
 Automatically adjust font vertical offset based on font geometry for better vertical alignment, and should give good result in most case. This option is enabled by default, and only available to certain widgets. Set `false` to disable.
@@ -789,6 +791,12 @@ Set a value that will be added (or subtracted if negative) to `font_size` value 
     Font Weight
 Set font weight to replace `font_weight` setting of all widgets. Default selection is `no change`, which no changes will be applied.
 
+    Enable Auto Font Offset
+Enable or disable auto font offset for all widgets. Default selection is `no change`, which no changes will be applied.
+
+    Font Offset Vertical Addend
+Set a value that will be added (or subtracted if negative) to `font_offset_vertical` value of all widgets. Default is `0`, which no changes will be applied.
+
 [**`Back to Top`**](#)
 
 
@@ -918,7 +926,7 @@ Select one or more `Time`, `Fuel`, `Energy`, `Tyre`, `Tank` values from history 
 Select multiple values from history table and click `Add selected data` button to calculate average reading of selected values and send to calculator.
 
     Lap time
-Set lap time in `minutes` : `seconds` : `milliseconds` format. Values are automatically carried over between spin boxes when exceeded min or max value range. This value can be retrieved from `Time` column.
+Set lap time in `minutes` : `seconds` : `milliseconds` format. Values are automatically carried over between spin boxes when exceeded minimum or maximum value range. This value can be retrieved from `Time` column.
 
     Tank capacity
 Set vehicle fuel tank capacity. This value can be retrieved from `Tank` column.
@@ -1148,6 +1156,10 @@ Track info editor is used for editing [Tracks Preset](#tracks-preset). Note, any
 
 `Speed trap (m)` column is speed trap position (in meters) relative to track length. To manually set speed trap position at your current on-track position, `Right-Click` on corresponding track's speed trap column and select `Set from Telemetry`.
 
+`Sunrise` column is sunrise hour in `Hour:Minute` format. This value has to be manually defined.
+
+`Sunset` column is sunset hour in `Hour:Minute` format. This value has to be manually defined.
+
 To add new track, click `Add` button. Note, the editor can auto-detect and fill-in missing track found from current active session, existing data will not be changed.
 
 To sort track name in orders, click `Sort` button.
@@ -1342,18 +1354,6 @@ Set additional margin for laptime pace that cannot exceed the sum of previous `l
 [**`Back to Top`**](#)
 
 
-## Energy module
-**This module provides vehicle virtual energy usage data.**
-
-    module_energy
-Enable energy module.
-
-    minimum_delta_distance
-Set minimum recording distance (in meters) between each virtual energy usage sample. Default value is `5` meters. Lower value may result more samples recorded and bigger file size; higher value may result less samples recorded and inaccuracy. Recommended value range in `5` to `10` meters.
-
-[**`Back to Top`**](#)
-
-
 ## Force module
 **This module provides vehicle g force, downforce, braking rate data.**
 
@@ -1364,25 +1364,25 @@ Enable force module.
 Set gravitational acceleration value on earth.
 
     max_g_force_reset_delay
-Set time delay in seconds for resetting max g force reading.
+Set time delay in seconds for resetting maximum g force reading.
 
     max_average_g_force_samples
-Set amount samples for calculating max average g force. Minimum value is limited to `3`.
+Set amount samples for calculating maximum average g force. Minimum value is limited to `3`.
 
     max_average_g_force_difference
-Set max average g force difference threshold which compares with the standard deviation calculated from max average g force samples. Default is `0.2` g.
+Set maximum average g force difference threshold which compares with the standard deviation calculated from maximum average g force samples. Default is `0.2` g.
 
     max_average_g_force_reset_delay
-Set time delay in seconds for resetting max average g force. Default is `30` seconds.
+Set time delay in seconds for resetting maximum average g force. Default is `30` seconds.
 
     max_braking_rate_reset_delay
-Set time delay in seconds for resetting max braking rate. Default is `60` seconds.
+Set time delay in seconds for resetting maximum braking rate. Default is `60` seconds.
 
 [**`Back to Top`**](#)
 
 
 ## Fuel module
-**This module provides vehicle fuel usage data.**
+**This module provides vehicle fuel and virtual energy usage data.**
 
     module_fuel
 Enable fuel module.
@@ -1467,6 +1467,28 @@ Enable to count race finish position by class instead of overall position.
 [**`Back to Top`**](#)
 
 
+## Stint module
+**This module provides lap and stint history data.**
+
+    module_stint
+Enable stint module.
+
+    minimum_stint_threshold_minutes
+Set the minimum stint time threshold in minutes for concluding current stint. This only affects ESC.
+
+    minimum_pitstop_threshold_seconds
+Set the minimum pit stop time threshold in seconds for concluding current stint. Default is `3` seconds.
+
+This option is useful for detecting pit stop that does not refuel or change tyres. It also allows to detect pit stop while spectating other player with [Spectate Mode](#spectate-mode).
+
+    minimum_tyre_temperature_threshold
+Set the minimum tyre carcass temperature (Celsius) threshold for calculating lap time delta and consistency. Default is `55` degrees.
+
+This option helps to exclude slow lap time due to cold tyres from calculation.
+
+[**`Back to Top`**](#)
+
+
 ## Vehicles module
 **This module provides additional processed vehicles data.**
 
@@ -1490,6 +1512,9 @@ Set minimum axle rotation (radians per second) for calculating wheel radius and 
 
     maximum_rotation_difference_front, maximum_rotation_difference_rear
 Set maximum rotation difference between left or right wheel rotation and same axle rotation for limiting wheel radius calculation. Default value is `0.002` (0.2%). Setting higher difference value may result inaccurate wheel radius reading.
+
+    wheel_lock_threshold
+Set percentage threshold for counting wheel lock duration under braking. `0.3` means 30% of tyre slip ratio.
 
     cornering_radius_sampling_interval
 Set position sampling interval for cornering radius calculation. Value range in `5` to `100`. Default sampling interval is `10`, which is roughly 200ms interval between each recorded position. Higher value may result inaccuracy. Note, this option does not affect position recording interval.
@@ -1539,7 +1564,7 @@ Show percentage battery charge regenerated in current lap.
     show_estimated_net_change
 Show estimated battery charge net change from current lap. Positive value indicates net gain (regen higher than drain); negative indicates net loss (drain higher than regen).
 
-Total net change reading is more accurate for vehicles that constantly consume battery charge, such as `FE` or `Hypercar` class. It is less useful for vehicles that only utilize electric motor for a short duration, such as `P2P`.
+Total net change reading is more accurate for vehicles that constantly consume battery charge, such as `FE` or `Hypercar` class. It is less useful for vehicles that only utilize electric motor for a short duration, such as `Push to pass`.
 
 Note, at least one full lap (excludes pit-out or first lap) is required to generate estimated net change data.
 
@@ -1602,22 +1627,19 @@ Set value to `1` to manual override and use rear allocation, which is commonly s
 **This widget displays brake performance info.**
 
     show_transient_max_braking_rate
-Show transient max braking rate (g) from last braking input, and resets after 3 seconds.
+Show transient maximum braking rate (g) from last braking input, and resets after 3 seconds.
 
     show_max_braking_rate
-Show max braking rate (g), and resets after a set period of time that defined by `max_braking_rate_reset_delay` value in Force Module.
+Show maximum braking rate (g), and resets after a set period of time that defined by `max_braking_rate_reset_delay` value in Force Module.
 
     show_delta_braking_rate
-Show max braking rate difference (g) against transient max braking rate, and resets on the next braking.
+Show maximum braking rate difference (g) against transient maximum braking rate, and resets on the next braking.
 
     show_delta_braking_rate_in_percentage
-Show max braking rate difference (g) in percentage (%) instead.
+Show maximum braking rate difference (g) in percentage (%) instead.
 
     show_front_wheel_lock_duration, show_rear_wheel_lock_duration
-Show front and rear wheel lock duration (seconds) per lap under braking. Duration increases when tyre slip ratio has exceeded `wheel_lock_threshold` value, and resets on first braking input of a new lap.
-
-    wheel_lock_threshold
-Set percentage threshold for counting wheel lock duration under braking. `0.3` means 30% of tyre slip ratio.
+Show maximum front and rear wheel lock duration (seconds) per lap under braking. Duration increases when tyre slip ratio has exceeded `wheel_lock_threshold` value that set in [Wheels Module](#wheels-module), and resets on first braking input of a new lap.
 
 [**`Back to Top`**](#)
 
@@ -1726,24 +1748,7 @@ Set warning threshold for estimated brake lifespan in minutes. Default is `5` la
 
 
 ## Cruise
-**This widget displays track clock, compass, elevation, odometer info.**
-
-    show_track_clock
-Show current in-game clock time of the circuit.
-
-    enable_track_clock_synchronization
-Enable auto track clock and time scale synchronization. `enable_restapi_access` must be enabled to synchronize track clock from Rest API.
-
-Note, for `RF2`, synchronization only works in singleplayer; for `LMU`, synchronization works in both singleplayer and multiplayer.
-
-    track_clock_time_scale
-Manually set time multiplier for time-scaled session. Default is `1`, which matches `Time Scale: Normal` setting in-game. Note, this option will only be used if `enable_track_clock_synchronization` option is disabled.
-
-    track_clock_format
-Set track clock format string. To show seconds, add `%S`, such as `%H:%M:%S %p`. See [link](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) for full list of format codes.
-
-    show_time_scale
-Show current session track clock time scale multiplier.
+**This widget displays compass, elevation, odometer info.**
 
     show_compass
 Show compass directions with three-figure bearings that matches game's cardinal directions.
@@ -1853,10 +1858,10 @@ Show visualized delta bar.
 Set delta bar length and height in pixels.
 
     bar_display_range
-Set max display range (gain or loss) in seconds for delta bar, accepts decimal place. Default is `2` seconds.
+Set maximum display range (gain or loss) in seconds for delta bar, accepts decimal place. Default is `2` seconds.
 
     delta_display_range
-Set max display range (gain or loss) in seconds for delta reading, accepts decimal place. Default is `99.999` seconds.
+Set maximum display range (gain or loss) in seconds for delta reading, accepts decimal place. Default is `99.999` seconds.
 
     freeze_duration
 Set freeze duration (seconds) for displaying previous lap time difference against best lap time source after crossing finish line. Value range in `0` to `30` seconds. Default is `3` seconds. Set to `0` to disable.
@@ -2088,7 +2093,7 @@ Set maximum range (meters) for displaying yellow flags that ahead of or behind d
 Note, yellow flags that ahead of driver take priority over those from behind.
 
     show_blue_flag
-Show blue flag indicator with timer.
+Show blue flag indicator with nearest leading vehicle class name displayed on the left, and total duration (seconds) under blue flag on the right. Note, the class name is limited and trimmed to 4 characters.
 
     show_blue_flag_for_race_only
 Only show blue flag indicator during race session.
@@ -2160,7 +2165,7 @@ Set viewable g force range by radius(g).
 Set `true` to invert display orientation for longitudinal and lateral g force axis. Default is `false`, which shows brake at top, acceleration at bottom, right-turn at left, left-turn at right.
 
     show_readings
-Show values from g force reading. Value at top is current longitudinal g force, and value at bottom is max longitudinal g force. Value at left is max lateral g force, and value at right is current lateral g force.
+Show values from g force reading. Value at top is current longitudinal g force, and value at bottom is maximum longitudinal g force. Value at left is maximum lateral g force, and value at right is current lateral g force.
 
     show_background
 Show background color that covers entire widget.
@@ -2175,7 +2180,7 @@ Fade out circle background edge.
 Set fade in/out radius, value range in `0.0` to `1.0`.
 
     show_max_average_lateral_g_circle
-Show max average lateral g force reference circle.
+Show maximum average lateral g force reference circle.
 
     max_average_lateral_g_circle_style
 Set circle line style. `0` for dashed line, `1` for solid line.
@@ -2193,7 +2198,7 @@ Set g force dot size in pixels.
 Show g force trace.
 
     trace_max_samples
-Set max amount g force trace samples.
+Set maximum amount g force trace samples.
 
     trace_style
 Set g force trace style. `0` for line style. `1` for point style.
@@ -2426,7 +2431,7 @@ Set percentage threshold for displaying low or high battery charge warning indic
 Show battery charge (in percentage) reading text on battery bar.
 
     show_rpm_bar
-Show a RPM bar at bottom of gear widget, which moves when RPM reaches range between safe and max RPM.
+Show a RPM bar at bottom of gear widget, which moves when RPM reaches range between safe and maximum RPM.
 
     show_inverted_rpm
 Invert RPM bar progression.
@@ -2438,16 +2443,16 @@ RPM bar height, in pixel.
 Show RPM reading text on RPM bar.
 
     rpm_multiplier_safe
-This value multiplies max RPM value, which sets relative safe RPM range for RPM color indicator (changes gear widget background color upon reaching this RPM value).
+This value multiplies maximum RPM value, which sets relative safe RPM range for RPM color indicator (changes gear widget background color upon reaching this RPM value).
 
     rpm_multiplier_redline
-This value multiplies max RPM value, which sets relative redline RPM range for RPM color indicator.
+This value multiplies maximum RPM value, which sets relative redline RPM range for RPM color indicator.
 
     rpm_multiplier_critical
-This value multiplies max RPM value, which sets critical RPM range for RPM color indicator.
+This value multiplies maximum RPM value, which sets critical RPM range for RPM color indicator.
 
     show_rpm_flickering_above_critical
-Show flickering effects when RPM is above critical range and gear is lower than max gear.
+Show flickering effects when RPM is above critical range and gear is lower than maximum gear.
 
     neutral_warning_speed_threshold, neutral_warning_time_threshold
 Set speed/time threshold value for neutral gear color warning, which activates color warning when speed and time-in-neutral is higher than threshold. Speed unit in meters per second, Default is `28`. Time unit in seconds, Default is `0.3` seconds.
@@ -2551,7 +2556,7 @@ Set percentage threshold for triggering wheel slip warning under acceleration. `
 ## Lap time history
 **This widget displays lap time history info.**
 
-This widget consists of four columns from left to right (default order): `Lap number`, `Lap time`, `Fuel or virtual energy consumption per lap`, `Average tyre wear per lap (percent)`. History data are loaded and updated from corresponding [Consumption History](#consumption-history) file.
+Note, history data are loaded and updated from corresponding [Consumption History](#consumption-history) file.
 
     layout
 2 layouts are available: `0` = vertical layout, `1` = reversed vertical layout.
@@ -2559,11 +2564,32 @@ This widget consists of four columns from left to right (default order): `Lap nu
     lap_time_history_count
 Set the number of lap time history display. Default is to show `10` most recent lap times.
 
+    show_empty_history
+Show empty lap time history. Default is `false`, which hides empty rows.
+
+    show_laps
+Show lap number.
+
+    show_time
+Show lap time.
+
+    show_delta
+Show lap time delta between two consecutive laps.
+
+    show_fuel
+Show fuel consumption per lap.
+
     show_virtual_energy_if_available
 Show virtual energy consumption instead of fuel consumption if available. This option is enabled by default.
 
-    show_empty_history
-Show empty lap time history. Default is `false`, which hides empty rows.
+    show_fuel_sign
+Show fuel (or virtual energy) unit sign. `L` for liter, `G` for Gallon, `E` for virtual energy.
+
+    show_wear
+Show average tyre wear (percent) per lap.
+
+    show_wear_sign
+Show tyre wear percentage sign.
 
 [**`Back to Top`**](#)
 
@@ -2577,7 +2603,7 @@ Show your current lap number (lap progression) and total race laps. If total rac
 Note, estimated total laps reading is calculated based on local player's lap time pace data from Delta Module, which can be different from in-game HUD reading. This reading does not concern about race leader's lap time pace, which means there may be an extra final lap on top of it.
 
     bkg_color_maxlap_warn
-Set warning color that shows 1 lap before exceeding max-lap in qualify (or indicates the last lap of a lap-type race).
+Set warning color that shows 1 lap before exceeding maximum-lap in qualify (or indicates the last lap of a lap-type race).
 
     show_position_overall
 Show your current overall position against all drivers in a session.
@@ -2642,8 +2668,8 @@ Set vehicle outline width.
 [**`Back to Top`**](#)
 
 
-## P2P
-**This widget displays push to pass usage info.**
+## Push to pass
+**This widget displays push to pass (P2P) usage info.**
 
     show_battery_charge
 Show percentage available battery charge.
@@ -2721,13 +2747,13 @@ Show pedal bar in horizontal style.
 Set pedal bar length and width in pixels.
 
     inner_gap
-Set gap between pedal and max indicator.
+Set gap between pedal and maximum indicator.
 
     max_indicator_height
-This is the indicator height when pedal reaches 100% travel, value in pixel.
+This is the indicator height when pedal reaches maximum travel (100%), value in pixel.
 
     show_brake_pressure
-Show brake pressure changes applied on all wheels, which auto scales with max brake pressure and indicates amount brake released by ABS on all wheels. This option is enabled by default, which replaces game's filtered brake input that cannot show ABS.
+Show brake pressure changes applied on all wheels, which auto scales with maximum brake pressure and indicates amount brake released by ABS on all wheels. This option is enabled by default, which replaces game's filtered brake input that cannot show ABS.
 
     show_throttle
 Show throttle bar.
@@ -2997,7 +3023,7 @@ Show highlighted color on opponents within nearest time gap threshold.
 Set nearest time gap threshold (in seconds) for opponent who is in front of or behind player. Default is `1` second for front, and `2` seconds for behind.
 
     show_laptime
-Show driver's last lap time or pit stop duration if available.
+Show driver's last lap time or pit stop duration if available. Invalid lap time is preceded by asterisk mark, such as *1:23.54.
 
     show_pitstop_duration_while_requested_pitstop
 Show driver's last recorded pit stop duration (in lap time column) while you have requested pit stop.
@@ -3258,22 +3284,22 @@ Enable `Outside to Center` LED layout (as opposite to `Left to Right` layout). W
 Set LED width, height, radius in pixels. To achieve circle LED, set a higher radius value.
 
     rpm_multiplier_low
-This value multiplies max RPM value, which sets starting range of RPM LED.
+This value multiplies maximum RPM value, which sets starting range of RPM LED.
 
     rpm_multiplier_safe
-This value multiplies max RPM value, which sets safe range of RPM LED.
+This value multiplies maximum RPM value, which sets safe range of RPM LED.
 
     rpm_multiplier_redline
-This value multiplies max RPM value, which sets redline range of RPM LED.
+This value multiplies maximum RPM value, which sets redline range of RPM LED.
 
     rpm_multiplier_critical
-This value multiplies max RPM value, which sets critical range of RPM LED.
+This value multiplies maximum RPM value, which sets critical range of RPM LED.
 
     rpm_multiplier_over_rev
-This value multiplies max RPM value, which sets over rev range of RPM LED.
+This value multiplies maximum RPM value, which sets over rev range of RPM LED.
 
     show_rpm_flickering_above_critical
-Show flickering effects when RPM is above critical range and gear is lower than max gear.
+Show flickering effects when RPM is above critical range and gear is lower than maximum gear.
 
     show_speed_limiter_flash
 Show RPM LED flash effect when speed limiter is activated.
@@ -3418,7 +3444,9 @@ Show time interval from same class. This option only takes effect while `enable_
 Set text indicator for race leader in time interval column.
 
     show_laptime
-Show driver's last lap time or pit timer if available. If `show_best_laptime` is not enabled, this option will show driver's session best lap time in none-race sessions.
+Show driver's last lap time or pit stop duration if available. Invalid lap time is preceded by asterisk mark, such as *1:23.54.
+
+Note, if `show_best_laptime` is not enabled, this option will show driver's session best lap time in none-race sessions.
 
     show_best_laptime
 Show driver's session best lap time.
@@ -3543,8 +3571,6 @@ Show rotation line only while vehicle is stationary (less than 1m/s).
 ## Stint history
 **This widget displays stint history info.**
 
-This widget consists of five columns from left to right (default order): `Total completed laps`, `Total driving time`, `Total fuel or virtual energy consumption`, `Tyre compound`, `Total average tyre wear (percent)`.
-
 Note, stint history is not recorded while in garage or during formation lap.
 
     layout
@@ -3553,14 +3579,41 @@ Note, stint history is not recorded while in garage or during formation lap.
     stint_history_count
 Set the number of stint history display. Default is to show `2` most recent stints.
 
-    show_virtual_energy_if_available
-Show virtual energy consumption instead of fuel consumption if available. This option is enabled by default.
-
     show_empty_history
 Show empty stint history. Default is `false`, which hides empty rows.
 
-    minimum_stint_threshold_minutes
-Set the minimum stint time threshold in minutes for updating stint history. This only affects ESC.
+    show_laps
+Show number of completed laps in the stint.
+
+    show_time
+Show total driving time in the stint.
+
+    show_fuel
+Show total fuel (or virtual energy) consumption in the stint.
+
+    show_virtual_energy_if_available
+Show virtual energy consumption instead of fuel consumption if available. This option is enabled by default.
+
+    show_fuel_sign
+Show fuel (or virtual energy) unit sign. `L` for liter, `G` for Gallon, `E` for virtual energy.
+
+    show_tyre
+Show tyre compound used in the stint.
+
+    show_wear
+Show total average tyre wear (percent) in the stint.
+
+    show_wear_sign
+Show tyre wear percentage sign.
+
+    show_delta
+Show lap time delta between stint best and stint average non-best lap time. Note, pit-in and pit-out laps are excluded from calculation.
+
+    show_consistency
+Show lap time consistency (percent) between stint best and stint average non-best lap time. Note, pit-in and pit-out laps are excluded from calculation.
+
+    show_consistency_sign
+Show consistency percentage sign.
 
 [**`Back to Top`**](#)
 
@@ -3674,6 +3727,41 @@ Show personal current stint best lap time.
 
     show_average_pace
 Show personal current average lap time pace, this reading is also used in real-time fuel calculation. Note, additional `average lap time pace` calculation setting can be found in [Delta Module](#delta-module) config. After ESC or session ended, lap time pace reading will be reset, and aligned to `all time personal best lap time` if available.
+
+[**`Back to Top`**](#)
+
+
+## Track clock
+**This widget displays track clock, time scale, sunlight phase info.**
+
+    show_track_clock
+Show current in-game clock time of the circuit.
+
+    enable_track_clock_synchronization
+Enable auto track clock and time scale synchronization. `enable_restapi_access` must be enabled to synchronize track clock from Rest API.
+
+Note, synchronization may not work in multiplayer.
+
+    track_clock_time_scale
+Manually set time multiplier for time-scaled session. Default is `1`, which matches `Time Scale: Normal` setting in-game. Note, this option will only be used if `enable_track_clock_synchronization` option is disabled.
+
+    track_clock_format
+Set track clock format string. To show seconds, add `%S`, such as `%H:%M:%S %p`. See [link](https://docs.python.org/3/library/datetime.html#strftime-and-strptime-format-codes) for full list of format codes.
+
+    show_time_scale
+Show current session track clock time scale multiplier.
+
+    show_sunlight_phase_countdown
+Show sunlight phase countdown timer and indicator. The timer counts down towards each of four primary sunlight phases: sunrise, midday, sunset, midnight. An arrow indicator is displayed alongside with day/night color.
+
+This countdown timer can be used to check how long until sunrise or sunset for planning strategy.
+
+Note, game does not provide `sunrise` and `sunset` data. Sunrise and sunset hours must be manually defined in [Track Info Editor](#track-info-editor) to get correct readings.
+
+See Wiki Appendix page for sunrise and sunset reference table for some common tracks.
+
+    enable_time_scaled_countdown
+Enable time scaled countdown, which scales with session track clock time scale multiplier. This option is disabled by default.
 
 [**`Back to Top`**](#)
 
@@ -3833,6 +3921,11 @@ Set pedal plot display margin (vertical relative to pedal) in pixels.
 Set plot display scale. Default scale is `2`. Minimum scale is limited to `1`.
 
 Note, when `high DPI scaling` mode is enabled on high resolution (2k or 4k) screen, the widget base size will also be scaled up according to system's DPI setting, which may result larger plot even when `display_scale` is set to `1`. If smaller plot size is preferred, manually disable `high DPI scaling` mode via `Scale` button on main window status bar.
+
+    time_scale
+Set plot time scale. When time scale is `1` (default), plot will be synchronized with `update_interval`.
+
+Note, value less than `1` draws plot slower; higher than `1` draws plot faster. Setting this value too high or too low may result plot stuttering.
 
     show_inverted_pedal
 Invert pedal range display.
