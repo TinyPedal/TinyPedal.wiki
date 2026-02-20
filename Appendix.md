@@ -1,5 +1,29 @@
 **This page provides additional supplement info.**
 
+## LMU Track Sunrise & Sunset Reference Table
+
+> [!NOTE]
+> All data are recorded according to in-game sun position at horizon.
+> Time format is in "Hour:Minute".
+> **Last updated: 2026/02/20**
+
+| Track name                     | Sunrise | Sunset |
+|--------------------------------|:-------:|:------:|
+| Algarve International Circuit  | 08:20   | 20:52  |
+| Autodromo Enzo e Dino Ferrari  | 06:16   | 20:08  |
+| Autódromo José Carlos Pace     | 06:52   | 17:36  |
+| Autodromo Nazionale Monza      | 05:35   | 21:20  |
+| Bahrain International Circuit  | 05:48   | 16:52  |
+| Circuit de la Sarthe           | 05:50   | 22:02  |
+| Circuit de Spa-Francorchamps   | 06:25   | 20:50  |
+| Circuit of the Americas        | 07:05   | 19:52  |
+| Fuji Speedway                  | 06:20   | 18:54  |
+| Lusail International Circuit   | 06:00   | 17:34  |
+| Paul Ricard                    | 06:35   | 20:41  |
+| Sebring International Raceway  | 07:32   | 19:33  |
+| Silverstone Grand Prix Circuit | 06:23   | 19:16  |
+
+
 ## LMU Brake Thickness Reference Table
 
 All units in millimeter. Untested (guessed) values with question mark (?).\
