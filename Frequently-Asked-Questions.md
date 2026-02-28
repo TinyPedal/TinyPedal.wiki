@@ -18,15 +18,9 @@ Since the initial release in March 2022, TinyPedal project continues to evolve w
 
 More importantly, we created TinyPedal for fun, and we are happy to share with everyone. Just have fun!
 
-### Q: How to report issue or request feature?
+### Q: How to report issue, request feature, or contribute code?
 
-For `requesting feature` or `reporting issue`, please open [Issues](/TinyPedal/TinyPedal/issues).
-
-Before opening new issue, make sure to read [[Frequently Asked Questions]] and [[User Guide]], and use [github search](https://github.com/search?q=repo%3ATinyPedal%2FTinyPedal&type=issues) for existing issues to avoid duplicates.
-
-When reporting issues, please be specific and provide as much detail as possible. There are often bug reports which turned out to be issues caused by other third party APPs or plugins. To save both yours and developer's time, it is recommended to disable all other third party APPs or plugins before doing tests to rule out unrelated issues.
-
-Please note that, we work on this project purely as a hobby and labour of love. We'd love to bring more features whenever possible, but this is not a job and there is no promise or obligation to fulfill every request.
+Please follow [Contributing Guidelines](/TinyPedal/TinyPedal/CONTRIBUTING.md) for how to report issue, request feature, or contribute code.
 
 ### Q: Why not implement certain features?
 
