@@ -20,7 +20,7 @@ More importantly, we created TinyPedal for fun, and we are happy to share with e
 
 ### Q: How to report issue, request feature, or contribute code?
 
-Please follow [Contributing Guidelines](/TinyPedal/TinyPedal/CONTRIBUTING.md) for how to report issue, request feature, or contribute code.
+Please follow [Contributing Guidelines](https://github.com/TinyPedal/TinyPedal/blob/master/CONTRIBUTING.md) for how to report issue, request feature, or contribute code.
 
 ### Q: Why not implement certain features?
 

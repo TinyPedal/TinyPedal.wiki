@@ -18,6 +18,6 @@ Welcome to **TinyPedal** project wiki.
 
 ## Development
 
-* [Contributing Guidelines](/TinyPedal/TinyPedal/CONTRIBUTING.md)
+* [Contributing Guidelines](https://github.com/TinyPedal/TinyPedal/blob/master/CONTRIBUTING.md)
 * [Run from source](/TinyPedal/TinyPedal#run-from-source)
 * [Build executable for Windows](/TinyPedal/TinyPedal#build-executable-for-windows)
