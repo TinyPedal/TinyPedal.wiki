@@ -12,6 +12,12 @@ Welcome to **TinyPedal** project wiki.
 * [[User Guide]]
 * [[Appendix]]
 
+## Community Utility
+
+Community utilities and spin-off projects made by third party developers.
+
+* [TinyUi - A modular UI layer for TinyPedal](https://github.com/Oost-hash/TinyUi)
+
 ## Community Support
 
 * [rFactor 2 Forum Thread](https://forum.studio-397.com/index.php?threads/tinypedal-open-source-overlay-for-rf2-pacenotes-radar-ffb-deltabest-relative-fuel-calculator.71557/)
