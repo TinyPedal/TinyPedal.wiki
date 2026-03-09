@@ -291,7 +291,7 @@ To allow `auto notes loading` function to work, track notes file name must match
 ## Brand logo
 TinyPedal supports user-defined brand logo image in `PNG` format (.png extension) which is placed under `TinyPedal\brandlogo` folder (default).
 
-Note: TinyPedal does not provide brand logo image assets, it is up to user to prepare images. Maximum `PNG` file size is limited to `1MB`.
+Note: TinyPedal does not provide brand logo image assets, it is up to user to prepare images. Maximum `PNG` file size is limited to `5MB`.
 
 How to prepare brand logo image:
 1. Brand logo image should have all transparent borders cropped. For example, in `GIMP` this can be done by selecting `Image` > `Crop to Content`.
@@ -376,7 +376,7 @@ Set `true` to remember and load API selection from preset; set `false` to select
 Enable legacy API selection. This option is disabled on Windows by default, and enabled on Linux.
 
     enable_auto_backup_car_setup
-Enable `Auto Backup Car Setup` function, currently support `LMU`.
+Enable `Auto Backup Car Setup` function, currently support `LMU` and `RF2`.
 
 This option allows to auto backup [Car Setup](#car-setup) file whenever exits pit lane with new adjustment to setup, which can be handy in various situations, especially in the event such as unexpectedly disconnected from server.
 
@@ -385,11 +385,11 @@ To allow `Auto Backup Car Setup` function to work, following additional options 
 - `Enable RestAPI Access` & `Enable Garage Setup Info` from `API` option dialog.
 
 Additional notes:
-- Auto backup car setup function is disabled while in `spectate mode` or `state overriding`.
+- Auto backup car setup function is disabled while in `spectate mode` or `state overriding`, or not running in `single instance mode`.
 - Backup file is only generated after leaving pit lane. Stint best lap time (if available) will be auto-appended to backup file name after back to garage.
 - Only one backup file of the most recent setup will be generated if no changes were made.
 - Backup file name format:\
-    `[game name]` - `[date]` - `[time]` - `[track name]` - `[class name]` - `[brand name]` - `[stint best lap time]`\
+    `[game name]` - `[date & time]` - `[track name]` - `[class name]` - `[brand name]` - `[stint best lap time]`\
     **If brand name is not available, vehicle name will be used instead.*
 
 [**`Back to Top`**](#)
@@ -582,8 +582,8 @@ Set prefix text that displayed beside corresponding data. Set to `""` to hide pr
     show_caption
 Show short caption description on widget.
 
-    column_index
-Set order of each info column(or row). Must keep index number unique to each column, otherwise columns may overlap.
+    display_order
+Set display order of each info column or row.
 
     decimal_places
 Set amount decimal places to keep.
@@ -634,6 +634,9 @@ This option is disabled by default.
     enable_global_hotkey
 Enable `Global Hotkey` support. This option can be toggled from [Hotkey Tab](#hotkey) in main window.
 
+    show_option_group_title
+Show option group title in `Config` dialog.
+
     show_confirmation_for_batch_toggle
 Show confirmation dialog for enabling or disabling all widgets or modules. This option is enabled by default.
 
@@ -681,7 +684,7 @@ Set `true` to enable main application window position correction, which is used 
     enable_x11_platform_plugin_override
 Set Qt platform plugin type to `X11` via environment variable on Linux. This option may help work around some issues with overlay dragging and position on `Wayland`. This option requires restarting TinyPedal to take effect. This option is enabled by default on Linux.
 
-    global_bkg_color
+    background_color_global
 Sets global background color for all widgets.
 
 Note, global background color will only be visible when `enable_translucent_background` option is disabled or translucent background is not supported. Some widgets with own background setting may override this option.
@@ -858,9 +861,9 @@ Enable `Manually Select Pace Notes File` check box to disable auto-file-name mat
 
 `Global offset` adds global position offset (in meters) to current vehicle position on track, which affects when next pace note line will be played. This option only takes effect after clicked `Apply` button.
 
-`Max duration` sets maximum playback duration for each sound file, which can be used to limit sound file maximum playing duration. Default duration is `10` seconds. This option only takes effect after clicked `Apply` button.
+`Maximum duration` sets maximum playback duration for each sound file, which can be used to limit sound file maximum playing duration. Default duration is `10` seconds. This option only takes effect after clicked `Apply` button.
 
-`Max Queue` sets maximum number of sound files in playback queues. Default is `5` sound files. This option only takes effect after clicked `Apply` button.
+`Maximum Queue` sets maximum number of sound files in playback queues. Default is `5` sound files. This option only takes effect after clicked `Apply` button.
 
 `Playback volume` sets output volume for sound file. This option takes immediate effect when adjusted.
 
@@ -880,7 +883,7 @@ To clear key binding, click `Clear` button from `Key Binding` dialog.
 
 To clear all key bindings, click `Clear All` from `Hotkey Tab`.
 
-### Available options:
+**Available options:**
 
     overlay_visibility
 Show or hide overlay.
@@ -996,7 +999,7 @@ Show theoretical fuel or energy consumption in order to make one less pit stop.
     Total laps, Total minutes
 Show total laps and minutes can run based on `Total race fuel` or `Total race energy` value.
 
-    Max stint laps, Max stint minutes
+    Maximum stint laps, Maximum stint minutes
 Show maximum laps and minutes can run per stint based on `Tank capacity` value (or 100% capacity for virtual energy).
 
     Starting fuel, Starting energy
@@ -1012,13 +1015,13 @@ Set average starting tyre tread (percent). For example, 100% for new tyres, and 
 Set average tyre tread wear (percent) per lap. This value can be retrieved from `Tyre` column.
 
     Tread wear per stint
-Show total average tyre tread wear (percent) per stint. Note, while virtual energy is available, this value will be calculated based on the least `max stint laps` between fuel and virtual energy.
+Show total average tyre tread wear (percent) per stint. Note, while virtual energy is available, this value will be calculated based on the least `maximum stint laps` between fuel and virtual energy.
 
     Lifespan laps, Lifespan minutes
 Show total tyre lifespan in laps and minutes based on `tread wear per lap` and `lap time`.
 
     Lifespan stints
-Show estimated tyre lifespan in number of stints. Note, while virtual energy is available, this value will be calculated based on the least `max stint laps` between fuel and virtual energy.
+Show estimated tyre lifespan in number of stints. Note, while virtual energy is available, this value will be calculated based on the least `maximum stint laps` between fuel and virtual energy.
 
 [**`Back to Top`**](#)
 
@@ -1307,7 +1310,7 @@ Set road slope classification by slope percent.
 
 Note, by default the editor starts in `Pace Notes` edit mode as displayed in status bar.
 
-**Important note, the editor does not provide `undo` function, it is recommended to save file before doing heavy modification.**
+**Important notes:** The editor does not provide `undo` function, it is recommended to save file before doing heavy modification.
 
 The editor consists of two panel views:
 * Left panel is the `Track Map Viewer`, which can be used to visualize track map and providing analytic info for assisting notes creation. See [Track Map Viewer](#track-map-viewer) section for details.
@@ -1390,19 +1393,19 @@ Enable force module.
     gravitational_acceleration
 Set gravitational acceleration value on earth.
 
-    max_g_force_reset_delay
+    maximum_g_force_reset_delay
 Set time delay in seconds for resetting maximum g force reading.
 
-    max_average_g_force_samples
+    maximum_average_g_force_samples
 Set amount samples for calculating maximum average g force. Minimum value is limited to `3`.
 
-    max_average_g_force_difference
+    maximum_average_g_force_difference
 Set maximum average g force difference threshold which compares with the standard deviation calculated from maximum average g force samples. Default is `0.2` g.
 
-    max_average_g_force_reset_delay
+    maximum_average_g_force_reset_delay
 Set time delay in seconds for resetting maximum average g force. Default is `30` seconds.
 
-    max_braking_rate_reset_delay
+    maximum_braking_rate_reset_delay
 Set time delay in seconds for resetting maximum braking rate. Default is `60` seconds.
 
 [**`Back to Top`**](#)
@@ -1465,16 +1468,17 @@ Enable relative module.
     module_sectors
 Enable sectors module.
 
-    enable_all_time_best_sectors
-Calculate sectors timing based on all time best sectors and affects [Sectors](#sectors) widget display. This option is enabled by default. Set `false` to calculate sectors timing from current session only. Note, both session best and all time best sectors data are saved no matter the setting.
-
 [**`Back to Top`**](#)
 
 
 ## Stats module
 **This module records driver stats data.**
 
-Note, while `enable_player_index_override` or `enable_active_state_override` option is enabled in [Telemetry API](#telemetry-api), driver stats will not be recorded. Stats are only saved when driver returned to garage.
+**Important notes:** Driver stats will not be recorded while:
+- `enable_player_index_override` or `enable_active_state_override` option is enabled in [Telemetry API](#telemetry-api).
+- `Single instance mode` is disabled via [Command Line Arguments](#command-line-arguments).
+
+Stats are only saved when driver returned to garage.
 
     module_stats
 Enable stats module.
@@ -1653,11 +1657,11 @@ Set value to `1` to manual override and use rear allocation, which is commonly s
 ## Brake performance
 **This widget displays brake performance info.**
 
-    show_transient_max_braking_rate
+    show_transient_maximum_braking_rate
 Show transient maximum braking rate (g) from last braking input, and resets after 3 seconds.
 
-    show_max_braking_rate
-Show maximum braking rate (g), and resets after a set period of time that defined by `max_braking_rate_reset_delay` value in Force Module.
+    show_maximum_braking_rate
+Show maximum braking rate (g), and resets after a set period of time that defined by `maximum_braking_rate_reset_delay` value in Force Module.
 
     show_delta_braking_rate
 Show maximum braking rate difference (g) against transient maximum braking rate, and resets on the next braking.
@@ -1718,7 +1722,7 @@ Set duration (seconds) for continuously updating average brake temperature for a
 ## Brake wear
 **This widget displays brake wear info.**
 
-Important note: Brake wear data is currently only available on `LMU`. `RF2` currently doesn't provide brake wear data. Depends on vehicle, brake may or may not have noticeable wear.
+**Important notes:** Brake wear data is currently only available on `LMU`. `RF2` currently doesn't provide brake wear data. Depends on vehicle, brake may or may not have noticeable wear.
 
     layout
 2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
@@ -1824,7 +1828,7 @@ Set body parts width in pixels. Minimum value is limited to `1`.
     parts_width_ratio
 Set width ratio between side and center body parts. Value range in `0.1` to `1.0`.
 
-    parts_max_width, parts_max_height
+    parts_maximum_width, parts_maximum_height
 Set maximum body parts width, height in pixels. Minimum value is limited to `4`.
 
     wheel_width, wheel_height
@@ -1881,10 +1885,10 @@ Set lap time source for deltabest display. Available values are: `Best` = all ti
     show_delta_bar
 Show visualized delta bar.
 
-    bar_length, bar_height
+    delta_bar_length, delta_bar_height
 Set delta bar length and height in pixels.
 
-    bar_display_range
+    delta_bar_display_range
 Set maximum display range (gain or loss) in seconds for delta bar, accepts decimal place. Default is `2` seconds.
 
     delta_display_range
@@ -1893,7 +1897,7 @@ Set maximum display range (gain or loss) in seconds for delta reading, accepts d
     freeze_duration
 Set freeze duration (seconds) for displaying previous lap time difference against best lap time source after crossing finish line. Value range in `0` to `30` seconds. Default is `3` seconds. Set to `0` to disable.
 
-    show_animated_deltabest
+    enable_animated_deltabest
 Deltabest display follows delta bar progress.
 
 [**`Back to Top`**](#)
@@ -1949,16 +1953,16 @@ Set cooldown duration (seconds) before resetting minimum power or coast locking 
     drs_text
 Set custom DRS text.
 
-    font_color_activated, bkg_color_activated
+    font_color_activated, background_color_activated
 Set color when DRS is activated by player.
 
-    font_color_allowed, bkg_color_allowed
+    font_color_allowed, background_color_allowed
 Set color when DRS is allowed but not yet activated by player.
 
-    font_color_available, bkg_color_available
+    font_color_available, background_color_available
 Set color when DRS is available but current disallowed to use.
 
-    font_color_not_available, bkg_color_not_available
+    font_color_not_available, background_color_not_available
 Set color when DRS is unavailable for current track or car.
 
 [**`Back to Top`**](#)
@@ -2087,7 +2091,7 @@ Set highlight duration for total amount time spent in pit after exit pit.
     pit_closed_text
 Set custom pit closed text.
 
-    font_color_pit_closed, bkg_color_pit_closed
+    font_color_pit_closed, background_color_pit_closed
 Set color indicator on pit timer when pit lane is closed.
 
     show_low_fuel
@@ -2125,17 +2129,17 @@ Show blue flag indicator with nearest leading vehicle class name displayed on th
     show_blue_flag_for_race_only
 Only show blue flag indicator during race session.
 
-    show_startlights
+    show_start_lights
 Show race start lights indicator with light frame number for standing-type start.
-
-    green_flag_duration
-Set display duration(seconds) for green flag text before it disappears. Default is `3`.
 
     red_lights_text
 Set custom text for red lights.
 
     green_flag_text
 Set custom text for green flag.
+
+    green_flag_duration
+Set display duration(seconds) for green flag text before it disappears. Default is `3`.
 
     show_traffic
 Show nearest incoming on-track traffic indicator (time gap) while in pit lane or after pit-out.
@@ -2164,8 +2168,11 @@ Show finish or disqualify state.
     layout
 2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
 
-    show_g_force
-Show longitudinal and lateral g force with direction indicator.
+    show_longitudinal_g_force
+Show longitudinal g force with direction indicator.
+
+    show_lateral_g_force
+Show lateral g force with direction indicator.
 
     show_downforce_ratio
 Show downforce ratio between front and rear. 50% indicates equal downforce; higher than 50% indicates front has more downforce.
@@ -2206,13 +2213,13 @@ Fade out circle background edge.
     fade_in_radius, fade_out_radius
 Set fade in/out radius, value range in `0.0` to `1.0`.
 
-    show_max_average_lateral_g_circle
+    show_maximum_average_lateral_g_circle
 Show maximum average lateral g force reference circle.
 
-    max_average_lateral_g_circle_style
+    maximum_average_lateral_g_circle_style
 Set circle line style. `0` for dashed line, `1` for solid line.
 
-    max_average_lateral_g_circle_width
+    maximum_average_lateral_g_circle_width
 Set circle line width in pixels.
 
     show_dot
@@ -2224,7 +2231,7 @@ Set g force dot size in pixels.
     show_trace
 Show g force trace.
 
-    trace_max_samples
+    trace_maximum_samples
 Set maximum amount g force trace samples.
 
     trace_style
@@ -2289,43 +2296,43 @@ Show absolute refueling value instead of relative refueling when enabled. Note, 
     show_estimated_pitstop_count
 Show estimated number of pit stop counts column.
 
-    show_delta_and_end_remaining
+    show_delta_consumption_and_end_remaining
 Show delta consumption and estimated end stint remaining fuel column.
 
-    *remain
+    *remaining
 Remaining fuel in tank.
 
-    *refuel
+    *refueling
 Estimated refueling reading, which is the total amount additional fuel required to finish race.
 
 Note, for `relative refueling` (`show_absolute_refueling` disabled), positive value indicates additional refueling and pit stop would be required, while negative value indicates total remaining fuel at the end of race, and no extra pit stop required. For example, a `-1.5` value indicates `1.5` remaining fuel after crossed finish line.
 
 For `absolute refueling` (`show_absolute_refueling` enabled), total remaining fuel at the end of race can be found by subtracting `refuel` value from `remain` value. For example, `6` (remain column) - `4.5` (refuel column) = `1.5` remaining fuel after crossed finish line.
 
-    *laps
+    *estimated_laps
 Estimated laps reading that current fuel can last.
 
-    *minutes
+    *estimated_minutes
 Estimated minutes reading that current fuel can last.
 
-    *used
+    *estimated_consumption
 Estimated fuel consumption reading, which is calculated from last-valid-lap fuel consumption and delta fuel consumption. Note, when vehicle is in garage stall, this reading only shows last-valid-lap fuel consumption without delta calculation.
 
-    *save
+    *saving_target
 Estimated fuel saving target consumption reading for making one less pit stop.
 
-    *delta
+    *delta_consumption
 Estimated delta fuel consumption reading. Positive value indicates an increase in consumption, while negative indicates a decrease in consumption.
 
-    *end
+    *end_remaining
 Estimated remaining fuel reading at the end of current stint before next pit stop, which reflects fuel usage efficiency.
 
 Note, this value does not count towards the end of race; instead, this value always counts towards the end of last completeable lap. To find out total remaining fuel at the end of race, see `refuel` column and explanation.
 
-    *pits
+    *pitstop_count
 Estimate number of pit stop counts when making a pit stop at end of current stint. Any non-zero decimal places would be considered for an additional pit stop.
 
-    *early
+    *early_pitstop_count
 Estimate number of pit stop counts when making an early pit stop at end of current lap. This value can be used to determine whether an early pit stop is worth performing comparing to `pits` value.
 
 Example 1: When this value is just below `1.0` (such as `0.97`), it indicates an early pit stop can be made right at the end of current lap with enough empty capacity to refuel according to `refuel` reading which would last to the end of race.
@@ -2629,8 +2636,8 @@ Show your current lap number (lap progression) and total race laps. If total rac
 
 Note, estimated total laps reading is calculated based on local player's lap time pace data from Delta Module, which can be different from in-game HUD reading. This reading does not concern about race leader's lap time pace, which means there may be an extra final lap on top of it.
 
-    bkg_color_maxlap_warn
-Set warning color that shows 1 lap before exceeding maximum-lap in qualify (or indicates the last lap of a lap-type race).
+    warning_color_maximum_laps
+Set warning color that shows 1 lap before exceeding maximum laps in qualify (or indicates the last lap of a lap-type race).
 
     show_position_overall
 Show your current overall position against all drivers in a session.
@@ -2749,7 +2756,7 @@ Show nearest pace notes index number behind current vehicle position, and distan
     pace_notes_width, comments_width, debugging_width
 Set maximum display width, value in chars, such as 10 = 10 chars.
 
-    auto_hide_if_not_available
+    enable_auto_hide_if_not_available
 Auto hide this widget if pace notes data is not available for current track.
 
     maximum_display_duration
@@ -2776,7 +2783,7 @@ Set pedal bar length and width in pixels.
     inner_gap
 Set gap between pedal and maximum indicator.
 
-    max_indicator_height
+    maximum_indicator_height
 This is the indicator height when pedal reaches maximum travel (100%), value in pixel.
 
     show_brake_pressure
@@ -2938,11 +2945,11 @@ Set distance circle size by radius(unit meter). Circle will not be displayed if 
     distance_circle_*_width
 Set distance circle line width in pixels.
 
-    auto_hide
+    enable_auto_hide
 Auto hides radar display when no nearby vehicles.
 
-    auto_hide_in_private_qualifying
-Auto hides radar in private qualifying session, requires both `auto_hide` and `enable_restapi_access` enabled.
+    enable_auto_hide_in_private_qualifying
+Auto hides radar in private qualifying session, requires both `enable_auto_hide` and `enable_restapi_access` enabled.
 
     auto_hide_time_threshold
 Set amount time(unit second) before triggering auto hide. Default is `1` second. Note, this option has no effect while `enable_radar_fade` is enabled.
@@ -3254,7 +3261,7 @@ Set prediction pit time for leader or local player.
 ## Ride height
 **This widget displays visualized ride height info.**
 
-    ride_height_max_range
+    ride_height_maximum_range
 Set visualized maximum ride height display range (millimeter).
 
     rideheight_offset*
@@ -3343,6 +3350,9 @@ Set minimum time interval between each LED flash. Default is `0.25` seconds. Min
     layout
 2 layouts are available: `0` = target and current sectors above deltabest sectors, `1` = deltabest sectors above target and current sectors.
 
+    enable_all_time_best_sectors
+Show sectors timing based on all time best sectors instead of current session. This option is enabled by default. Set `false` to show sectors timing from current session only.
+
     target_laptime
 Set target laptime for display target reference lap and sector time. Set `Theoretical` to show theoretical best sector time. Set `Personal` to show sector time from personal best lap time. Note, if `enable_all_time_best_sectors` option is enabled in `Sectors Module`, all time best sectors data will be displayed instead, otherwise only current session best sectors data will be displayed.
 
@@ -3384,7 +3394,7 @@ Note, this is the same value that used for calculating estimated refueling value
     slip_ratio_optimal_range
 Set optimal slip ratio range (percentage) for optimal and critical slip ratio color indication, value range in `0` to `100`. Default is `30` percent.
 
-    slip_ratio_max_range
+    slip_ratio_maximum_range
 Set visualized maximum slip ratio display range (percentage), value range in `10` to `100`. Default is `50` percent.
 
 [**`Back to Top`**](#)
@@ -3431,22 +3441,22 @@ Enable single-class exclusive mode, which displays vehicles from player's class 
     enable_multi_class_split_mode
 Enable multi-class split mode, which splits and displays each vehicle class in separated groups. This mode will only take effect when there is more than one vehicle class present in a session, otherwise it will automatically fall back to normal single class mode.
 
-    min_top_vehicles
-Set minimum amount top place vehicles to display. This value has higher priority over other `max_vehicles` settings. Default is `3`, which always shows top 3 vehicles if present.
+    minimum_top_vehicles
+Set minimum amount top place vehicles to display. This value has higher priority over other `maximum_vehicles` settings. Default is `3`, which always shows top 3 vehicles if present.
 
-    max_vehicles_exclusive_mode
+    maximum_vehicles_exclusive_mode
 Set maximum amount vehicles to display in exclusive mode, which takes effect when `enable_single_class_exclusive_mode` is enabled.
 
-    max_vehicles_combined_mode
+    maximum_vehicles_combined_mode
 Set maximum amount vehicles to display in combined mode, which takes effect when `enable_multi_class_split_mode` is not enabled. When total vehicle number is lower than this value, extra rows will auto-hide. When total vehicle number is above this value, the top 3 vehicles will always show, and rest of the vehicles will be selected from the nearest front and behind places related to player.
 
-    max_vehicles_split_mode
+    maximum_vehicles_split_mode
 Set maximum amount vehicles to display in split mode, which takes effect when in multi-class session and `enable_multi_class_split_mode` is enabled. If total vehicle number is above this value, any extra vehicles will not be shown. Default is `50`, which is sufficient in most case.
 
-    max_vehicles_per_split_player
+    maximum_vehicles_per_split_player
 Set maximum amount vehicles to display for class where player is in. Default is `7`. Note that, if player is not in first place, then at least one opponent ahead of player will always be displayed, even if this value sets lower.
 
-    max_vehicles_per_split_others
+    maximum_vehicles_per_split_others
 Set maximum amount vehicles to display for classes where player is not in. Default is `3`.
 
     split_gap
@@ -3572,7 +3582,7 @@ Show user-defined custom steering wheel image instead of default image.
     custom_steering_wheel_image_file
 Set custom steering wheel image file path. Double-click this option in widget's `Config` dialog to select an image file.
 
-Note, image file must be in `PNG` format with same width and height. Maximum supported `PNG` file size is limited to `5MB`. Default image will be used if selected image is not valid.
+Note, image file must be in `PNG` format with same width and height. Maximum supported `PNG` file size is limited to `10MB`. Default image will be used if selected image is not valid.
 
     display_size
 Set widget display size in pixels.
@@ -3657,7 +3667,7 @@ Show percentage force ratio between each and total suspension force. Set `false`
 ## Suspension position
 **This widget displays visualized suspension position info.**
 
-    position_max_range
+    position_maximum_range
 Set visualized maximum display range of suspension position (millimeter).
 
     show_third_spring_position_mark
@@ -3796,14 +3806,14 @@ Enable time scaled countdown, which scales with session track clock time scale m
 ## Track map
 **This widget displays track map and standings. Note: at least one complete and valid lap is required to generate track map.**
 
-    vehicle_scale, vehicle_scale_player
-Set vehicle scale that multiplies base vehicle size. Note, base vehicle size is determined by `font size` and `bar padding`. Minimum scale is limited to `1.0`.
-
     display_orientation
 Set track map display orientation in degrees. For example, a `270` value will rotate map by `270` degrees clockwise. Default value is `0`, which always displays track map `North Up` in game's coordinate system.
 
     display_detail_level
 Sets detail level for track map. Default value is `1`, which auto adjusts map detail according to display size. Higher value reduces map detail and RAM usage, and may also help reduce rough edges from large map. Set to `0` for full detail.
+
+    vehicle_scale, vehicle_scale_player, vehicle_scale_safety_car
+Set vehicle scale that multiplies base vehicle size. Note, base vehicle size is determined by `font size` and `bar padding`. Minimum scale is limited to `1.0`.
 
     area_size
 Set area display size.
@@ -3853,6 +3863,14 @@ Show position in class while `enable_multi_class_styling` option is also enabled
     show_lap_difference_outline
 Show outline color based on lap difference (ahead or behind) between player and opponents. This option is disabled by default.
 
+    show_safety_car
+Show safety car position on map if available. This option currently only works in RF2.
+
+Note, safety car position data from RF2 API is fairly limited, and has a very low update rate, in order to workaround API limitation, safety car position data is interpolated to display smoothly, but may still desync occasionally.
+
+    safety_car_text
+Set custom text for safety car. Default is `SC`.
+
     show_pitout_prediction
 Show estimated pit-out on-track position indication for each pit stop duration. Default indication shows `circle` with `pit stop duration` displayed above.
 
@@ -3872,14 +3890,14 @@ Set amount time offset (in seconds) for catching up with vehicle speed after pit
 Note, this value is important for accurate prediction, as initial vehicle speed is much slower after pit-out, so extra time is needed for driver to catch up, and also affected by pit-out line location. For most tracks, this extra time after pit-out is roughly within `1` to `5` seconds.
 
     pitout_duration_minimum
-Set pit stop duration (in seconds) of first prediction. This option has no effect if `enabled_fixed_pitout_prediction` is enabled.
+Set pit stop duration (in seconds) of first prediction. This option has no effect if `enable_fixed_pitout_prediction` is enabled.
 
     pitout_duration_increment
-Set each pit stop duration (in seconds) increment after previous prediction. Default increment is `10` seconds. This option has no effect if `enabled_fixed_pitout_prediction` is enabled.
+Set each pit stop duration (in seconds) increment after previous prediction. Default increment is `10` seconds. This option has no effect if `enable_fixed_pitout_prediction` is enabled.
 
 Note, each time when pit stop duration of the nearest prediction exceeded current pit stop timer, the prediction circle will be removed, and a new prediction circle will be appended with pit stop duration increment after the last prediction.
 
-    enabled_fixed_pitout_prediction
+    enable_fixed_pitout_prediction
 Show pit-out prediction based on user-defined fixed pitstop duration instead. This option overrides `pitout_duration_minimum` and `pitout_duration_increment` options.
 
 While this option is enabled, total pit-out duration is calculated from the sum of `pit-out time offset`, `fixed pit stop duration` and `estimated pit lane pass-through duration`. It's required to enter and exit pit lane at least once to get correct total pit-out duration.
@@ -3923,7 +3941,7 @@ Show nearest track notes index number behind current vehicle position, and dista
     track_notes_width, comments_width, debugging_width
 Set maximum display width, value in chars, such as 10 = 10 chars.
 
-    auto_hide_if_not_available
+    enable_auto_hide_if_not_available
 Auto hide this widget if track notes data is not available for current track.
 
     maximum_display_duration
@@ -4010,8 +4028,8 @@ Set reference line style. `0` for solid line, `1` for dashed line.
     reference_line_*_width
 Set reference line width in pixels. Set value to `0` to hide line.
 
-    draw_order_index_*
-Set draw order of plot lines.
+    display_order_*
+Set display order of plot lines.
 
 [**`Back to Top`**](#)
 
@@ -4194,10 +4212,10 @@ Show absolute refilling value instead of relative refilling when enabled. Note, 
     show_fuel_ratio_and_bias
 Show fuel ratio and fuel bias column.
 
-    *ratio
+    *fuel_ratio
 Show fuel ratio between estimated fuel and energy consumption, which can help balance fuel and energy usage, as well as providing refueling reference for adjusting pit stop `Fuel ratio` during race.
 
-    *bias
+    *fuel_bias
 Show fuel bias (unit in laps) that calculated from estimated laps difference between fuel and virtual energy.
 
 Positive value indicates more laps can be run on fuel than virtual energy; in other words, virtual energy will deplete sooner than fuel. For example, a value of `+1.5` indicates that there will be `1.5 laps` of extra fuel remaining after virtual energy depleted.
@@ -4212,6 +4230,9 @@ Note, depleting virtual energy could result a `Stop-Go` penalty in `LMU`; while 
 
     show_temperature
 Show track and ambient temperature.
+
+    decimal_places_temperature
+Set amount decimal places to keep. Default is `1` decimal place, set to `0` to hide decimals. Note, when number of digits is less than expected, extra leading zero or decimal place will be added to fill the gap.
 
     show_rain
 Show rain precipitation in percentage.
@@ -4249,13 +4270,13 @@ Set starting rubber coverage (percent) in corresponding sessions (practice, qual
 
 Note, since session starting rubber coverage data is not available from game API, it is required to manually set the value.
 
+    show_trend
+Show weather change trend for temperature, raininess, surface wetness readings.
+
     temperature_trend_interval, raininess_trend_interval, wetness_trend_interval
-Set weather change trend interval in seconds for temperature, raininess, surface wetness readings. Default interval is `60` seconds.
+Set weather change trend interval in seconds. Default interval is `60` seconds.
 
 If weather readings increased within the interval, `▲` uparrow sign will be shown; if readings decreased within the interval, `▼` downarrow sign will be shown; If readings has not changed during the interval, `●` sign will be shown after.
-
-    decimal_places_temperature
-Set amount decimal places to keep. Default is `1` decimal place, set to `0` to hide decimals. Note, when number of digits is less than expected, extra leading zero or decimal place will be added to fill the gap.
 
 [**`Back to Top`**](#)
 
