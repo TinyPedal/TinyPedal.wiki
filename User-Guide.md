@@ -379,7 +379,9 @@ Set API name for accessing data from supported API.
 Set `true` to remember and load API selection from preset; set `false` to select API globally for all presets.
 
     enable_legacy_api_selection
-Enable legacy API selection. This option is disabled on Windows by default, and enabled on Linux.
+Enable legacy API selection. This option is disabled by default.
+
+Important note, legacy APIs are deprecated and no longer maintained or supported, and will be removed in the future. It is not recommended to use them.
 
     enable_auto_backup_car_setup
 Enable `Auto Backup Car Setup` function, currently support `LMU` and `RF2`.
@@ -457,7 +459,7 @@ Enable access to `garage setup` data from Rest API. This is required for accessi
 Enable access to `session` data from Rest API. This is required for accessing various session data, such as time-scale. This data is requested `only once` when player exited garage each time.
 
     enable_vehicle_info
-Enable access to `vehicle` data from Rest API. This is essential for accessing `virtual energy`, `brake wear`, `vehicle damage`, `pit stop timing` data. Minimum request interval is hard-limited to `0.2` second (5 requests per second) for this data.
+Enable access to `vehicle` data from Rest API. This is essential for accessing `brake wear`, `vehicle damage`, `pit stop timing` data. Minimum request interval is hard-limited to `0.2` second (5 requests per second) for this data.
 
     enable_weather_info
 Enable access to `weather` data from Rest API. This is required for showing weather forecast. This data is requested `only once` when player exited garage each time.
@@ -1095,6 +1097,8 @@ For brand logo image preparation, see [Brand Logo](#brand-logo) section.
 
 `Brand name` is custom brand name.
 
+Note, brands data are automatically imported for `LMU` while driving, there is no need to manually import them. However it is required to manually import for `RF2`.
+
 To import vehicle brand data from `Rest API`, click `Import from` menu, and select either `RF2 Rest API` or `LMU Rest API`. Note, game updates may introduce new vehicles, it is recommended to re-import after each game update to keep brand info updated.
 
 Note, there are currently two sources for importing from `LMU Rest API`:
@@ -1217,6 +1221,8 @@ Tyre compound editor is used for editing [Compounds Preset](#compounds-preset). 
 `Compound name` column is full vehicle class name plus full tyre compound name that must match in-game vehicle.
 
 `Symbol` column is alternative symbol character that replaces full tyre compound name for displaying.
+
+`Color` column is custom compound color for each different compound type.
 
 `Heatmap name` column is heatmap style name selector. Click on heatmap selector to open drop down list and select a heatmap style.
 
@@ -1605,6 +1611,16 @@ Lap difference (percentage) threshold for tagging opponents as ahead. Default is
 
     lap_difference_behind_threshold
 Lap difference (percentage) threshold for tagging opponents as behind. Default is `0.9` lap.
+
+    finish_time_difference_threshold
+Set estimated finish time difference threshold between race leader and local player for determine the shortest race length (either in laps or time). Default threshold is `200` seconds (roughly a lap at LeMans).
+
+- When finish time difference is lower than threshold, shortest race length is determined by player's lap time pace. This is useful for compensating strategy difference within the same leading class, and potentially catching up with leader.
+- When finish time difference is higher than threshold, shortest race length is determined by leader's lap time pace. This is useful for much slower classes to align their finish time towards the leading class.
+
+This option is used for adaptive race length and fuel calculation for `Lap` or `Laps & Time` finish criteria based race, which automatically determines the shortest race length and calculates fuel usage accordingly for increased accuracy and efficiency. This option only affects `Lap` or `Laps & Time` based race. `Time` based race is not affected by this option.
+
+Unlike `Time` based race, finish criteria in `Laps & Time` based race is determined by both `remaining laps` and `remaining time` (whichever reaches zero first), such as seen from Qatar 1812km event.
 
 [**`Back to Top`**](#)
 
@@ -2066,6 +2082,9 @@ Show electric motor torque.
     show_power
 Show electric motor power.
 
+    show_regeneration_level
+Show electric motor regeneration level.
+
 [**`Back to Top`**](#)
 
 
@@ -2126,8 +2145,11 @@ Show player's current position line mark.
     layout
 2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
 
-    show_temperature
-Show oil and water temperature.
+    show_oil_temperature
+Show oil temperature.
+
+    show_water_temperature
+Show water temperature.
 
     overheat_threshold_oil, overheat_threshold_water
 Set temperature threshold for oil and water overheat color indicator, unit in Celsius.
@@ -2146,6 +2168,33 @@ Show engine torque.
 
     show_power
 Show engine power.
+
+[**`Back to Top`**](#)
+
+
+## Engine temperature
+**This widget displays additional engine temperature info.**
+
+    show_oil_temperature
+Show oil temperature.
+
+    show_water_temperature
+Show water temperature.
+
+    overheat_threshold_oil, overheat_threshold_water
+Set temperature threshold for oil and water overheat color indicator, unit in Celsius.
+
+    show_rate_of_change
+Show temperature rate of change for a specific time interval.
+
+    rate_of_change_interval
+Set time interval in seconds for rate of change calculation. Default interval is `10` seconds. Minimum interval is limited to `1` second, maximum interval is limited to `60` seconds.
+
+    rate_of_change_smoothing_samples
+Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
+
+    show_net_change_per_lap
+Show temperature net change per lap.
 
 [**`Back to Top`**](#)
 
@@ -2666,6 +2715,35 @@ Set percentage threshold for triggering wheel slip warning under acceleration. `
 [**`Back to Top`**](#)
 
 
+## Laps and position
+**This widget displays lap number, driver overall position, position in class info.**
+
+    show_lap_number
+Show your current lap number (lap progression) and total race laps. If total race laps is not available, such as in time-based session, estimated total laps will be displayed instead, and a `~` sign will be displayed before estimated total laps reading, and up to two decimal places will be kept.
+
+Note, estimated total laps reading is calculated based on local player's lap time pace data from Delta Module, which can be different from in-game HUD reading. This reading does not concern about race leader's lap time pace, which means there may be an extra final lap on top of it.
+
+    warning_color_maximum_laps
+Set warning color that shows 1 lap before exceeding maximum laps in qualify (or indicates the last lap of a lap-type race).
+
+    show_position_overall
+Show your current overall position against all drivers in a session.
+
+    show_position_in_class
+Show your current position in class against all drivers from the same class.
+
+    show_track_limits_points
+Show current track cut points against total track limits points per penalty.
+
+    show_position_change
+Show overall driver position change relative to overall qualification position.
+
+    show_position_change_in_class
+Show driver position change in class instead of overall. This option is enabled by default.
+
+[**`Back to Top`**](#)
+
+
 ## Lap time history
 **This widget displays lap time history info.**
 
@@ -2707,22 +2785,22 @@ Show tyre wear percentage sign.
 [**`Back to Top`**](#)
 
 
-## Laps and position
-**This widget displays lap number, driver overall position, position in class info.**
+## Lift and coast LED
+**This widget displays lift and coast, TC & ABS activation LED info.**
 
-    show_lap_number
-Show your current lap number (lap progression) and total race laps. If total race laps is not available, such as in time-based session, estimated total laps will be displayed instead, and a `~` sign will be displayed before estimated total laps reading, and up to two decimal places will be kept.
+Note, currently this widget only works for `LMU`.
 
-Note, estimated total laps reading is calculated based on local player's lap time pace data from Delta Module, which can be different from in-game HUD reading. This reading does not concern about race leader's lap time pace, which means there may be an extra final lap on top of it.
+    display_orientation
+Set LED display orientation: `0` = left to right (horizontal), `1` = bottom to top (vertical), `2` = right to left (horizontal), `3` = top to bottom (vertical).
 
-    warning_color_maximum_laps
-Set warning color that shows 1 lap before exceeding maximum laps in qualify (or indicates the last lap of a lap-type race).
+    number_of_led
+Set number of LED to display. Minimum LED is limited to `3`.
 
-    show_position_overall
-Show your current overall position against all drivers in a session.
+    led_width, led_height, led_radius
+Set LED width, height, radius in pixels. To achieve circle LED, set a higher radius value.
 
-    show_position_in_class
-Show your current position in class against all drivers from the same class.
+    lift_and_coast_multiplier_critical
+This value multiplies maximum lift and coast range, which sets critical range of lift and coast LED.
 
 [**`Back to Top`**](#)
 
@@ -3170,8 +3248,24 @@ Set custom garage status text which shows when driver is in garage.
     yellow_flag_status_text
 Set custom yellow flag status text which shows when driver causes (or likely to) yellow flag. Note, unlike in-game yellow flag, the indicator is always displayed when driver's speed is below 28kph (outside pit lane), regardless whether driver has caused yellow flag on track.
 
+    finish_status_text
+Set custom finish (checkered flag) status text which shows when driver finished race.
+
     show_tyre_compound
-Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
+Show tyre compound symbol for tyre that matches specific tyre compounds defined in `compounds.json` preset.
+
+    show_compound_for_each_wheel
+Show tyre compound symbol for each wheel. Compound symbol display order is arranged as `front left, front right, rear left, rear right`. This option is enabled by default.
+
+Disable this option to show a single symbol for all tyres, which allows a more compact view. If mixed tyres are used, a `X` symbol will be displayed instead, which can be customized by `mixed_compound_symbol` option.
+
+    show_compound_color_by_type
+Show different compound color by compound type, which can be customized in [Tyre Compound Editor](#tyre-compound-editor).
+
+Note, player's compound color is not affected by this setting while `show_player_highlighted` option is enabled.
+
+    tyre_compound_spacing
+Set display spacing (in pixels) between each compound symbol. Default is `1` pixel.
 
     show_pitstop_count
 Show each driver's pit stop count and penalty count if available. Note, when a driver accumulates one or more penalties, this column will show the number of penalties in negative value with purple (default) background to distinguish from number of pit stops.
@@ -3308,14 +3402,6 @@ Set detection range (in seconds) near (after) start/finish line to show color in
 
     near_finish_range
 Set detection range (in seconds) near (before) start/finish line to show color indicator when vehicle is within the range (or less). Default is `20` seconds. Default color is orange.
-
-    leader_laptime_pace_samples
-Set number of samples for average laptime pace calculation. Default is `6` samples. Set `1` to disable averaging.
-
-Note, initial laptime pace is always based on leader's session personal best laptime if available. If a new laptime is faster than current laptime pace, it will replace current laptime pace without calculating average. Invalid lap, pit-in/out laps are always excluded from laptime pace calculation.
-
-    leader_laptime_pace_margin
-Set additional margin for laptime pace that cannot exceed the sum of previous `laptime pace` and `margin`. This option is used to minimize the impact of unusually slow laptime. Default value is `5` seconds. Minimum value is limited to `0.1`.
 
     show_absolute_refilling
 Show absolute refilling value instead of relative refilling when enabled. Note, `+` or `-` sign is not displayed with absolute refilling.
@@ -3976,6 +4062,16 @@ Set each pit stop duration (in seconds) increment after previous prediction. Def
 
 Note, each time when pit stop duration of the nearest prediction exceeded current pit stop timer, the prediction circle will be removed, and a new prediction circle will be appended with pit stop duration increment after the last prediction.
 
+    enable_auto_pitout_prediction
+Show auto-estimated pit-out duration prediction. Default indication shows as a green circle. This option does not count towards `number_of_prediction` limit.
+
+Auto estimated pit-out duration is calculated in the same way as [Pit Stop Estimate](#pit-stop-estimate) Widget.
+
+Note, this option only works for `LMU`, and `enable_restapi_access` must be enabled in [LMU API](#le-mans-ultimate-api) setting.
+
+    auto_prediction_additional_pitstop_time
+Set additional pit stop time it takes to decelerate and accelerate towards and away from pit spot. This option corresponds to `additional_pitstop_time` option from `Pit stop estimate` Widget, and both should be set to same amount. Default value is `2` seconds.
+
     enable_fixed_pitout_prediction
 Show pit-out prediction based on user-defined fixed pitstop duration instead. This option overrides `pitout_duration_minimum` and `pitout_duration_increment` options.
 
@@ -4133,7 +4229,7 @@ Set `true` to show degree sign for each temperature value.
 Set amount leading zeros for each temperature value. Default is `2`. Minimum value is limited to `1`.
 
     show_rate_of_change
-Show carcass temeperature rate of change for a specific time interval.
+Show carcass temperature rate of change for a specific time interval.
 
     rate_of_change_interval
 Set time interval in seconds for rate of change calculation. Default interval is `5` seconds. Minimum interval is limited to `1` second, maximum interval is limited to `60` seconds.
@@ -4143,6 +4239,21 @@ Set number of samples for reducing data fluctuation. Lower value may result more
 
     show_tyre_compound
 Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
+
+    show_compound_color_by_type
+Show different compound color by compound type, which can be customized in [Tyre Compound Editor](#tyre-compound-editor).
+
+[**`Back to Top`**](#)
+
+
+## Tyre deflection
+**This widget displays visualized tyre vertical deflection info.**
+
+    deflection_maximum_range
+Set visualized maximum tyre deflection display range (millimeter).
+
+    lift_off_threshold
+Set millimeter threshold of tyre deflection for detecting lifted wheels. Default threshold is `1` millimeter.
 
 [**`Back to Top`**](#)
 
@@ -4175,6 +4286,9 @@ Set amount leading zeros for each temperature value. Default is `2`. Minimum val
     show_tyre_compound
 Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
 
+    show_compound_color_by_type
+Show different compound color by compound type, which can be customized in [Tyre Compound Editor](#tyre-compound-editor).
+
 [**`Back to Top`**](#)
 
 
@@ -4183,6 +4297,9 @@ Show tyre compound symbols (front and rear) that matches specific tyre compounds
 
     show_tyre_load_ratio
 Show percentage load ratio between each and total tyre load. Set `false` to show individual tyre load in Newtons.
+
+    low_load_threshold
+Show warning indication when load (in Newtons) is below the threshold.
 
 [**`Back to Top`**](#)
 
@@ -4204,6 +4321,9 @@ Swap cold and hot pressure color.
 
     show_tyre_compound
 Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
+
+    show_compound_color_by_type
+Show different compound color by compound type, which can be customized in [Tyre Compound Editor](#tyre-compound-editor).
 
 [**`Back to Top`**](#)
 
@@ -4235,6 +4355,9 @@ Set amount leading zeros for each temperature value. Default is `2`. Minimum val
 
     show_tyre_compound
 Show tyre compound symbols (front and rear) that matches specific tyre compounds defined in `compounds.json` preset.
+
+    show_compound_color_by_type
+Show different compound color by compound type, which can be customized in [Tyre Compound Editor](#tyre-compound-editor).
 
 [**`Back to Top`**](#)
 
@@ -4374,6 +4497,9 @@ Show estimated ambient temperature reading for upcoming weather. Note, the `now`
 
     show_rain_chance_bar
 Show visualized rain chance bar reading for upcoming weather. Note, the `now` column always shows current raininess instead.
+
+    show_rain_chance_reading
+Show rain chance reading in percentage.
 
     number_of_forecasts
 Set number of forecasts to display. Value range in `1` to `4`. Default is `4` forecasts.

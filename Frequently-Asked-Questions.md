@@ -165,7 +165,7 @@ Here are a few tips that could help improve smoothness:
 1. Make sure required plugins are installed and enabled in game. See [Requirements](https://github.com/TinyPedal/TinyPedal#requirements) section for details.
 2. Make sure `Spectate` mode is disabled in TinyPedal main config window `Spectate` tab.
 
-### Q: Cannot connect to Rest API, or see Weather Forecast or Virtual Energy data?
+### Q: Cannot connect to Rest API, or see Weather Forecast data?
 1. Make sure `Enable RestAPI Access` and related data options are enabled in `Telemetry API` dialog.
 2. Make sure `URL Port` setting in `Telemetry API` dialog matches `WebUI port` value from game setting file.  
 For LMU, setting file is found in `UserData\player\Settings.JSON`.  
@@ -174,7 +174,7 @@ See User Guide `Telemetry API` section for details.
 3. Make sure no firewall or antivirus program that would block TinyPedal from accessing network as required to connect to game's Rest API.
 
 ### Q: How to get brand logo displayed in standings?
-Make sure TinyPedal can connect to game's `Rest API`. Since brand logo depends on vehicle name data from `Rest API`, you will need to make sure TinyPedal has access to `network` and game's `Rest API`. See above [FAQ about Rest API](#q-cannot-connect-to-rest-api-or-see-weather-forecast-or-virtual-energy-data) for how to check and setup `Rest API` connection correctly.
+Make sure TinyPedal can connect to game's `Rest API`. Since brand logo depends on vehicle name data from `Rest API`, you will need to make sure TinyPedal has access to `network` and game's `Rest API`. See above [FAQ about Rest API](#q-cannot-connect-to-rest-api-or-see-weather-forecast-data) for how to check and setup `Rest API` connection correctly.
 
 Next, use `Vehicle Brand Editor` to `import` vehicle brand data from game's `Rest API`.
 
@@ -185,8 +185,8 @@ The tyre temperature values, as displayed on `LMU` MFD, is not carcass temperatu
 
 Currently it is unknown which source of tyre temperature it represents in game's MFD, but its value appears to be somewhere in between tyre `surface` and `inner layer` temperature.
 
-### Q: Is it possible to show tyre compounds for left and right tyres separately?
-Currently the game API does not provide separate compound info for tyres on the same axle, so it is not possible to show left and right compounds separately. Due to this limitation, when set left tyre compound differently than right tyre, the API will only output and show compound info from left tyre.
+### Q: Why is left and right tyres showing the same compound in RF2?
+Currently RF2 API does not provide separate compound info for tyres on the same axle, so it is not possible to show left and right compounds separately. Due to this limitation, when set left tyre compound differently than right tyre, the API will only output and show compound info from left tyre.
 
 ### Q: Why some telemetry data is not displayed (or returns 0) from some vehicles?
 Some vehicles (such as DLC) have certain telemetry data disabled from game API outputs for various reasons, which is not available for displaying.
