@@ -5,7 +5,7 @@
 > [!NOTE]
 > All data are manually recorded according to in-game sun position at horizon.\
 > Time format is in "Hour:Minute".\
-> **Last updated: 2026/02/20**
+> **Last updated: 2026/04/11**
 
 | Track name                     | Sunrise | Sunset |
 |--------------------------------|:-------:|:------:|
@@ -14,6 +14,7 @@
 | Autódromo José Carlos Pace     | 06:52   | 17:36  |
 | Autodromo Nazionale Monza      | 05:35   | 21:20  |
 | Bahrain International Circuit  | 05:48   | 16:52  |
+| Circuit de Barcelona           | 07:25   | 20:20  |
 | Circuit de la Sarthe           | 05:50   | 22:02  |
 | Circuit de Spa-Francorchamps   | 06:25   | 20:50  |
 | Circuit of the Americas        | 07:05   | 19:52  |
