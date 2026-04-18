@@ -889,6 +889,8 @@ Click `Enabled` or `Disabled` button to toggle global hotkey on and off. Note, g
 
 To change key binding, click key button on right side of each hotkey option, then in `Key Binding` dialog, press a `key` or `key combination` to register new key binding.
 
+Note, assign same key for multiple options will cause those options to be toggled at the same time. However, each option's toggle state is still handled individually.
+
 To clear key binding, click `Clear` button from `Key Binding` dialog.
 
 To clear all key bindings, click `Clear All` from `Hotkey Tab`.
@@ -1432,7 +1434,7 @@ Note, all setting and data are saved per file as [Tyre strategy](#tyre-strategy)
 - To select multiple tyres, hold `Ctrl` or `Shift` while clicking on tyres. Note, `drag` is disabled while selected multiple tyres.
 - Right-click on tyre list or table to open context menu for quick-access options.
 - To highlight new tyres (first time installed in race session) in table, enabled `Highlight New Tyre` check box at top panel.
-- To delete tyres from list or table, select one or more tyres, then right-click and select "Removed Selected". A confirmation dialog will be displayed before deletion.
+- To delete tyres from list or table, select one or more tyres, then right-click and select `Removed Selected`. A confirmation dialog will be displayed before deletion.
 
 [**`Back to Top`**](#)
 
@@ -1956,6 +1958,30 @@ Show vehicle body aero integrity reading in percentage if available, which bette
 
     show_inverted_integrity
 Invert integrity reading.
+
+[**`Back to Top`**](#)
+
+
+## Damage stats
+**This widget displays vehicle damage stats info.**
+
+    show_integrity_prefix
+Show prefix for each integrity reading.
+
+    show_aero_integrity
+Show body aero integrity reading.
+
+    show_body_integrity
+Show bodywork integrity reading.
+
+    show_suspension_integrity
+Show suspension integrity reading, measured from the wheel with the lowest suspension integrity.
+
+    show_tyre_integrity
+Show tyre integrity reading, measured from the wheel with the lowest tread depth.
+
+    low_*_integrity_threshold
+Set low integrity threshold for displaying warning indication.
 
 [**`Back to Top`**](#)
 
@@ -2793,6 +2819,12 @@ Note, currently this widget only works for `LMU`.
     display_orientation
 Set LED display orientation: `0` = left to right (horizontal), `1` = bottom to top (vertical), `2` = right to left (horizontal), `3` = top to bottom (vertical).
 
+    enable_double_side_led
+Show a second set of LEDs on the opposite side.
+
+    double_side_led_gap
+Set horizontal gap (in pixels) between double side LEDs.
+
     number_of_led
 Set number of LED to display. Minimum LED is limited to `3`.
 
@@ -2882,6 +2914,38 @@ Set minimum time delay between each P2P activation, unit in seconds.
 
     maximum_activation_time_per_lap
 Set maximum P2P activation time per lap, unit in seconds.
+
+[**`Back to Top`**](#)
+
+
+## Onboard setting
+**This widget displays onboard setting info.**
+
+Note, currently this widget only works for `LMU`.
+
+    show_abs
+Show current ABS level.
+
+    show_tc
+Show current TC level.
+
+    show_tc_cut
+Show current TC power cut level.
+
+    show_tc_slip
+Show current TC slip angle level.
+
+    show_brake_migration
+Show current brake migration level.
+
+    show_motor_map
+Show current motor (or engine) map level.
+
+    show_front_arb
+Show current front anti-roll bar level.
+
+    show_rear_arb
+Show current rear anti-roll bar level.
 
 [**`Back to Top`**](#)
 
@@ -3668,9 +3732,7 @@ Enable this option to invert layout order for delta lap time records.
 Set number of delta lap time records to display. Minimum number is limited to `2`, maximum is limited to `5`.
 
     show_stint_laps
-Show number of completed laps from current stint and estimated total stint laps.
-
-Note, `estimated total stint laps` reading is based on virtual energy usage data, which currently is only available on vehicles with virtual energy for LMU, and `enable_restapi_access` must be enabled for accessing stint data.
+Show number of completed laps from current stint and estimated total stint laps. Note, it may require a few laps to get accurate estimate.
 
     show_energy_remaining
 Show remaining virtual energy reading in percentage from each driver, with 4 different states:
@@ -3678,6 +3740,8 @@ Show remaining virtual energy reading in percentage from each driver, with 4 dif
 - High: above 30% remaining, default color green.
 - low: from 30% to 10% remaining, default color orange.
 - critical: 10% or lower remaining, default color red.
+
+Note, for vehicle without virtual energy, remaining fuel will be displayed instead.
 
 **Known limitation with remaining virtual energy readings**
 
@@ -4125,6 +4189,42 @@ Set maximum display duration (seconds) of each note. Set to `-1` to always displ
 [**`Back to Top`**](#)
 
 
+## Traffic
+**This widget displays traffic vehicle info.**
+
+This widget is designed to show the nearest traffic vehicles that are closing in, either the `slower` vehicle that you are catching up ahead, or the `faster` vehicle that is catching up from behind.
+
+Note, vehicles are not counted as traffic if they cannot close the gap, or while in pit lane. For example, a driver that falls constantly 3 seconds behind you is not considered as traffic since he cannot close the gap and overtake you.
+
+    bar_width
+Set each column width, value in chars, such as 10 = 10 chars. Default is `6`. Minimum width is limited to `3`.
+
+    show_class
+Show traffic vehicle class name.
+
+    show_driver_name_instead_of_class
+Show driver name instead of class name.
+
+    driver_name_shorten
+Shorten driver's first name.
+
+    driver_name_uppercase
+Set driver name to uppercase.
+
+    show_estimated_laps
+Show estimated laps towards nearest reachable traffic vehicles. Note, it may take 1 or more laps to get accurate estimates.
+
+For example, a `2.34L` value from `faster` column indicates the amount laps it would take for the faster vehicle that behind you to catch up with you; while same value from `slower` column indicates the amount laps it would take for you to catch up with the slower vehicle ahead.
+
+    enable_traffic_highlight_from_current_lap
+Highlight traffic vehicles that can potentially overtake or be overtaken from current lap, which is useful to determine fuel saving strategy.
+
+    show_time_interval
+Show time interval between you and traffic vehicles.
+
+[**`Back to Top`**](#)
+
+
 ## Trailing
 **This widget displays pedal, steering input and force feedback plots.**
 
@@ -4152,6 +4252,12 @@ Invert pedal range display.
 
     show_inverted_trailing
 Invert trailing direction.
+
+    show_tc_activation
+Show TC activation plot, which overlaps throttle plot when active.
+
+    show_abs_activation
+Show ABS activation plot, which overlaps brake plot when active.
 
     show_throttle
 Show filtered throttle plot. Note, some vehicles may not provide filtered pedal input value, which the value will be zero.
