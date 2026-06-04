@@ -433,7 +433,7 @@ Set update interval (in milliseconds) for requesting data from Rest API.
 Note, minimum update interval is hard-limited to `200` milliseconds or higher, and some data are accessed `only once` per garage-exit. Update interval is auto-delayed up to `5` seconds if has not received new data recently. See individual data description for details.
 
     url_host
-Set Rest API host address. Default is `localhost`.
+Set Rest API host address. Host address must match `WebUI bind` value that sets in `LMU` (UserData\player\Settings.JSON) setting file in order to successfully connect to Rest API and receive data. The default host value for `LMU` is `localhost`, which is equivalent to `127.0.0.1`.
 
     url_port
 Set port for Rest API host address. Port value must match `WebUI port` value that sets in `LMU` (UserData\player\Settings.JSON) setting file in order to successfully connect to Rest API and receive data. The default port value for `LMU` is `6397`.
@@ -500,7 +500,7 @@ Set update interval (in milliseconds) for requesting data from Rest API.
 Note, minimum update interval is hard-limited to `200` milliseconds or higher, and some data are accessed `only once` per garage-exit. Update interval is auto-delayed up to `5` seconds if has not received new data recently. See individual data description for details.
 
     url_host
-Set Rest API host address. Default is `localhost`.
+Set Rest API host address. The default host value for `RF2` is `localhost`, which is equivalent to `127.0.0.1`.
 
     url_port
 Set port for Rest API host address. Port value must match `WebUI port` value that sets in `RF2` (UserData\player\player.JSON) setting file in order to successfully connect to Rest API and receive data. The default port value for `RF2` is `5397`.
@@ -2298,11 +2298,14 @@ Set display duration(seconds) for green flag text before it disappears. Default 
     show_traffic
 Show nearest incoming on-track traffic indicator (time gap) while in pit lane or after pit-out.
 
+    show_traffic_while_off_track
+Show nearest incoming on-track traffic indicator while off-track. Note, only all four wheels that are on either grass, dirt, or gravel is considered off-track.
+
     traffic_maximum_time_gap
 Set maximum time gap (seconds) of incoming on-track traffic.
 
-    traffic_pitout_duration
-Set traffic indicator extended duration (seconds) after pit-out.
+    traffic_extended_duration
+Set traffic indicator extended duration (seconds) after pitting out, or recently recovered from off-track or low speed.
 
     traffic_low_speed_threshold
 Set low speed threshold for showing nearest incoming traffic indicator. Default is `8` m/s (roughly 28kph). Set to `0` to disable. This option can be useful to quickly determine nearby traffic situation after a spin or crash.
@@ -2565,12 +2568,19 @@ Set number of target slots for more completable laps. Default is `3`. Range in `
     number_of_less_laps
 Set number of target slots for less completable laps. Default is `0`. Range in `0` to `5`.
 
+    show_rate_of_consumption
+Show fuel or energy consumption per second and current vehicle speed (meters per second) under `RATE` column.
+
+This option shows how consumption rate changes with throttle, RPM, engine map, etc. It also helps to determine amount distance required to lift-and-coast to save corresponding amount fuel or energy.
+
+For example, if energy consumption per second value is `0.05`, and current speed value is `75m`, it indicates it would take roughly 1 second and 75 meters of lift-and-coast time and distance to save 0.05 energy.
+
     enable_pit_entry_bias
 Auto calibrate target fuel (or energy) saving bias towards either pit entry position or finish line, depending on number of estimated remaining pit stops.
 
 This feature is made specially for tracks that have pit entry position located far away from finish line, which it is necessary to take pit entry position into fuel saving calculation for increased accuracy.
 
-While enabled, a new `BIAS` column will be added, which shows amount added fuel (or energy) bias towards pit entry position, as well as percentage pit entry bias from finish line, When bias is `0`, it means there is no pit entry bias added.
+While enabled, a `BIAS` column will be displayed, which shows amount added fuel (or energy) bias towards pit entry position, as well as percentage pit entry bias from finish line, When bias is `0`, it means there is no pit entry bias added.
 
 **Important notes:** Do not enable this feature if you are not sure what it does. You must enter pit at least once to record pit entry position of the track for this feature to work.
 
@@ -2812,7 +2822,7 @@ Show tyre wear percentage sign.
 
 
 ## Lift and coast LED
-**This widget displays lift and coast, TC & ABS activation LED info.**
+**This widget displays lift and coast, TC & ABS activation, wheel slip & lock LED info.**
 
 Note, currently this widget only works for `LMU`.
 
@@ -2833,6 +2843,24 @@ Set LED width, height, radius in pixels. To achieve circle LED, set a higher rad
 
     lift_and_coast_multiplier_critical
 This value multiplies maximum lift and coast range, which sets critical range of lift and coast LED.
+
+    show_tc_activation
+Show TC activation state.
+
+    show_abs_activation
+Show ABS activation state.
+
+    show_wheel_lock
+Show wheel lock state.
+
+    show_wheel_slip
+Show wheel slip state.
+
+    wheel_lock_threshold
+Set percentage threshold for triggering wheel lock warning under braking. `0.3` means 30% of tyre slip ratio.
+
+    wheel_slip_threshold
+Set percentage threshold for triggering wheel slip warning under acceleration. `0.1` means 10% of tyre slip ratio.
 
 [**`Back to Top`**](#)
 
@@ -3138,6 +3166,23 @@ Set nearby vehicle critical overlap detection range multiplier that scales with 
 
     indicator_size_multiplier
 Set indicator size multiplier that scales with vehicle width.
+
+    show_collision_course
+Show highlighted collision course from high speed approaching vehicle. Useful to quickly spot vehicle closing in at dangerous speed.
+
+    collision_course_minimum_speed_difference
+Set minimum speed difference (m/s) between you and opponent for displaying collision course. Default is `4` m/s.
+
+    collision_course_speed_increment_per_meter
+Set speed difference increment per meter for scaling speed difference threshold with the distance gap between you and opponent. Default is `0.5` m/s.
+
+For example, a value of `0.5` (m/s) increment with a `15` meters distance gap would require at least `0.5 x 15 = 7.5 m/s` speed difference between you and opponent to show collision course. Minimum speed difference is limited by `collision_course_minimum_speed_difference` option.
+
+    collision_course_nearby_range_multiplier
+Set nearby collision course detection range multiplier that scales with vehicle width. A value of `4` would result a 4-vehicle-wide detection range. Default is `4` vehicle-wide.
+
+    collision_course_critical_range_multiplier
+Set critical collision course detection range multiplier that scales with vehicle width. Default is `1.5` vehicle-wide.
 
     show_center_mark
 Show center mark on radar.
@@ -3720,6 +3765,9 @@ Show driver's session best lap time.
     show_best_laptime_from_recent_laps_in_race
 Show driver's best lap time from (five) most recent laps in race session. This option provides a better view of driver's recent performance during longer race.
 
+    show_average_laptime
+Show driver's average lap time calculated from (five) most recent laps.
+
     show_delta_laptime
 Show lap time difference (delta) between player and opponents from most recent laps (up to 5 recent lap time records). The default layout order shows delta lap time records from right side column (most recent lap) to left.
 
@@ -3769,6 +3817,14 @@ The integrity reading is calculated from hull damage, detachable wheels and part
 - Full integrity (no damage), as `-` (default color grey).
 - High integrity (lightly damaged hull), from `9` to `5` (default color blue).
 - Low integrity (severely damaged hull, and most likely has detached wheels or parts), from `4` to `0` (default color red).
+
+    show_incidents
+Show total number of incidents for each driver from current session. This option helps tracking opponent's safeness and cleanness during long race.
+
+Note, incidents are counted from vehicle contacts and track cuts only for each individual driver. Incidents are not counted towards team. Incidents are only counted while this APP is running, and reset if changed session or restarted this APP.
+
+    incidents_high_threshold, incidents_extreme_threshold
+Set threshold for showing color indication when number of incidents are equal or above.
 
     show_speed_trap
 Show fastest recorded speed of each driver per lap at user-defined speed trap position on track. This option can be useful to keep track of each driver's straight line performance from most recent lap.
@@ -4056,6 +4112,9 @@ Show widget background.
     show_map_background
 Show background of the inner map area. This option only works for circular type tracks.
 
+    map_color_sector_*
+Set map sector color.
+
     map_width
 Set track map line width.
 
@@ -4198,6 +4257,15 @@ Note, vehicles are not counted as traffic if they cannot close the gap, or while
 
     bar_width
 Set each column width, value in chars, such as 10 = 10 chars. Default is `6`. Minimum width is limited to `3`.
+
+    show_race_leader
+Show column for race leader relatively from behind.
+
+    show_slower_ahead
+Show column for nearest reachable slower vehicle relatively ahead.
+
+    show_faster_behind
+Show column for nearest reachable faster vehicle relatively from behind.
 
     show_class
 Show traffic vehicle class name.
