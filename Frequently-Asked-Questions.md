@@ -156,7 +156,7 @@ You will still need a third party program (such as `OpenKneeboard`) to project o
 
 ### Q: Why all fuel readings are zero or not displayed for other drivers?
 
-According to game developer, fuel readings are disabled by game for other drivers, as opponent's fuel usage info is not meant to be known.
+According to game developer, fuel readings are disabled by game for other drivers, as opponent's fuel usage info is not meant to be known. For this reason, it is not possible to show other driver's fuel reading.
 
 ### Q: How to reduce FPS stuttering in game while using Windowed or Borderless mode?
 A common issue for using Windowed or Borderless mode is that frame rate would become unstable or stuttering.
