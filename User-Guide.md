@@ -857,11 +857,11 @@ Click `Refresh` button to manually refresh player name list.
 ## Pace notes playback
 **Pace notes playback control panel can be accessed from `Pacenotes` tab in main window.**
 
-Note, [Notes Module](#notes-module) must be enabled to allow pace notes playback.
+Note, [Notes Module](#notes-module) must be enabled to allow pace notes playback. Pace notes can be created or edited using [Track Notes Editor](#track-notes-editor).
 
 Click `Playback Enabled` or `Playback Disabled` button to quickly enable or disable pace notes playback. Disabling this option does not affect `Notes Module` or `Pace notes Widget`.
 
-Click `Enable Playback While in Pit Lane` check box to enable or disable pace notes playback while in pit lane. This option takes immediate effect when changed.
+Click `Enable Playback While in Pit Lane` check box to enable or disable pace notes (that tagged with `#pit`) playback while in pit lane. This option takes immediate effect when changed.
 
 Enable `Manually Select Pace Notes File` check box to disable auto-file-name matching, and manually select a pace notes file that can be played on any track. By default, pace notes file is automatically loaded from `pace_notes_path` if a file that matches current track name is found. This option takes immediate effect when changed.
 
@@ -933,6 +933,15 @@ Restart TinyPedal.
     quit_application
 Quit TinyPedal.
 
+    preset_*
+Load assigned preset. Note, if assigned preset file is not found (such as deleted), it will not be loaded, and its name will be auto unassigned from list.
+
+    widget_*
+Enable or disable widget.
+
+    module_*
+Enable or disable module.
+
 [**`Back to Top`**](#)
 
 
@@ -955,7 +964,7 @@ This panel also includes a vertical `pit stop preview` bar on the left, which vi
 Note, when `Energy consumption` value is higher than zero, pit stops and stint laps from preview bar will be calculated based on energy usage. Stint lap mark may not be displayed if there is not enough space to draw.
 
     Consumption history table
-On the right side is consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `virtual energy consumption`, `battery drain`, `battery regen`, `average tyre tread wear`, `tank capacity` data from [Consumption History](#consumption-history) data. Invalid lap time or consumption data is highlighted in red.
+On the right side is consumption history table, which lists `lap number`, `lap time`, `fuel consumption`, `virtual energy consumption`, `fuel ratio`, `battery drain`, `battery regen`, `battery net change`, `average tyre tread wear`, `tank capacity` columns from [Consumption History](#consumption-history) data. Invalid lap time or consumption data is highlighted in red. Nonessential column can be hidden (or shown) by right-click on table header and select corresponding column name.
 
 Click `Load Live` button to load or update consumption history from live session to history table and automatically fill in latest data to calculator.
 
@@ -1330,12 +1339,19 @@ Note, by default the editor starts in `Pace Notes` edit mode as displayed in sta
 
 The editor consists of two panel views:
 * Left panel is the `Track Map Viewer`, which can be used to visualize track map and providing analytic info for assisting notes creation. See [Track Map Viewer](#track-map-viewer) section for details.
+
 * Right panel is the track and pace notes editor, which allows to create, open, and save track or pace notes file.
 
 The table view consists of multiple columns:
 * `distance` column defines track position (in meters) of a note line.
-* `pace note` column (in Pace Notes edit mode) defines `pace note` name that is used to match pace note sound file name. Because windows system excludes some special characters from used in file name, the `pace note` column will automatically strip off invalid characters. Note, DO NOT write file extension (format) in `pace note` column. File extension should be set in `Pace Notes` control panel tab from main window.
-* `track note` column (in Track Notes edit mode) defines track `corner name` or `section name` or any thing user wish to note.
+
+* `pace note` column (in Pace Notes edit mode) defines `pace note` name that is used to match pace note sound file name.\
+Note, DO NOT write file extension (format) in `pace note` column. File extension should be set in `Pace Notes` control panel tab from main window.
+
+* `track note` column (in Track Notes edit mode) defines track-specific notes, such as `corner name` or `section name`.
+
+* `tags` column attaches tags to specific notes, which will only be displayed or played under specific scenario. Currently the available tag is `#pit`. Notes that without `#pit` tag will not be displayed in pit lane.
+
 * `comment` column defines optional extra info for `pace note` or `track note` column for user. Note, a comment can be broken into multiple lines by adding `\n` to any part of the comment.
 
 To create or open pace notes, click `File` and select `New Pace Notes` or `Open Pace Notes`.
@@ -1344,7 +1360,7 @@ To create or open track notes, click `File` and select `New Track Notes` or `Ope
 
 To save notes file, click `Save`. Note, notes file name should exactly match with track name from track map file name for `auto notes loading` function to work. The editor will try to retrieve track name automatically in an active session, or from an opened track map in `Track Map Viewer`.
 
-To save notes file to other formats for used in other games, select a file format name from `save type` in save dialog, such as `GPL Pace Notes (*.ini)` which saves pace notes in GPL pace notes file format. Note, only `TinyPedal` notes file formats are supported for used in TinyPedal.
+To save notes file to other formats or for used in other games, select a file format name from `save type` in save dialog, such as `GPL Pace Notes (*.ini)` which saves pace notes in GPL pace notes file format. Note, only `TinyPedal` notes file formats are supported for used in TinyPedal.
 
 To hide map viewer, click `Hide Map`. To show map viewer, click `Show Map`.
 
@@ -1369,6 +1385,10 @@ To replace words, click `Replace` and select a column, then use `Find` and `Repl
 To batch offset `distance` (position) values, first select one or multiple note lines from `distance` column, then click `Offset` button. Click `Scale Mode` check box to scale distance values. Note, offset option will be reset to `0` each time after applying. Last applied offset value is displayed on top of dialog.
 
 To highlight a `distance` value on `Track Map Viewer`, right-click on a note line and click `Highlight on Map`.
+
+To add tag to specific notes, select one or more notes, right-click and click `Add Tag`, then select a tag name.
+
+To remove all tags from specific notes, select one or more notes, right-click and select `Clear Tag`.
 
 [**`Back to Top`**](#)
 
@@ -1666,6 +1686,27 @@ Each widget can be configured by accessing `Config` button from `Widget` tab in 
 Widget context menu can be accessed by `Right-Click` on widget, which provides additional options:
 - Center horizontally: align widget to the center of active screen horizontally.
 - Center vertically: align widget to the center of active screen vertically.
+
+[**`Back to Top`**](#)
+
+
+## Acceleration
+**This widget displays acceleration timing info.**
+
+This widget shows active, last, best, and delta acceleration time (in seconds) that measured from customizable target speed range. To reset best acceleration time, shift gear into reverse, or reload widget.
+
+Note, timing precision is limited by `game API` and `update_interval`, which may not provide high decimal precision.
+
+    layout
+Set column horizontal display order. Set `0` to show from left to right. Set `1` to show from right to left instead.
+
+    speed_range_*_start, speed_range_*_end
+Set the start and end target speed values for measuring acceleration time. Speed value is defined in meter per second, and displayed according [Speed Units](#units) setting. To hide specific slot, set both target speed values to `0`.
+
+Note, to properly count acceleration from `0` start speed, set slightly higher value such as `0.6` instead of '0', because vehicle in game will not be sitting perfectly still at 0 speed while stopped.
+
+    speed_drop_threshold
+Set threshold for detecting speed drop during acceleration timing, which cancels timing when speed dropped below threshold. Default is `1` m/s.
 
 [**`Back to Top`**](#)
 
@@ -2655,6 +2696,24 @@ Show flickering effects when RPM is above critical range and gear is lower than 
     neutral_warning_speed_threshold, neutral_warning_time_threshold
 Set speed/time threshold value for neutral gear color warning, which activates color warning when speed and time-in-neutral is higher than threshold. Speed unit in meters per second, Default is `28`. Time unit in seconds, Default is `0.3` seconds.
 
+    show_consumption_bar
+Show fuel or energy consumption per second in a visualized progression bar.
+
+    show_virtual_energy_if_available
+Show virtual energy consumption instead of fuel consumption if available.
+
+    consumption_progression_exponential_scale
+Apply exponential scale to consumption progression, value range in `1.0` to `10.0`. This option affects visual only. Increase this option to scale up high end consumption range. Set to `1.0` to disable exponential scale. This option is useful to enlarge changes at high end consumption range for certain vehicles.
+
+    high_consumption_threshold
+Set high consumption threshold in percentage. Default is `0.95` (95%).
+
+    maximum_average_consumption_samples
+Set amount samples for calculating maximum average consumption per second, which helps filtering out unusual fluctuation. Minimum value is limited to `1`.
+
+    show_consumption_reading
+Show fuel or energy consumption per second reading.
+
 [**`Back to Top`**](#)
 
 
@@ -2811,6 +2870,9 @@ Show virtual energy consumption instead of fuel consumption if available. This o
 
     show_fuel_sign
 Show fuel (or virtual energy) unit sign. `L` for liter, `G` for Gallon, `E` for virtual energy.
+
+    show_fuel_ratio
+Show fuel ratio between fuel and energy consumption.
 
     show_wear
 Show average tyre wear (percent) per lap.
@@ -3168,7 +3230,7 @@ Set nearby vehicle critical overlap detection range multiplier that scales with 
 Set indicator size multiplier that scales with vehicle width.
 
     show_collision_course
-Show highlighted collision course from high speed approaching vehicle. Useful to quickly spot vehicle closing in at dangerous speed.
+Show highlighted collision course from high speed approaching vehicle, or vehicle that caused yellow flag. Useful to quickly spot vehicle closing in at dangerous speed.
 
     collision_course_minimum_speed_difference
 Set minimum speed difference (m/s) between you and opponent for displaying collision course. Default is `4` m/s.
@@ -3538,8 +3600,8 @@ Set prediction pit time for leader or local player.
     ride_height_maximum_range
 Set visualized maximum ride height display range (millimeter).
 
-    rideheight_offset*
-Set ride height offset for bottoming indicator. Value in millimeters, but without decimal place.
+    bottoming_height_*
+Set bottoming ride height (in millimeters). This option is used for vehicle that hits ground before ride height reading reaches zero.
 
 [**`Back to Top`**](#)
 
@@ -3621,9 +3683,6 @@ Set minimum time interval between each LED flash. Default is `0.25` seconds. Min
 ## Sectors
 **This widget displays sectors timing info.**
 
-    layout
-2 layouts are available: `0` = target and current sectors above deltabest sectors, `1` = deltabest sectors above target and current sectors.
-
     enable_all_time_best_sectors
 Show sectors timing based on all time best sectors instead of current session. This option is enabled by default. Set `false` to show sectors timing from current session only.
 
@@ -3632,6 +3691,12 @@ Set target laptime for display target reference lap and sector time. Set `Theore
 
     freeze_duration
 Set freeze duration (seconds) for displaying previous sector time. Default is `5` seconds.
+
+    show_formatted_sector_time
+Show sector time in `minutes:seconds` format. Disable this option to show sector time in `seconds` only.
+
+    extra_digits
+Set extra digits for sector time display.
 
 [**`Back to Top`**](#)
 
@@ -3819,7 +3884,7 @@ The integrity reading is calculated from hull damage, detachable wheels and part
 - Low integrity (severely damaged hull, and most likely has detached wheels or parts), from `4` to `0` (default color red).
 
     show_incidents
-Show total number of incidents for each driver from current session. This option helps tracking opponent's safeness and cleanness during long race.
+Show total number of incidents for each driver from current session. This option helps tracking opponent's safeness and cleanness during long race. This option only works for `LMU`.
 
 Note, incidents are counted from vehicle contacts and track cuts only for each individual driver. Incidents are not counted towards team. Incidents are only counted while this APP is running, and reset if changed session or restarted this APP.
 
@@ -3830,6 +3895,15 @@ Set threshold for showing color indication when number of incidents are equal or
 Show fastest recorded speed of each driver per lap at user-defined speed trap position on track. This option can be useful to keep track of each driver's straight line performance from most recent lap.
 
 Note, speed trap position is defined in `tracks.json` preset, which can be customized via [Track Info Editor](#track-info-editor). Default speed trap position is set at start/finish line.
+
+    show_lift_and_coast_time
+Show most recent recorded lift and coast time (in seconds) from each driver.
+
+    lift_and_coast_reset_threshold
+Set time threshold (in seconds) for resetting recent recorded lift and coast time. Default is `60` seconds.
+
+    lift_and_coast_highlight_threshold
+Set minimum time threshold (in seconds) for highlighting lift and coast time. Default is `1` seconds.
 
 [**`Back to Top`**](#)
 
@@ -4550,6 +4624,9 @@ Show estimated tyre wear difference per lap (at least one valid lap is required)
 
     show_live_wear_difference
 Show current lap tyre wear difference.
+
+    show_flat_spot
+Show amount wear from flat spot due to wheel lock.
 
     show_lifespan_laps
 Show estimated tyre lifespan in laps.
