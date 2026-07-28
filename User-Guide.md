@@ -793,28 +793,31 @@ Note, you will still need a third party program (such as `OpenKneeboard`) to pro
 **Units options can be accessed from `Config` menu in main window.**
 
     distance_unit
-2 unit types are available: `Meter`, `Feet`.
+Available units: `Meter`, `Feet`.
 
     fuel_unit
-2 unit types are available: `Liter`, `Gallon`.
+Available units: `Liter`, `Gallon`.
 
     odometer_unit
-3 unit types are available: `Kilometer`, `Mile`, `Meter`.
+Available units: `Kilometer`, `Mile`, `Meter`.
 
     power_unit
-3 unit types are available: `Kilowatt`, `Horsepower`, `Metric Horsepower`.
+Available units: `Kilowatt`, `Horsepower`, `Metric Horsepower`.
 
     speed_unit
-3 unit types are available: `KPH`, `MPH`, `m/s`.
+Available units: `KPH`, `MPH`, `m/s`.
 
     temperature_unit
-2 unit types are available: `Celsius`, `Fahrenheit`.
+Available units: `Celsius`, `Fahrenheit`.
 
     turbo_pressure_unit
-3 unit types are available: `bar`, `psi`, `kPa`.
+Available units: `bar`, `psi`, `kPa`.
 
     tyre_pressure_unit
-3 unit types are available: `kPa`, `psi`, `bar`.
+Available units: `kPa`, `psi`, `bar`.
+
+    weight_unit
+Available units: `Kilogram`, `Pound`.
 
 [**`Back to Top`**](#)
 
@@ -895,7 +898,7 @@ To clear key binding, click `Clear` button from `Key Binding` dialog.
 
 To clear all key bindings, click `Clear All` from `Hotkey Tab`.
 
-**Available options:**
+### General keybinding
 
     overlay_visibility
 Show or hide overlay.
@@ -927,17 +930,26 @@ Spectate next or previous driver relative to current driver (by driver's overall
     pace_notes_playback
 Enable or disable pace notes playback.
 
+    cycle_deltabest_source
+Cycle deltabest source for displaying in [Deltabest](#deltabest) Widget.
+
     restart_application
 Restart TinyPedal.
 
     quit_application
 Quit TinyPedal.
 
+### Preset keybinding
+
     preset_*
 Load assigned preset. Note, if assigned preset file is not found (such as deleted), it will not be loaded, and its name will be auto unassigned from list.
 
+### Widget keybinding
+
     widget_*
 Enable or disable widget.
+
+### Module keybinding
 
     module_*
 Enable or disable module.
@@ -1522,6 +1534,9 @@ Enable fuel module.
     minimum_delta_distance
 Set minimum recording distance (in meters) between each fuel usage sample. Default value is `5` meters. Lower value may result more samples recorded and bigger file size; higher value may result less samples recorded and inaccuracy. Recommended value range in `5` to `10` meters.
 
+    fuel_density
+Set fuel density (kg/liter), which affects the accuracy of fuel weight calculation. Fuel density may vary depending on the type of fuel used. Default is `0.75` kg/liter. Note, for pure electric vehicle, set density to `0`, such as Formula E.
+
 [**`Back to Top`**](#)
 
 
@@ -1648,7 +1663,7 @@ Unlike `Time` based race, finish criteria in `Laps & Time` based race is determi
 
 
 ## Wheels module
-**This module provides wheel radius, slip ratio, tyre wear, brake wear data.**
+**This module provides wheel radius, slip ratio, tyre wear, brake wear, suspension travel, vehicle weight data.**
 
     minimum_axle_rotation
 Set minimum axle rotation (radians per second) for calculating wheel radius and differential locking percent. Default value is `4`.
@@ -1676,6 +1691,14 @@ Set additional margin that cannot exceed the sum of previous `average suspension
 
     wheel_lift_off_threshold
 Set millimeter threshold of tyre vertical deflection for detecting lifted wheels. Suspension travel is not calculated from wheel that is lifted off the ground (as below the threshold). Default threshold is `1` millimeter. Set to `-1` to always calculate suspension travel even if wheel is lifted off.
+
+    estimated_unsprung_weight
+Set estimated total unsprung weight (in kilograms), which will be added to auto-estimated sprung weight for calculating estimated weight. This option is only used if weight cannot be measured from tyre load. Default is `200` kilograms (rough estimate).
+
+    minimum_static_weight_override
+Manually set minimum static weight (in kilograms) excluding fuel, which overrides any estimated weight measurement. Set to `-1` to disable override.
+
+This option may be used if weight cannot be automatically measured or inaccurate due to lack of weight data from game API.
 
 [**`Back to Top`**](#)
 
@@ -1967,6 +1990,9 @@ Set maximum body parts width, height in pixels. Minimum value is limited to `4`.
     wheel_width, wheel_height
 Set wheel width, height in pixels. Minimum value is limited to `1`.
 
+    puncture_outline_width
+Set outline width for drawing tyre puncture indication.
+
     show_background
 Show widget background.
 
@@ -2037,7 +2063,7 @@ Set low integrity threshold for displaying warning indication.
 Swap time gain and loss color between font and background color.
 
     deltabest_source
-Set lap time source for deltabest display. Available values are: `Best` = all time best lap time, `Session` = session best lap time, `Stint` = stint best lap time, `Last` = last lap time.
+Set lap time source for deltabest display. Available values are: `Best` = all time best lap time, `Session` = session best lap time, `Stint` = stint best lap time, `Last` = last lap time. This option can be changed on fly via [global hotkey](#hotkey).
 
     show_delta_bar
 Show visualized delta bar.
@@ -2236,6 +2262,9 @@ Show engine torque.
     show_power
 Show engine power.
 
+    show_power_to_weight_ratio
+Show estimated (maximum recorded) power to (current) weight ratio. Final reading is affected by power and weight units setting, and resets after returning to garage. The accuracy depends on game API data, and may not be available on certain vehicles.
+
 [**`Back to Top`**](#)
 
 
@@ -2278,8 +2307,8 @@ Show pit timer, and total amount time spent in pit after exit pit.
     pit_time_highlight_duration
 Set highlight duration for total amount time spent in pit after exit pit.
 
-    pit_closed_text
-Set custom pit closed text.
+    pit_in_text, pit_out_text, pit_closed_text
+Set custom text for pit in, out, closed.
 
     font_color_pit_closed, background_color_pit_closed
 Set color indicator on pit timer when pit lane is closed.
@@ -2296,13 +2325,14 @@ Set fuel volume threshold (in Liter) to show low fuel indicator when total amoun
     low_fuel_lap_threshold
 Set amount lap threshold to show low fuel indicator when total completable laps of remaining fuel is equal or less than this value. Default is `2` laps before running out of fuel.
 
+    low_fuel_text, low_energy_text
+Set custom text for low fuel or energy.
+
     show_speed_limiter
 Show speed limiter indicator.
 
     show_current_speed_while_limiter_on
 Show current vehicle speed while speed limiter is on. This option is enabled by default.
-
-Note, while enabled, the first letter of `speed_limiter_text` option will be displayed as prefix beside speed reading. Remove all text from `speed_limiter_text` option will show only speed reading.
 
     speed_limiter_text
 Set custom pit speed limiter text which shows when speed limiter is engaged.
@@ -2318,6 +2348,9 @@ Set maximum range (meters) for displaying yellow flags that ahead of or behind d
 
 Note, yellow flags that ahead of driver take priority over those from behind.
 
+    yellow_flag_text
+Set custom text for yellow flag.
+
     show_blue_flag
 Show blue flag indicator with nearest leading vehicle class name displayed on the left, and total duration (seconds) under blue flag on the right. Note, the class name is limited and trimmed to 4 characters.
 
@@ -2327,11 +2360,8 @@ Only show blue flag indicator during race session.
     show_start_lights
 Show race start lights indicator with light frame number for standing-type start.
 
-    red_lights_text
-Set custom text for red lights.
-
-    green_flag_text
-Set custom text for green flag.
+    red_lights_text, green_flag_text
+Set custom text for red lights and green flag.
 
     green_flag_duration
 Set display duration(seconds) for green flag text before it disappears. Default is `3`.
@@ -2351,11 +2381,23 @@ Set traffic indicator extended duration (seconds) after pitting out, or recently
     traffic_low_speed_threshold
 Set low speed threshold for showing nearest incoming traffic indicator. Default is `8` m/s (roughly 28kph). Set to `0` to disable. This option can be useful to quickly determine nearby traffic situation after a spin or crash.
 
+    traffic_text
+Set custom text for traffic.
+
     show_pit_request
 Show pit request indicator and `pit-in laps countdown` alongside `estimated remaining laps` reading that current fuel or energy can run. Note, `pit-in laps countdown` value is always calculated towards the finish line of current stint's final lap, and thus is always less than or equal to `estimated remaining laps` reading. If countdown drops below 1.0 (laps), it indicates the final lap of current stint, and driver should pit in before the end of current lap to refuel. If countdown reaches zero or negative, there may still be some fuel or energy left in tank, however it will not be enough to complete another full lap.
 
     show_finish_state
 Show finish or disqualify state.
+
+    finish_text, disqualify_text
+Set custom text for finish and disqualify.
+
+    show_scheduled_repairs
+Show scheduled repairs notification and estimated repair time when damage repair is turned on. This option only works for `LMU`.
+
+    scheduled_repairs_text
+Set custom text for scheduled repairs.
 
 [**`Back to Top`**](#)
 
@@ -2380,6 +2422,20 @@ Show front and rear downforce reading in Newtons.
 
     warning_color_liftforce
 Set lift force indicator color.
+
+    show_estimated_static_weight
+Show estimated total vehicle weight measured while vehicle is stationary.
+
+Note, it may take a lap or two to calibrate measurement for certain vehicles. The accuracy of static weight measurement depends on game API data, and may not be available on certain vehicles, see [Wheels Module](#wheels-module) for details.
+
+    show_minimum_static_weight_without_fuel
+Show estimated minimum static weight (in kilograms) excluding fuel.
+
+    show_estimated_dynamic_weight
+Show estimated total vehicle weight while vehicle is moving.
+
+    show_acceleration_reduction
+Show percentage acceleration reduction due to amount carried fuel weight.
 
 [**`Back to Top`**](#)
 
@@ -2816,19 +2872,18 @@ Set percentage threshold for triggering wheel slip warning under acceleration. `
     show_lap_number
 Show your current lap number (lap progression) and total race laps. If total race laps is not available, such as in time-based session, estimated total laps will be displayed instead, and a `~` sign will be displayed before estimated total laps reading, and up to two decimal places will be kept.
 
-Note, estimated total laps reading is calculated based on local player's lap time pace data from Delta Module, which can be different from in-game HUD reading. This reading does not concern about race leader's lap time pace, which means there may be an extra final lap on top of it.
+Note, estimated total laps reading is calculated based on local player's lap time pace, which can be different from in-game HUD reading.
 
-**So why not show total laps prediction based on race leader's lap time pace?**
+This reading does not concern about race leader's lap time pace, which means there may be an extra final lap on top of it. See `show_predicted_extra_laps` option below for extra laps prediction.
 
-The reason is because there are too many variables that are outside of local player's control. Anything can happen to anyone on their last stint and last few laps.
+    show_predicted_extra_laps
+Show number of more (or less) laps prediction on top of total estimated laps in race, based on leader's lap time pace and player's estimated pit stop duration.
 
-For example, race leader might crash their car, or run out of fuel, or be overtaken by others, or lost connection to server on the last few laps, which means it is not reliable to base prediction on race leader's pace. More over, it can cause unnecessary confusion to user, who might wonder whether an extra final lap is already added (or not) to the total laps based on leader's pace.
+Predicted extra laps reading is not added to the estimated laps reading, and is not taken into fuel calculation. Positive reading indicates there may be extra final laps on top of total estimated laps; negative reading indicates there may be less final laps on top of total estimated laps.
 
-Hence the prediction is only based on local player's (your own) pace.
+For example, a `12.45(+1)` reading means there are `12.45` total estimated laps, plus `1` predicted final lap, which may result `12.45 + 1` = `13.45` final estimated laps.
 
-**But how do I know whether there will be an extra final lap before race leader finished his last lap?**
-
-You can determine the chance of an extra final lap by using [Relative Finish Order](#relative-finish-order) widget, which provides additional data for analyzing the chance of extra final lap.
+Note, this option only works for time-based race type, and there is no guarantee that prediction will be 100% accurate, as anything can happen in the last hour of race.
 
     warning_color_maximum_laps
 Set warning color that shows 1 lap before exceeding maximum laps in qualify (or indicates the last lap of a lap-type race).
@@ -3168,6 +3223,9 @@ Show actual relative refilling, as the total additional fuel or virtual energy t
 Show total relative refilling, as the total additional fuel or virtual energy that is required to finish the race. This is the same value as seen from `refill` column of Fuel Widget or Virtual energy Widget.
 
 With both `actual` and `total` relative refilling readings, users can determine precisely how much fuel or virtual energy that will be added in next pit stop, and whether the refilling will be enough or more pit stops are required.
+
+    show_estimated_laps_and_minutes
+Show estimated total runnable laps and minutes after next pit stop according to refill setting from MFD `Pitstop` page. The estimation is calculated based on player's current consumption per lap and lap time pace. Useful for checking whether there will be enough fuel or energy added for the next stint and remaining time.
 
     show_pit_occupancy
 Show `pit_occupancy` and `pit_requests` columns.
@@ -3736,7 +3794,16 @@ Show estimated total remaining laps (from current lap position towards finish li
 
 Note, this is the same value that used for calculating estimated refueling value in Fuel Module.
 
-This reading does not concern about race leader's lap time pace, which means there may be an extra final lap on top of it. See [Laps And Position](#laps-and-position) widget for additional info and detailed explanation.
+This reading does not concern about race leader's lap time pace, which means there may be an extra final lap on top of it. See `show_predicted_extra_laps` option below for extra laps prediction.
+
+    show_predicted_extra_laps
+Show number of more (or less) laps prediction on top of total estimated laps in race, based on leader's lap time pace and player's estimated pit stop duration.
+
+Predicted extra laps reading is not added to the estimated laps reading, and is not taken into fuel calculation. Positive reading indicates there may be extra final laps on top of total estimated laps; negative reading indicates there may be less final laps on top of total estimated laps.
+
+For example, a `12.45(+1)` reading means there are `12.45` total estimated laps, plus `1` predicted final lap, which may result `12.45 + 1` = `13.45` final estimated laps.
+
+Note, this option only works for time-based race type, and there is no guarantee that prediction will be 100% accurate, as anything can happen in the last hour of race.
 
 [**`Back to Top`**](#)
 
@@ -4049,7 +4116,7 @@ Show front and rear third spring position mark relative to each suspension posit
     show_maximum_position_range
 Show a visualized line indicating maximum suspension position range under compression, which can be useful to check suspension travel limits. While this option enabled, the suspension position line will also change its color to match `maximum_position_range_color` when reaching maximum position. The visualized line will not be displayed if maximum position range is negative (such as with too much packers).
 
-Note, maximum suspension position calculation is handled by [Wheels Module](#wheels-module), and is not updated while in pit lane, and resets when exiting pit lane. A minimum of two laps are required to get sensible readings.
+Note, maximum suspension position calculation is handled by [Wheels Module](#wheels-module), and resets after exited garage. A minimum of two laps are required to get sensible readings.
 
 [**`Back to Top`**](#)
 
@@ -4057,7 +4124,7 @@ Note, maximum suspension position calculation is handled by [Wheels Module](#whe
 ## Suspension travel
 **This widget displays suspension travel info.**
 
-Note, suspension travel data calculation is handled by [Wheels Module](#wheels-module), and is not updated while in pit lane, and resets when exiting pit lane.
+Note, suspension travel data calculation is handled by [Wheels Module](#wheels-module), and resets after exited garage.
 
 Static suspension position is measured only while car is stationary on track or in garage stall (neutral gear and no throttle). Measurement is disabled in pit lane, as car can be lifted by pit crew which would result incorrect readings.
 
@@ -4074,6 +4141,9 @@ Show rebound travel (millimeter) between static and minimum recorded suspension 
 
     show_travel_ratio
 Show travel ratio (percentage) between bump travel and total travel. For example, a `70%` reading indicates 70% of travel is spent in bump, and 30% of travel in rebound. A `50%` reading indicates equal travel in bump and rebound travel.
+
+    show_motion_ratio
+Show estimated motion ratio between suspension and wheel travel. Note, the accuracy depends on game API data, and may not be available on certain vehicles.
 
     show_minimum_position
 Show minimum recorded suspension position (millimeter) where suspension is reaching its maximum extension.
@@ -4780,7 +4850,7 @@ Show columns with unavailable weather data. Set `False` to auto hide columns wit
 
 Note, to get accurate static weight distribution readings, test setup on level ground.
 
-Weight distribution is calculated from tyre load data, which may not be available from certain vehicles in game API (such as LMGT3).
+Weight distribution is calculated from tyre load data, and may not be available from certain vehicles in game API (such as LMGT3).
 
 To workaround this limitation, suspension load data, while not entirely the same, will be used for calculation instead.
 
