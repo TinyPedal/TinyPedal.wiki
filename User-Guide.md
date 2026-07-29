@@ -82,6 +82,17 @@ TinyPedal will automatically create backup file with time stamp suffix if old se
 
 A newer released version will auto-update old setting and add new setting after loading. It may still be a good idea to manually backup files before upgrading to newer version.
 
+### How to restore your preset from backups
+To restore preset from backups, open `Settings` folder, find any preset file that ended with `backup-XXXX` name in the end of file extension, and rename the file extension to `json`.
+
+For example, if a backup file named:
+
+    LMGT3.json.backup-2026-07-29-11-41-12-586471
+
+Just rename it to:
+
+    LMGT3.json
+
 [**`Back to Top`**](#)
 
 
