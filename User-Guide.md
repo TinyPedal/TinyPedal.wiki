@@ -2869,7 +2869,7 @@ Set percentage threshold for triggering wheel slip warning under acceleration. `
 ## Laps and position
 **This widget displays lap number, driver overall position, position in class info.**
 
-    show_lap_number
+    show_laps
 Show your current lap number (lap progression) and total race laps. If total race laps is not available, such as in time-based session, estimated total laps will be displayed instead, and a `~` sign will be displayed before estimated total laps reading, and up to two decimal places will be kept.
 
 Note, estimated total laps reading is calculated based on local player's lap time pace, which can be different from in-game HUD reading.
