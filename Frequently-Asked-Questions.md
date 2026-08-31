@@ -96,15 +96,7 @@ Note, a newer released version will auto-update old user setting and add new set
 
 ### Q: How to restore your preset from backups?
 
-To restore preset from backups, open `Settings` folder, find any preset file that ended with `backup-XXXX` name in the end of file extension, and rename the file extension to `json`.
-
-For example, if a backup file named:
-
-    LMGT3.json.backup-2026-07-29-11-41-12-586471
-
-Just rename it to:
-
-    LMGT3.json
+To restore preset from backups, go to `Preset` Tab, then click `Restore` button to open `Restore Backup` dialog, which lists available preset backups that can be restored. See User Guide `Restore Backup` section for details.
 
 ### Q: Some anti-virus detected potential malware in build files, are the files safe to use?
 
