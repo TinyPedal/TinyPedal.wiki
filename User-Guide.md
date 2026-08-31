@@ -32,7 +32,11 @@ All user preset files, by default, are located in `TinyPedal\settings` folder. T
 
 `Double-Click` on a preset name in `Preset` tab to load selected preset.
 
+Click `New` button to create a new default preset.
+
 Click `Transfer` button to transfer settings from currently loaded preset to another preset. See [Preset Transfer](#preset-transfer) section for details.
+
+Click `Restore` button to restore preset from backups. see [Restore Backup](#restore-backup) section for details.
 
 `Right-Click` on a preset name in `Preset` tab opens up a context menu that provides additional preset file management options:
 
@@ -45,6 +49,10 @@ Click `Transfer` button to transfer settings from currently loaded preset to ano
 * Unlock Preset
 
     Unlock selected preset.
+
+* Backup Preset
+
+    Create a backup file for selected preset, which can be restored later via [Restore Backup](#restore-backup) dialog.
 
 * Set Primary for Class
 
@@ -83,7 +91,11 @@ TinyPedal will automatically create backup file with time stamp suffix if old se
 A newer released version will auto-update old setting and add new setting after loading. It may still be a good idea to manually backup files before upgrading to newer version.
 
 ### How to restore your preset from backups
-To restore preset from backups, open `Settings` folder, find any preset file that ended with `backup-XXXX` name in the end of file extension, and rename the file extension to `json`.
+The recommended way to restore your preset is by using [Restore Backup](#restore-backup) dialog, which can be accessed from `Preset` Tab.
+
+You can also restore backups manually via file explorer:
+
+To restore preset from backups, open `Settings` folder in file explorer, find any preset file that ended with `backup-XXXX` name in the end of file extension, and rename the file extension to `json`.
 
 For example, if a backup file named:
 
@@ -102,8 +114,22 @@ Customization can be done through various configuration dialogs and menus from m
 [**`Back to Top`**](#)
 
 
+## Restore Backup
+**Restore backup dialog is used for restoring preset from backups, which can be accessed from Preset Tab**
+
+Note, only valid backup file can be restored.
+
+File that highlighted in red is invalid and cannot be restored.
+
+File that highlighted in blue is style preset, which can only be restored by overwriting existing style preset. A confirmation dialog will be shown before overwriting.
+
+To restore a backup file, select a backup file from list and click `Restore` button, then enter a new name for this restored preset.
+
+To delete a backup file, select a backup file from list and click `Delete` button.
+
+
 ## Preset Transfer
-**Preset transfer dialog is used for transferring settings from one preset to another.**
+**Preset transfer dialog is used for transferring settings from one preset to another, which can be accessed from Preset Tab**
 
 Note, you can only transfer settings from a currently loaded preset to another preset, this is done to ensure one-way transfer.
 
@@ -462,9 +488,6 @@ Set number of attempts to retry connection for Rest API. Value range in `0` to `
     connection_retry_delay
 Set time delay in seconds to retry connection for Rest API. Value range in `0` to `60`. Default is `1` second.
 
-    enable_energy_remaining
-Enable access to `remaining energy` data from Rest API. This is required for showing remaining energy data in widgets such as Relative, Rivals, Standings. Minimum request interval is hard-limited to `1.0` second (1 request per second) for this data.
-
     enable_garage_setup_info
 Enable access to `garage setup` data from Rest API. This is required for accessing various vehicle setup data. This data is requested `only once` when player exited garage each time.
 
@@ -675,8 +698,17 @@ Set grid size for grid move, value in pixel. Default is `8` pixel. Minimum value
     minimum_update_interval
 Set minimum refresh rate limit for widget and module in milliseconds. This option is used for preventing extremely low refresh rate that may cause performance issues in case user incorrectly sets `update_interval` and `idle_update_interval` values. Default value is `10`, and should not be modified.
 
+    maximum_loading_attempts
+Set maximum retry attempts for preset loading. Default value is `5`. Minimum value is limited to `1` maximum attempt.
+
+Note, each attempt has a roughly 50ms delay. If all loading attempts failed, a backup copy will be created in `settings` folder, and preset will be reset to default. See [How to restore your preset from backups](#how-to-restore-your-preset-from-backups) for details.
+
+This option does not affect global config preset, which always has `5` maximum loading attempts.
+
     maximum_saving_attempts
-Set maximum retry attempts for preset saving. Default value is `10`. Minimum value is limited to `3` maximum attempts. Note, each attempt has a roughly 50ms delay. If all saving attempts failed, saving will be aborted, and old preset file will be restored to avoid preset file corruption.
+Set maximum retry attempts for preset saving. Default value is `10`. Minimum value is limited to `3` maximum attempts.
+
+Note, each attempt has a roughly 50ms delay. If all saving attempts failed, saving will be aborted, and old preset file will be restored to avoid preset file corruption.
 
     position_x, position_y
 Define main window position on screen in pixels. Those values will be auto updated and saved while `remember_position` option is enabled.
@@ -918,6 +950,9 @@ Show or hide overlay.
 
     overlay_lock
 Lock or unlock overlay.
+
+    overlay_auto_hide
+Enable or disable overlay auto hide function.
 
     vr_compatibility
 Enable or disable VR Compatibility.
@@ -1687,9 +1722,6 @@ Set maximum rotation difference between left or right wheel rotation and same ax
     wheel_lock_threshold
 Set percentage threshold for counting wheel lock duration under braking. `0.3` means 30% of tyre slip ratio.
 
-    cornering_radius_sampling_interval
-Set position sampling interval for cornering radius calculation. Value range in `5` to `100`. Default sampling interval is `10`, which is roughly 200ms interval between each recorded position. Higher value may result inaccuracy. Note, this option does not affect position recording interval.
-
     minimum_delta_distance
 Set minimum recording distance (in meters) between each tyre wear sample. Default value is `5` meters. Lower value may result more samples recorded and bigger file size; higher value may result less samples recorded and inaccuracy. Recommended value range in `5` to `10` meters.
 
@@ -1965,9 +1997,6 @@ Set maximum number of display digits.
     show_distance_into_lap
 Show distance into current lap.
 
-    show_cornering_radius
-Show cornering radius calculated in real-time.
-
 [**`Back to Top`**](#)
 
 
@@ -2025,7 +2054,7 @@ Set minimum time interval between each warning flash. Default is `0.5` seconds. 
 Show cone indicator towards last known impact (collision) position.
 
     last_impact_cone_angle
-Set cone angle (size) in degree. Value range in `2` to `90`. Default is `15`.
+Set cone angle (size) in degrees. Value range in `2` to `90`. Default is `15`.
 
     last_impact_cone_duration
 Set cone indicator display duration (seconds) for last known impact. Default is `15` seconds.
@@ -2793,10 +2822,10 @@ Show fuel or energy consumption per second reading.
 Set widget size in pixels.
 
     show_yaw_angle_reading
-Show yaw angle reading in degree.
+Show yaw angle reading in degrees.
 
     show_slip_angle_reading
-Show slip angle reading in degree.
+Show average front tyre slip angle reading in degrees.
 
     show_degree_sign
 Set `true` to show degree sign for yaw angle reading.
@@ -3378,7 +3407,7 @@ The three values define an invisible rectangle area(unit meter) that hides any v
 **This widget displays vehicle rake angle info.**
 
     wheelbase
-Set wheelbase in millimeters, for used in rake angle calculation.
+Set wheelbase in millimeters. Default is `2800` millimeters. This option affects `rake angle` calculation accuracy.
 
     rake_angle_smoothing_samples
 Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
@@ -3710,7 +3739,7 @@ Set custom time interval color of opponent ahead and behind.
 Set `true` to show degree and percentage sign.
 
     wheel_track_front, wheel_track_rear
-Set front and rear wheel track in millimeters, for used in roll angle calculation. Default is `2000` millimeters.
+Set front and rear wheel track in millimeters. Default is `1800` millimeters. This option affects `roll angle` calculation accuracy.
 
     roll_angle_smoothing_samples, roll_angle_ratio_smoothing_samples
 Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
@@ -3817,6 +3846,20 @@ Predicted extra laps reading is not added to the estimated laps reading, and is 
 For example, a `12.45(+1)` reading means there are `12.45` total estimated laps, plus `1` predicted final lap, which may result `12.45 + 1` = `13.45` final estimated laps.
 
 Note, this option only works for time-based race type, and there is no guarantee that prediction will be 100% accurate, as anything can happen in the last hour of race.
+
+[**`Back to Top`**](#)
+
+
+## Slip angle
+**This widget displays visualized slip angle info.**
+
+    slip_angle_maximum_range
+Set visualized maximum slip angle display range (degrees). Default is `15` degrees.
+
+    minimum_oversteer_slip_angle_difference, minimum_understeer_slip_angle_difference
+Set minimum slip angle difference threshold (in degrees) for neutral steer, oversteer and understeer color indication.
+
+Note, value should be set as negative angle for oversteer, and positive angle for understeer.
 
 [**`Back to Top`**](#)
 
@@ -3950,18 +3993,6 @@ Show remaining virtual energy reading in percentage from each driver, with 4 dif
 
 Note, for vehicle without virtual energy, remaining fuel (only if available) will be displayed instead. If fuel data is not available from game API, then nothing will be displayed.
 
-**Known limitation with remaining virtual energy readings**
-
-Currently, remaining virtual energy data from `LMU's Rest API` is updated only when driver completes a lap, which means the data from API will not change during a lap, but only at the moment a lap is done by a driver. And due to this, the data will not tell how much energy was refilled in pit until the driver finished his pit-out lap. This makes the data less useful by itself.
-
-To workaround this API limitation, a special interpolation algorithm is implemented, which enables accurate estimates to remaining energy progressively during a lap for each driver. The average accuracy of estimation is within 1%.
-
-Some cases where interpolation may not be applied:
-- Interpolation may require at least 1 full lap (not counting pit-out lap) done before it can take effect.
-- During pit stop, refilled energy reading may not be updated until driver finishes his pit-out lap (as mentioned earlier), which means old energy reading persists during pit-out lap and would result wrong estimates with interpolation. For this reason, interpolation is disabled during pit-out lap.
-
-In either case, just wait another lap and energy readings will be synchronized.
-
     energy_remaining_decimal_places
 Set additional decimals to be displayed.
 
@@ -4002,26 +4033,77 @@ Set minimum time threshold (in seconds) for highlighting lift and coast time. De
 [**`Back to Top`**](#)
 
 
-## Steering
+## Steering angle
+**This widget displays steering and wheel angle info.**
+
+    wheel_track_front
+Set front wheel track in millimeters. Default is `1800` millimeters. This option affects `Ackermann percentage` calculation accuracy.
+
+    wheelbase
+Set wheelbase in millimeters. Default is `2800` millimeters. This option affects `Ackermann percentage` and `turning radius` calculation accuracy.
+
+    show_steering_angle
+Show steering angle in degrees.
+
+    manual_steering_range
+Manually set steering display range in degrees. Set to `0` to read physical steering range from API. This option may be useful when steering range value is not provided by some vehicles.
+
+    show_front_wheel_angle
+Show average front wheel angle in degrees.
+
+    show_steering_ratio
+Show steering ratio between steering wheel angle and average front wheel angle.
+
+    show_ackermann_percentage
+Show Ackermann percentage of inner and outer wheel angle during cornering. `0` percent indicates parallel steering. `100` percent indicates true Ackermann steering. Negative percent indicates Anti-Ackermann steering.
+
+    show_slip_angle_difference
+Show slip angle difference (in degrees) between average front and rear slip angle, with neutral steer, oversteer and understeer color indication.
+
+Positive reading indicates understeer tendency (default orange color). Negative reading indicates oversteer tendency (default blue color). Reading close to zero indicates neutral steer (default white color).
+
+    minimum_oversteer_slip_angle_difference, minimum_understeer_slip_angle_difference
+Set minimum slip angle difference threshold (in degrees) for neutral steer, oversteer and understeer color indication.
+
+Note, value should be set as negative angle for oversteer, and positive angle for understeer.
+
+    show_yaw_rate
+Show yaw rate (angular velocity) in degrees per second.
+
+    show_inverted_yaw_rate_sign
+Show inverted plus and minus signs for yaw rate. This option is disabled by default.
+
+    show_turning_radius
+Show turning radius based on front wheel angle (average of left and right front wheel).
+
+Note, this value does not take account of slip angle effect, which can be different from, or in extreme case, opposite of actual turning radius that affected by slip angle, such as during counter steering.
+
+    show_turning_radius_under_slip_angle
+Show turning radius affected by slip angle.
+
+[**`Back to Top`**](#)
+
+
+## Steering meter
 **This widget displays steering input info.**
 
     bar_width, bar_height
-Set steering bar width and height in pixels.
+Set steering meter bar width and height in pixels.
 
     bar_edge_width
 Set left and right edge boundary width.
 
     manual_steering_range
-Manually set steering display range in degree. Set to `0` to read physical steering range from API. This option may be useful when steering range value is not provided by some vehicles.
+Manually set steering display range in degrees. Set to `0` to read physical steering range from API. This option may be useful when steering range value is not provided by some vehicles.
 
     show_steering_angle
-Show steering angle text in degree.
+Show steering angle in degrees.
 
     show_scale_mark
-This enables scale marks on steering bar.
+This enables scale marks on steering meter bar.
 
     scale_mark_degree
-Set gap between each scale mark in degree. Default is `90` degree. Minimum value is limited to `10` degree.
+Set gap between each scale mark in degrees. Default is `90` degrees. Minimum value is limited to `10` degrees.
 
 [**`Back to Top`**](#)
 
@@ -4044,10 +4126,10 @@ Set widget display size in pixels.
 Set widget display margin in pixels.
 
     show_steering_angle
-Show steering angle text in degree.
+Show steering angle in degrees.
 
     manual_steering_range
-Manually set steering display range in degree. Set to `0` to read physical steering range from API. This option may be useful when steering range value is not provided by some vehicles.
+Manually set steering display range in degrees. Set to `0` to read physical steering range from API. This option may be useful when steering range value is not provided by some vehicles.
 
     show_rotation_line
 Show steering rotation reference line, which can be useful to see if physical steering wheel is misaligned.
@@ -4486,6 +4568,11 @@ Set plot time scale. When time scale is `1` (default), plot will be synchronized
 
 Note, value less than `1` draws plot slower; higher than `1` draws plot faster. Setting this value too high or too low may result plot stuttering.
 
+    maximum_paused_frames
+Set maximum number of paused frames to keep plotting. This option is disabled by default.
+
+Set value to `1` or higher will keep plotting for maximum number of frames while game data desynced or stopped updating. Set to `0` to disable this option, which plots only when data synced. Note, it's generally not required to enable this option.
+
     show_inverted_pedal
 Invert pedal range display.
 
@@ -4535,6 +4622,12 @@ Show wheel slip (slip ratio) plot under acceleration when slip ratio has exceede
 
     wheel_slip_threshold
 Set percentage threshold for triggering wheel slip warning under acceleration. `0.1` means 10% of tyre slip ratio.
+
+    show_slip_angle_difference
+Show slip angle difference plot (difference between average front and rear slip angle). Plot line that draws above the center reference line indicates understeer tendency; while below the center reference line indicates oversteer tendency.
+
+    maximum_slip_angle_difference
+Set maximum display range (in degrees) for slip angle difference plot. Default is `5` degrees.
 
     show_reference_line
 Show reference line.
@@ -4883,9 +4976,12 @@ Set number of samples for reducing data fluctuation. Lower value may result more
 
 
 ## Wheel camber
-**This widget displays wheel camber info.**
+**This widget displays wheel camber angle info.**
 
 Note, all camber readings are in degrees.
+
+    positive_camber_threshold
+Set positive camber threshold for highlighting positive camber angle.
 
     show_camber_difference
 Show camber difference between left and right wheel on the same axle, useful for quickly checking misalignment while driving.
@@ -4897,9 +4993,12 @@ Set number of samples for reducing data fluctuation. Lower value may result more
 
 
 ## Wheel toe
-**This widget displays wheel toe info.**
+**This widget displays wheel toe angle info.**
 
-Note, all toe readings are in degrees. Positive reading indicates toe-in; negative indicates toe-out.
+Note, all toe readings are in degrees.
+
+    enable_symmetric_toe_angle
+Enable this option to show symmetric toe angle, where positive reading indicates toe-in (inward), negative indicates toe-out (outward). Disable this option to show each wheel's toe angle with reference to vehicle's heading (positive to right side of vehicle, negative to left side). This option is enabled by default.
 
     show_total_toe_angle
 Show total toe angle between left and right wheel on the same axle, useful for quickly checking amount total toe angle while driving.
