@@ -174,7 +174,11 @@ You will still need a third party program (such as `OpenKneeboard`) to project o
 
 ### Q: Why all fuel readings are zero or not displayed for other drivers?
 
-According to game developer, fuel readings are disabled by game for other drivers, as opponent's fuel usage info is not meant to be known. For this reason, it is not possible to show other driver's fuel reading.
+According to game developer, fuel readings from opponents are disabled by game design. Opponent's fuel usage info is not meant to be known. For this reason, it is not possible to show other driver's fuel reading.
+
+But why in some events, opponent's fuel readings are visible?
+
+Because as far as we know, fuel usage info is a server side setting, which in some events, server setting allows accessing fuel info for unknown reasons.
 
 ### Q: How to reduce FPS stuttering in game while using Windowed or Borderless mode?
 
@@ -192,9 +196,9 @@ Here are a few tips that could help improve smoothness:
 ### Q: Cannot connect to Rest API, or see Weather Forecast data?
 
 1. Make sure `Enable RestAPI Access` and related data options are enabled in `Telemetry API` dialog.
-2. Make sure `URL Port` setting in `Telemetry API` dialog matches `WebUI port` value from game setting file.  
-For LMU, setting file is found in `UserData\player\Settings.JSON`.  
-For RF2, setting file is found in `UserData\player\player.JSON`.  
+2. Make sure `URL Port` setting in `Telemetry API` dialog matches `WebUI port` value from game setting file.
+For LMU, setting file is found in `UserData\player\Settings.JSON`.
+For RF2, setting file is found in `UserData\player\player.JSON`.
 See User Guide `Telemetry API` section for details.
 3. Make sure no firewall or antivirus program that would block TinyPedal from accessing network as required to connect to game's Rest API.
 
@@ -236,6 +240,29 @@ RF2 API only provides a generic detached-parts detection boolean value, which re
 
 This is normal behavior, the damage values reported by RF2 API are not 100% same as in-game HUD, which they sometimes report slightly different readings.
 
+### Q: Why are there extra decimal points for "Track Limits" in "Lap and position" Widget?
+
+The extra decimal points are reserved as placeholder for event with higher number of limits points. Otherwise there will not be enough character space to correctly display track limits points.
+
+For example, for race event with "5" track limits points (per penalty), it requires at least "5" or "6" characters to display all cut points:
+```
+4.25/5 or 4.2/5
+```
+However, for race event with "12" track limits points, it requires minimum "7" characters to display all cut points while still keeping at least one decimal point:
+```
+11.2/12
+```
+If setting on "6" characters, the only decimal point from "11.2" will be cut off and not displayed:
+```
+11./12
+```
+Hence there is "1" extra decimal point reserved for "7" characters width:
+```
+4.250/5
+```
+But why not dynamically adjust width based on number of digits and decimals?
+
+**Because dynamically adjusting width will break widget layout and width, which is not optimal for aligning with other widget.**
 
 ## Absolute refueling vs. Relative refueling
 
