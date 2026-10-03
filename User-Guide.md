@@ -440,6 +440,60 @@ Additional notes:
 [**`Back to Top`**](#)
 
 
+## Assetto Corsa Competizione API
+**Assetto Corsa Competizione API options can be accessed from `Options` while this API is enabled in `API` menu in main window.**
+
+    access_mode
+Set access mode for API. Mode value `0` uses copy access and additional data check to avoid data desynchronized or interruption issues. Mode value `1` uses direct access, which may result data desynchronized or interruption issues. Default mode is copy access.
+
+    enable_active_state_override
+Set `true` to enable `active state` manual override. While enabled, `overriding` notification will be shown on API status bar from main window.
+
+    active_state
+This option overrides local player on-track status check, and updates or stops overlay and data processing accordingly. Set `true` to activate state. Set `false` to deactivate state. This option works only when `enable_active_state_override` enabled.
+
+    enable_player_index_override
+Set `true` to enable `player index` manual override.
+
+    player_index
+Set `player index` override for displaying data from specific player. Set value to `-1` for unspecified player.
+
+Note, this option works only when `enable_player_index_override` enabled. This option is automatically set while [Spectate Mode](#spectate-mode) enabled, and should not be set manually.
+
+    character_encoding
+Set character encoding for displaying text in correct encoding. Available encoding: `UTF-8`, `ISO-8859-1`. Default encoding is `UTF-8`.
+
+    enable_udp_api_access
+Enable UDP API accessing, which connects to game's UDP API (known as `Broadcasting Network Protocol`) for accessing additional data that is not available through sharedmemory API.
+
+    udp_api_update_interval
+Set update interval (in milliseconds) for requesting data from UDP API. Default is `200` milliseconds.
+
+Note, minimum update interval is hard-limited to `100` milliseconds.
+
+    url_host
+Set UDP API host address. Default is `127.0.0.1`, and should not be changed.
+
+    url_port
+Set port for UDP API host address. Port value must match `updListenerPort` value that sets in `ACC` (Documents\Assetto Corsa Competizione\Config\broadcasting.json) setting file in order to successfully connect to UDP API and receive data. The default port value for `ACC` is `9000`.
+
+Note, if `updListenerPort` value from game's `broadcasting.json` file is `0`, it requires to manually edit `broadcasting.json` file and set `updListenerPort` value to a valid port value that matches `url_port` option, such as `9000`. After edited `broadcasting.json` file, make sure to restart game to take effect.
+
+    connection_password
+Set connection password for accessing UDP API. Password must match `connectionPassword` value that sets in `ACC` (Documents\Assetto Corsa Competizione\Config\broadcasting.json) setting file in order to successfully connect to UDP API and receive data. Default value is no password (leave it blank).
+
+    connection_timeout
+Set connection timeout duration in seconds for UDP API. Minimum timeout is limited to `1.0` seconds. Default is `60` second. Note, connection may fail if timeout value is set too low.
+
+    connection_retry
+Set number of attempts to retry connection for UDP API. Default is `3` retries.
+
+    connection_retry_delay
+Set time delay in seconds to retry connection for UDP API. Value range in `0.5` to `60`. Default is `3` second.
+
+[**`Back to Top`**](#)
+
+
 ## Le Mans Ultimate API
 **Le Mans Ultimate API options can be accessed from `Options` while this API is enabled in `API` menu in main window.**
 
@@ -864,6 +918,9 @@ Available units: `kPa`, `psi`, `bar`.
     weight_unit
 Available units: `Kilogram`, `Pound`.
 
+    wind_speed_unit
+Available units: `KPH`, `MPH`, `m/s`.
+
 [**`Back to Top`**](#)
 
 
@@ -1168,31 +1225,21 @@ For brand logo image preparation, see [Brand Logo](#brand-logo) section.
 
 `Brand name` is custom brand name.
 
-Note, brands data are automatically imported for `LMU` while driving, there is no need to manually import them. However it is required to manually import for `RF2`.
+Note, brands data are automatically imported for `LMU` while driving. However it is required to manually import for `RF2`.
 
-To import vehicle brand data from `Rest API`, click `Import from` menu, and select either `RF2 Rest API` or `LMU Rest API`. Note, game updates may introduce new vehicles, it is recommended to re-import after each game update to keep brand info updated.
+To import RF2 vehicle brand data, click `Import from` menu, and select `RF2 Rest API`. Note, updating game or installing mods may introduce new vehicles, which may require to re-import.
 
-Note, there are currently two sources for importing from `LMU Rest API`:
-- Primary: allows to import brands from both original and custom vehicle skins.
-- Alternative: may allow to import some brands that are missing from Primary source. This is normally not required.
-
-**Important notes**
+**Additional notes**
 
 Game must be running in order to import from `Rest API`. Newly imported data will be appended on top of existing data, existing data will not be changed.
 
-If importing fails while game is running, check if `URL Port` option in `RestAPI` module that matches `WebUI port` value that sets in `LMU` (UserData\player\Settings.JSON) or `RF2` (UserData\player\player.JSON) setting file. See [Telemetry API](#telemetry-api) section for details.
+If importing fails while game is running, check if `URL Port` option in `RestAPI` module that matches `WebUI port` value that sets in `RF2` (UserData\player\player.JSON) setting file. See [Telemetry API](#telemetry-api) section for details.
 
 Alternatively, to import vehicle brand data from vehicle `JSON` file, click `Import from` menu, and select `JSON file`.
 
     How to manually export vehicle brand data from RF2 Rest API:
     1. Start RF2, then open following link in web browser:
     localhost:5397/rest/race/car
-    2. Click "Save" button which saves vehicle data to JSON file.
-
-    How to manually export vehicle brand data from LMU Rest API:
-    1. Start LMU, then open following link in web browser:
-    localhost:6397/rest/race/car
-    localhost:6397/rest/sessions/getAllVehicles
     2. Click "Save" button which saves vehicle data to JSON file.
 
     Note: importing feature is experimental. Maximum acceptable JSON file size is limited to "5MB".
@@ -1268,6 +1315,8 @@ Track info editor is used for editing [Tracks Preset](#tracks-preset). Note, any
 `Pit speed (m/s)` column is pit lane speed limit (in meters per second). This value is automatically recorded or updated by [Mapping Module](#mapping-module). Note, vehicle pit limiter must be activated while in pit lane to allow recording speed limit.
 
 `Speed trap (m)` column is speed trap position (in meters) relative to track length. To manually set speed trap position at your current on-track position, `Right-Click` on corresponding track's speed trap column and select `Set from Telemetry`.
+
+`Orient (°)` column sets display orientation angle (in degrees) for [Track Map](#track-map-1) widget, which allows custom map orientation for individual map without having to switch and config different presets. This option is additive to `display_orientation` option in Track Map widget.
 
 `Sunrise` column is sunrise hour in `Hour:Minute` format. This value has to be manually defined.
 
@@ -1606,6 +1655,9 @@ Set minimum recording distance (in meters) between each battery charge usage sam
     module_mapping
 Enable mapping module.
 
+    minimum_node_distance
+Set minimum recording distance (in meters) between each map node sample. Default value is `5` meters. Lower value may result more samples recorded and bigger file size; higher value may result less samples recorded and inaccuracy. Recommended value range in `5` to `10` meters.
+
 [**`Back to Top`**](#)
 
 
@@ -1713,6 +1765,11 @@ Unlike `Time` based race, finish criteria in `Laps & Time` based race is determi
 ## Wheels module
 **This module provides wheel radius, slip ratio, tyre wear, brake wear, suspension travel, vehicle weight data.**
 
+    enable_wheel_dimension_measurement
+Enable real time wheel dimension measurement and calculation for tyre radius, wheel track, wheelbase.
+
+Note, wheel track and wheelbase measurement is only available for `ACC`.
+
     minimum_axle_rotation
 Set minimum axle rotation (radians per second) for calculating wheel radius and differential locking percent. Default value is `4`.
 
@@ -1769,7 +1826,7 @@ Note, timing precision is limited by `game API` and `update_interval`, which may
 Set column horizontal display order. Set `0` to show from left to right. Set `1` to show from right to left instead.
 
     speed_range_*_start, speed_range_*_end
-Set the start and end target speed values for measuring acceleration time. Speed value is defined in meter per second, and displayed according [Speed Units](#units) setting. To hide specific slot, set both target speed values to `0`.
+Set the start and end target speed values for measuring acceleration time. Speed value is defined in meters per second, and displayed according [Speed Units](#units) setting. To hide specific slot, set both target speed values to `0`.
 
 Note, to properly count acceleration from `0` start speed, set slightly higher value such as `0.6` instead of '0', because vehicle in game will not be sitting perfectly still at 0 speed while stopped.
 
@@ -1837,20 +1894,7 @@ Set `true` to show percentage sign for brake bias value.
 Show delta between current and baseline brake bias, which can be useful for keeping track of brake bias changes easier during a long race. Baseline brake bias is automatically set (and reset) while vehicle is stationary in pit lane or stationary during formation lap.
 
     show_brake_migration
-Show real-time brake migration change, as commonly seen in LMH and LMDh classes.
-
-Note, brake migration is calculated based on brake input and brake pressure telemetry data, and is affected by pedal force setting from car setup and electric braking allocation of specific vehicle.
-
-To get accurate brake migration reading, it is necessary for brake pedal to reach fully pressed state for at least once while entering track to recalibrate brake pressure scaling for brake migration calculation. It is normally not required to do manually, as game's auto-hold brake assist is on by default. However if auto-hold brake assist is off, or the APP was reloaded while player was already on track, then it is required to do a full braking for at least once to get accurate brake migration reading.
-
-    electric_braking_allocation
-Set allocation for calculating brake migration under different electric braking allocation from specific vehicle. Note, vehicle that has not electric braking, or has disabled regeneration, is not affected by this option. Incorrect allocation value will result wrong brake migration reading from vehicle that has electric braking activated.
-
-Set value to `-1` to enable auto-detection, which automatically checks whether electric braking is activated on either axles while braking, and sets allocation accordingly. This is enabled by default. Note, it may take a few brakes to detect correct allocation.
-
-Set value to `0` to manual override and use front allocation, which is commonly seen in LMH class.
-
-Set value to `1` to manual override and use rear allocation, which is commonly seen in LMDh class.
+Show brake migration change in percentage, as commonly available on LMH and LMDh classes.
 
 [**`Back to Top`**](#)
 
@@ -2280,15 +2324,6 @@ Show player's current position line mark.
     layout
 2 layouts are available: `0` = vertical layout, `1` = horizontal layout.
 
-    show_oil_temperature
-Show oil temperature.
-
-    show_water_temperature
-Show water temperature.
-
-    overheat_threshold_oil, overheat_threshold_water
-Set temperature threshold for oil and water overheat color indicator, unit in Celsius.
-
     show_turbo_pressure
 Show turbo pressure.
 
@@ -2307,6 +2342,12 @@ Show engine power.
     show_power_to_weight_ratio
 Show estimated (maximum recorded) power to (current) weight ratio. Final reading is affected by power and weight units setting, and resets after returning to garage. The accuracy depends on game API data, and may not be available on certain vehicles.
 
+    show_drive_ratio
+Show drive ratio between engine and drive wheel rotational speed.
+
+    drive_wheel_allocation
+Set drive wheel allocation. `0` for rear-wheel drive (default). `1` for front-wheel drive. `2` for all-wheel drive (calculated as simple average of all 4 wheels rotational speed).
+
 [**`Back to Top`**](#)
 
 
@@ -2319,8 +2360,11 @@ Show oil temperature.
     show_water_temperature
 Show water temperature.
 
-    overheat_threshold_oil, overheat_threshold_water
-Set temperature threshold for oil and water overheat color indicator, unit in Celsius.
+    show_exhaust_temperature
+Show exhaust temperature. This option only works for `ACC`.
+
+    overheat_threshold_*
+Set temperature threshold for overheat color indicator, unit in Celsius.
 
     show_rate_of_change
 Show temperature rate of change for a specific time interval.
@@ -2885,7 +2929,7 @@ Set size of instrument icon in pixel. Minimum value is limited to `16`.
 Show headlights state.
 
     show_ignition
-Show engine ignition, starter, stalling state.
+Show engine off, ignition, stalling state.
 
     stalling_rpm_threshold
 Set RPM threshold for triggering engine stalling warning. Default is `100` RPM.
@@ -2937,7 +2981,7 @@ Show your current overall position against all drivers in a session.
 Show your current position in class against all drivers from the same class.
 
     show_track_limits_points
-Show current track cut points against total track limits points per penalty.
+Show current track cut points against total track limits points per penalty. This option only works for `LMU`.
 
     show_position_change
 Show overall driver position change relative to overall qualification position.
@@ -3145,6 +3189,9 @@ Show current front anti-roll bar level.
 
     show_rear_arb
 Show current rear anti-roll bar level.
+
+    show_wiper_state
+Show wiper state.
 
 [**`Back to Top`**](#)
 
@@ -3406,8 +3453,10 @@ The three values define an invisible rectangle area(unit meter) that hides any v
 ## Rake angle
 **This widget displays vehicle rake angle info.**
 
+Note, for `ACC`, it is required to configure `static_height_front`, `static_height_rear` options in [Ride Height](#ride-height) Widget to correctly calculate rake estimates.
+
     wheelbase
-Set wheelbase in millimeters. Default is `2800` millimeters. This option affects `rake angle` calculation accuracy.
+Set wheelbase in millimeters, which will only be used if wheelbase data is not available from game API. Default is `2800` millimeters. This option affects `rake angle` calculation accuracy.
 
     rake_angle_smoothing_samples
 Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
@@ -3458,7 +3507,9 @@ Set drive name display width, value in chars, such as 10 = 10 chars.
 Align driver name in the center when enabled. Default is left alignment when disabled.
 
     show_vehicle_name
-Show vehicle name. Note, game API outputs `skin livery name` as `vehicle name`, which means actual displayed name depends on what skin livery name is called. For example, some vehicles may add `team name` and/or `class name` in `skin livery name`, some may not.
+Show vehicle model name.
+
+Note, some game may show `skin livery name` as `vehicle name`, which means actual displayed name depends on what skin livery name is called. For example, some vehicles may add `team name` and/or `class name` in `skin livery name`, some may not.
 
     show_vehicle_brand_as_name
 Show vehicle brand name instead of vehicle name. If brand name does not exist, vehicle name will be displayed instead.
@@ -3712,6 +3763,11 @@ Set prediction pit time for leader or local player.
     ride_height_maximum_range
 Set visualized maximum ride height display range (millimeter).
 
+    static_height_front, static_height_rear
+Set static front and rear ride height (in millimeters) for calculating Ride Height, [Rake Angle](#rake-angle), and [Roll Angle](#roll-angle) estimates. These options are only used for `ACC`, and shared with Rake angle and Roll angle Widget.
+
+Note, both options have to be manually set according to the ride height values from car setup `Aero` page to get correct ride height and rake estimates in `ACC`.
+
     bottoming_height_*
 Set bottoming ride height (in millimeters). This option is used for vehicle that hits ground before ride height reading reaches zero.
 
@@ -3735,11 +3791,13 @@ Set custom time interval color of opponent ahead and behind.
 ## Roll angle
 **This widget displays vehicle front and rear roll angles info.**
 
+Note, for `ACC`, it is required to configure `static_height_front`, `static_height_rear` options in [Ride Height](#ride-height) Widget to correctly calculate rake estimates.
+
     show_degree_and_percentage_sign
 Set `true` to show degree and percentage sign.
 
     wheel_track_front, wheel_track_rear
-Set front and rear wheel track in millimeters. Default is `1800` millimeters. This option affects `roll angle` calculation accuracy.
+Set front and rear wheel track in millimeters, which will only be used if wheel track data is not available from game API. Default is `1800` millimeters. This option affects `roll angle` calculation accuracy.
 
     roll_angle_smoothing_samples, roll_angle_ratio_smoothing_samples
 Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
@@ -3860,6 +3918,9 @@ Set visualized maximum slip angle display range (degrees). Default is `15` degre
 Set minimum slip angle difference threshold (in degrees) for neutral steer, oversteer and understeer color indication.
 
 Note, value should be set as negative angle for oversteer, and positive angle for understeer.
+
+    show_peak_slip_angle_under_maximum_lateral_g
+Visualize peak slip angle range under recent maximum lateral acceleration. Note, peak slip angle range auto-recalibrates itself over time.
 
 [**`Back to Top`**](#)
 
@@ -4016,6 +4077,9 @@ Note, incidents are counted from vehicle contacts and track cuts only for each i
     incidents_high_threshold, incidents_extreme_threshold
 Set threshold for showing color indication when number of incidents are equal or above.
 
+    show_track_limits_points
+Show driver's current track limits points. This option only works for `LMU`.
+
     show_speed_trap
 Show fastest recorded speed of each driver per lap at user-defined speed trap position on track. This option can be useful to keep track of each driver's straight line performance from most recent lap.
 
@@ -4037,10 +4101,10 @@ Set minimum time threshold (in seconds) for highlighting lift and coast time. De
 **This widget displays steering and wheel angle info.**
 
     wheel_track_front
-Set front wheel track in millimeters. Default is `1800` millimeters. This option affects `Ackermann percentage` calculation accuracy.
+Set front wheel track in millimeters, which will only be used if wheel track data is not available from game API. Default is `1800` millimeters. This option affects `Ackermann percentage` calculation accuracy.
 
     wheelbase
-Set wheelbase in millimeters. Default is `2800` millimeters. This option affects `Ackermann percentage` and `turning radius` calculation accuracy.
+Set wheelbase in millimeters, which will only be used if wheelbase data is not available from game API. Default is `2800` millimeters. This option affects `Ackermann percentage` and `turning radius` calculation accuracy.
 
     show_steering_angle
 Show steering angle in degrees.
@@ -4884,22 +4948,12 @@ Show rain precipitation in percentage.
 Show average surface wetness in percentage.
 
     show_rubber_coverage_while_dry
-Show rough estimate of rubber coverage (percent) based on total number of laps done by all drivers while road surface is dry.
+Show rubber coverage (grip level) in percentage while road surface is dry.
 
-Note, rubber coverage reading may not be accurate during `practice session` in multiplayer, as some API data will be lost or reset while people joining or leaving server. This does not affect `qualifying` and `race` session.
-
-| Rubber Coverage | Equivalent Grip | Equivalent Laps (LMU) | Equivalent Laps (RF2) |
-|:-:|:-:|:-:|:-:|
-| 0.0 (0%) | Green | 0+ | 0+ |
-| 0.25 (25%) | Light | 600+ | 300+ |
-| 0.5 (50%) | Medium |  1200+ | 600+ |
-| 0.75 (75%) | Heavy (High) | 2000+ (Median) | 1000+ (Median) |
-| 1.0 (100%) | Saturated | 4000+ | 2000+ |
-
-**Note, all data from above table are rough estimate based on testing.*
+Note, if grip level data is not available from game API, rubber coverage will be calculated based on total number of laps done by all drivers, which may not be accurate during `practice session` in multiplayer, as some API data will be lost or reset while people joining or leaving server. This does not affect `qualifying` and `race` session. See Wiki Appendix `Rubber Coverage Table` section for reference.
 
     rubber_median_laps
-Set median laps at the point when grip becomes `Heavy (High)` for calculating accurate rubber coverage. Default median laps is `2000`. This value may vary from different games, see above table for reference.
+Set median laps at the point when grip becomes `Heavy (High)` for calculating accurate rubber coverage. Default median laps is `2000`. This value may vary from different games, see `Rubber Coverage Table` for reference.
 
     rubber_time_scale_*
 Set time scale multiplier for calculating rubber coverage in corresponding sessions (practice, qualifying, race). This value should match `Realroad Time Scale` session setting from game. For `static` rubber, set time scale to `0`.
@@ -4992,6 +5046,23 @@ Set number of samples for reducing data fluctuation. Lower value may result more
 [**`Back to Top`**](#)
 
 
+## Wheel dimension
+**This widget displays wheel dimension info.**
+
+Note, `enable_wheel_dimension_measurement` must be enabled in [Wheels Module](#wheels-module) to calculate wheel dimension.
+
+    show_front_tyre_radius, show_rear_tyre_radius
+Show average front and rear tyre radius (in millimeters) measured in real time.
+
+    show_front_wheel_track, show_rear_wheel_track
+Show front and rear wheel track (in millimeters) measured in real time. Note, currently only `ACC` provides wheel track data.
+
+    show_wheelbase
+Show wheelbase (in millimeters) measured in real time. Note, currently only `ACC` provides wheelbase data.
+
+[**`Back to Top`**](#)
+
+
 ## Wheel toe
 **This widget displays wheel toe angle info.**
 
@@ -5007,3 +5078,52 @@ Show total toe angle between left and right wheel on the same axle, useful for q
 Set number of samples for reducing data fluctuation. Lower value may result more fluctuated reading. Set `1` to disable smoothing.
 
 [**`Back to Top`**](#)
+
+
+## Wind direction
+**This widget displays wind direction and speed info.**
+
+Note, wind arrow and direction marks are displayed relative to player's vehicle heading.
+
+Currently this widget only works for `ACC`. `RF2` and `LMU` do not have wind simulation, wind speed is always zero.
+
+    display_size
+Set widget display size in pixels.
+
+    display_margin
+Set widget display margin in pixels.
+
+    wind_arrow_scale_*
+Set wind arrow size scale.
+
+    show_wind_strength_color
+Show wind strength color indication on wind arrow (overrides `wind_arrow_color` option).
+
+    wind_strength_threshold
+Set wind speed (m/s) threshold for detecting wind strength. Default threshold values are roughly based on `Beaufort Wind Scale`.
+
+Note, wind arrow will be replaced by a solid circle if wind speed is below `calm` threshold.
+
+    show_background
+Show background color that covers entire widget.
+
+    show_circle_background
+Show circle background color.
+
+    show_wind_speed
+Show wind speed reading. Default unit is meters per second (m/s). Units can be changed in [Units](#units) dialog.
+
+    show_wind_speed_unit
+Show wind speed unit text.
+
+    show_direction_mark
+Show direction marks according to cardinal directions.
+
+    direction_mark_north_*
+Set direction mark style for North direction.
+
+    direction_mark_major_*
+Set direction mark style for other major directions (South, West, East).
+
+    direction_mark_minor_*
+Set direction mark style for minor directions in between major directions (30 degrees apart).

@@ -240,33 +240,55 @@ RF2 API only provides a generic detached-parts detection boolean value, which re
 
 This is normal behavior, the damage values reported by RF2 API are not 100% same as in-game HUD, which they sometimes report slightly different readings.
 
-### Q: Why are there extra decimal points for "Track Limits" in "Lap and position" Widget?
+### Q: Why are there extra decimal points in track limits points display?
 
-The extra decimal points are reserved as placeholder for event with higher number of limits points. Otherwise there will not be enough character space to correctly display track limits points.
+The extra decimal points are reserved as placeholder for event with higher number of limits points. Otherwise there will not be enough character space to fit and display the extra numbers and points.
 
-For example, for race event with "5" track limits points (per penalty), it requires at least "5" or "6" characters to display all cut points:
+For example, below shows space difference for race event with `5` and `12` total track limits points per penalty:
 ```
-4.25/5 or 4.2/5
+1234567 character space
+↓↓↓↓↓↓↓
+4.2/5    ← OK (cut off 1 decimal point)
+4.25/5   ← OK (total points lower than 9)
+11./12   ← NO SPACE for decimals (total points higher than 9)
+4.250/5  ← OK (added 1 decimal point as placeholder)
+11.2/12  ← OK (cut off 1 decimal point)
 ```
-However, for race event with "12" track limits points, it requires minimum "7" characters to display all cut points while still keeping at least one decimal point:
-```
-11.2/12
-```
-If setting on "6" characters, the only decimal point from "11.2" will be cut off and not displayed:
-```
-11./12
-```
-Hence there is "1" extra decimal point reserved for "7" characters width:
-```
-4.250/5
-```
-But why not dynamically adjust width based on number of digits and decimals?
+Why not allow dynamically adjusting width based on number of digits and decimals?
 
-**Because dynamically adjusting width will break widget layout and width, which is not optimal for aligning with other widget.**
+Because dynamically adjusting width will break widget layout and width, which is not optimal for aligning with other widget.
+
+## Assetto Corsa Competizione
+
+### Q: Why there is no data displayed in Standings or Relative Widget?
+
+Make sure game's `UDP API` is enabled, as standings data are only available through `UDP API`, which requires manual configuration to enable it.
+
+See [Setup for Assetto Corsa Competizione](https://github.com/TinyPedal/TinyPedal#setup-for-assetto-corsa-competizione) for details.
+
+### Q: Why some data are missing, such as tyre wear, load or camber?
+
+Many of the data (available in other sims) are not available from game API output, they always return zero readings.
+
+### Q: Why some data from Standings or Relative Widget have noticeable update latency?
+
+Most data displayed in Standings or Relative widget are retrieved from game's `UDP API`, which has an average of 3 to 5 seconds latency, and up to 10 seconds for certain data or situation.
+
+Update latency from `UDP API` is totally normal and unavoidable. Note, changing update interval will not reduce the latency.
+
+### Q: Why inner/center/outer part of tyre temperature shows same readings?
+
+Because game API only outputs average temperature, there is no separate inner/center/outer tyre temperature data available.
+
+### Q: Why Ride height, Rake angle, or Roll angle Widget shows zero readings?
+
+ACC does not provide ride height data directly through game API.
+
+In order to calculate ride height values, user needs to manually configure `Static Height Front` and `Static Height Rear` options found in Ride height Widget, which also used for rake and roll angle calculation. See `Ride height` section in User Guide for details.
 
 ## Absolute refueling vs. Relative refueling
 
-Relative refueling is the primary refueling mechanism as seen from `RF2` and other sim titles, while absolute refueling is an alternative mechanism currently used in `LMU`.
+Relative refueling is the primary refueling mechanism as seen from `RF2`, `ACC` and other sim titles, while absolute refueling is an alternative mechanism currently used in `LMU`.
 
 Differences between relative and absolute refueling:
 
