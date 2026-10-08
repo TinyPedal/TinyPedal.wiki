@@ -64,6 +64,8 @@ Since currently TinyPedal only utilizes CPU, it may not be compatible with G-Syn
 
 Unfortunately, it is not possible for TinyPedal to support G-Sync.
 
+For additional info and solution, see discussion: https://github.com/TinyPedal/TinyPedal/issues/233
+
 ### Q: How to prevent overlay from gaining focus over game window?
 
 This can be easily done by toggling on `Lock Overlay` option from `Overlay` menu in main window (or from tray menu). When overlay is `locked`, widgets cannot be clicked on, nor gaining focus over game window.
