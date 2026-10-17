@@ -45,11 +45,10 @@ All units in millimeter. Untested (guessed) values with question mark (?).\
 
 | HYPER | Max F | Max R | Fail F | Fail R | Eff F | Eff R | Var | Version |
 |-|-|-|-|-|-|-|-|-|
-| 499P | 40 | 40 | 25 ? | 25 | 15 ? | 15 | ±0.1 | v1.2 |
-| 963 | 32 | 32 | 25 ? | 25 | 7 ? | 7 | ±0.1 | v1.2 |
+| No data | | | | | | | | |
 | | | | | | | | |
 | **P2** | **Max F** | **Max R** | **Fail F** | **Fail R** | **Eff F** | **Eff R** | **Var** | **Version** |
-| Oreca | 32 | 32 | 25 ? | 25 | 7 ? | 7 | ±0.1 | v1.2 |
+| Oreca | 32 | 32 | ? | ? | ? | ? | ±0.1 | v1.4.3 |
 | | | | | | | | | |
 | **LMGT3** | **Max F** | **Max R** | **Fail F** | **Fail R** | **Eff F** | **Eff R** | **Var** | **Version** |
 | M4 | 36 | 32 | 35 ? | 31 ? | 1 ? | 1 ? | ±0.1 | v1.4.3 |
