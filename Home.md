@@ -17,7 +17,6 @@ Welcome to **TinyPedal** project wiki.
 Community utilities and spin-off projects made by third party developers.
 
 * [ModernTinyPedals - modernized, redesigned interface, new tools](https://github.com/Keenny38/ModernTinyPedals)
-* [TinyUi - A modular UI layer for TinyPedal](https://github.com/Oost-hash/TinyUi)
 
 ## Community Support
 
