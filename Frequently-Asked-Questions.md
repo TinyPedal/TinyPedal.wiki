@@ -277,15 +277,16 @@ This is normal behavior, the damage values reported by RF2 API are not 100% same
 The extra decimal points are reserved as placeholder for event with higher number of limits points. Otherwise there will not be enough character space to fit and display the extra numbers and points.
 
 For example, below shows space difference for race event with `5` and `12` total track limits points per penalty:
-```
-1234567 character space
-↓↓↓↓↓↓↓
-4.2/5    ← OK (cut off 1 decimal point)
-4.25/5   ← OK (total points lower than 9)
-11./12   ← NO SPACE for decimals (total points higher than 9)
-4.250/5  ← OK (added 1 decimal point as placeholder)
-11.2/12  ← OK (cut off 1 decimal point)
-```
+
+|1|2|3|4|5|6|7|Character space                            |
+|-|-|-|-|-|-|-|-------------------------------------------|
+|↓|↓|↓|↓|↓|↓|↓|                                           |
+|4|.|2|/|5| | |← OK (cut off 1 decimal point)             |
+|4|.|2|5|/|5| |← OK (total points < 9)                    |
+|1|1|.|/|1|2| |← NO SPACE for decimals (total points > 9) |
+|4|.|2|5|0|/|5|← OK (added 1 decimal point as placeholder)|
+|1|1|.|2|/|1|2|← OK (cut off 1 decimal point)             |
+
 Why not allow dynamically adjusting width based on number of digits and decimals?
 
 Because dynamically adjusting width will break widget layout and width, which is not optimal for aligning with other widget.
