@@ -434,8 +434,7 @@ Additional notes:
 - Backup file is only generated after leaving pit lane. Stint best lap time (if available) will be auto-appended to backup file name after back to garage.
 - Only one backup file of the most recent setup will be generated if no changes were made.
 - Backup file name format:\
-    `[game name]` - `[date & time]` - `[track name]` - `[class name]` - `[brand name]` - `[stint best lap time]`\
-    **If brand name is not available, vehicle name will be used instead.*
+    `[game name]` - `[date & time]` - `[track name]` - `[class name]` - `[vehicle name]` - `[stint best lap time]`
 
 [**`Back to Top`**](#)
 
@@ -445,6 +444,13 @@ Additional notes:
 
     access_mode
 Set access mode for API. Mode value `0` uses copy access and additional data check to avoid data desynchronized or interruption issues. Mode value `1` uses direct access, which may result data desynchronized or interruption issues. Default mode is copy access.
+
+    memory_map_prefix
+Set memory map file name prefix for accessing API on Linux.
+
+This option is only provided for compatibility purpose on Linux system, which may be used in conjunction with third party shared memory mapping tools through `wine`.
+
+This option is not used on Windows system. On windows system, the prefix is internally set to `Local\`, changing this option has no effect.
 
     enable_active_state_override
 Set `true` to enable `active state` manual override. While enabled, `overriding` notification will be shown on API status bar from main window.
@@ -1985,13 +1991,7 @@ For example, if `brake thickness` is `40`mm, and `failure thickness` is `25`mm, 
 
 Since brake failure thickness threshold data is not available from game API, it requires testing to find out, and may vary from vehicle to vehicle. Front brake failure thickness threshold can be different from rear brake. Thickness threshold value should not exceed brake maximum thickness, otherwise brake wear readings will not be displayed correctly.
 
-Note, failure thickness values are automatically saved to `brakes.json` preset when brakes failed, and most recent brake failures are logged and can be found in [Show Log](#console-log) dialog from `Help` menu.
-
-**Tips for testing failure thickness:**
-
-Before start, make sure vehicle brand data is imported via [Vehicle Brand Editor](#vehicle-brand-editor). This is necessary to save brake failure thickness settings per vehicle brand.
-
-First, set all `brake duct` settings to `closed` in car setup, then keeps brakes on while driving at around 100kph speed until brakes failed (use brake bias to control front and rear wear rate), and failure thickness value will be automatically saved for this vehicle. Be aware that testing may take a very long time for some vehicles.
+See Wiki Appendix for common vehicle's brake failure reference table.
 
     show_remaining
 Show total remaining brake in percentage that changes color according to wear. A `FAIL` text will be shown on failed brakes.
@@ -3503,9 +3503,6 @@ Set driver name to uppercase.
     driver_name_width
 Set drive name display width, value in chars, such as 10 = 10 chars.
 
-    driver_name_align_center
-Align driver name in the center when enabled. Default is left alignment when disabled.
-
     show_vehicle_name
 Show vehicle model name.
 
@@ -3519,9 +3516,6 @@ Set vehicle name to uppercase.
 
     vehicle_name_width
 Set vehicle name display width, value in chars, such as 10 = 10 chars.
-
-    vehicle_name_align_center
-Align vehicle name in the center when enabled. Default is left alignment when disabled.
 
     show_brand_logo
 Show user-defined brand logo if available.
@@ -3537,9 +3531,6 @@ Show plus or minus sign for time gap. `-` sign indicates opponent's relative pos
 
     time_gap_width
 Set time gap display width, value is in chars, 5 = 5 chars wide.
-
-    time_gap_align_center
-Align time gap in the center when enabled. Default is right alignment when disabled.
 
     show_highlighted_nearest_time_gap
 Show highlighted color on opponents within nearest time gap threshold.
@@ -3612,6 +3603,15 @@ Show vehicles parked in garage stall. Default is `false`. Note, local player is 
 
     additional_players_front, additional_players_behind
 Set additional players shown on relative list. Each value is limited to a maximum of 60 additional players (for a total of 120 additional players). Default is `0`.
+
+    show_caption
+Show caption row on top of table columns. Caption may expand column width to fit caption text. Caption alignment follows corresponding column text alignment option.
+
+    caption_text_*
+Set caption text for each column. Set to `""` (blank) to show caption background only, which is default for self-explanatory columns such as position, driver name, brand logo.
+
+    caption_text_title
+Set title text that displayed across leading columns with empty caption text, such as position, brand logo, driver name columns. Default is widget name. Set to `""` (blank) to disable.
 
 [**`Back to Top`**](#)
 
@@ -3779,9 +3779,6 @@ Set bottoming ride height (in millimeters). This option is used for vehicle that
 
 Note, most options are inherited from [Relative](#relative) and [Standings](#standings) widgets, with some additions noted below.
 
-    time_interval_align_center
-Align time interval in the center when enabled. Default is right alignment when disabled.
-
     *_color_time_interval_ahead, *_color_time_interval_behind
 Set custom time interval color of opponent ahead and behind.
 
@@ -3922,6 +3919,12 @@ Note, value should be set as negative angle for oversteer, and positive angle fo
     show_peak_slip_angle_under_maximum_lateral_g
 Visualize peak slip angle range under recent maximum lateral acceleration. Note, peak slip angle range auto-recalibrates itself over time.
 
+    show_peak_slip_angle_reading
+Show peak slip angle reading under recent maximum lateral acceleration.
+
+    peak_slip_angle_padding
+Set horizontal padding for displaying peak slip angle reading alongside slip angle padding.
+
 [**`Back to Top`**](#)
 
 
@@ -4055,11 +4058,14 @@ Show remaining virtual energy reading in percentage from each driver, with 4 dif
 Note, for vehicle without virtual energy, remaining fuel (only if available) will be displayed instead. If fuel data is not available from game API, then nothing will be displayed.
 
     energy_remaining_decimal_places
-Set additional decimals to be displayed.
+Set additional decimals to be displayed. Note, decimal place accuracy depends on game API data accuracy, which may have certain amount margin of error.
 
-**Important notes on decimal place accuracy:**
+    show_energy_usage, show_last_energy_usage, show_average_energy_usage
+Show last lap and average five laps energy usage.
 
-Currently due to known limitation from game API (as explained in User Guide), energy remaining readings from game API does not grant decimal place accuracy. The margin of error from this option can be as high as 1.0% per lap, which may not provide more accuracy than without decimals.
+Note, both `show_last_energy_usage` and `show_average_energy_usage` options are optional. However if both options are disabled, last lap energy usage will be displayed instead.
+
+For vehicle without virtual energy, fuel usage (only if available) will be displayed instead.
 
     show_vehicle_integrity
 Show opponent vehicle integrity reading.
