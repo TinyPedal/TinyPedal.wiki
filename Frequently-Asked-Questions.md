@@ -180,6 +180,12 @@ Game does not provide track map data. Map data has to be recorded from player's 
 
 Note, Track map Widget will show a circular map if track map data has not been recorded yet.
 
+### Q: Why wetness or rain percentage reading seems inaccurate?
+
+According game developer, game API (as in `ACC`, `RF2`, `LMU`) is intended to show wetness or rain percentage when reaching certain amount threshold, which matches text-based weather description, such as 5% (drizzle) > 15% (light rain) > 30% (medium rain) > 60% (heavy rain).
+
+Thus, the inaccuracy is a game design, not a bug or issue.
+
 ## VR (Virtual Reality)
 
 ### Q: Where to get support for VR issues?
