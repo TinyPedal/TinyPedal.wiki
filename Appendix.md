@@ -1,4 +1,4 @@
-**This page provides additional supplement info.**
+**This page provides additional supplement info for used with TinyPedal.**
 
 ## LMU Track Sunrise & Sunset Reference Table
 
