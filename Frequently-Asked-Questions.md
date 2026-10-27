@@ -84,9 +84,9 @@ See [System Performance](User-Guide#system-performance) section in User Guide fo
 
 Since currently TinyPedal only utilizes CPU, it may not be compatible with G-Sync, especially when game is running in borderless or windowed mode. So it is possible that game may stutter if TinyPedal is running while G-Sync is enabled, as already reported by a number of users who running with G-Sync.
 
-Unfortunately, it is not possible for TinyPedal to support G-Sync.
+**See following performance discussion for more info and solutions:**
 
-For additional info and solution, see discussion: https://github.com/TinyPedal/TinyPedal/issues/233
+https://github.com/TinyPedal/TinyPedal/issues/233
 
 ### Q: How to prevent overlay from gaining focus over game window?
 
