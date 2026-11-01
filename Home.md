@@ -16,11 +16,12 @@ Welcome to **TinyPedal** project wiki.
 
 Community utilities and spin-off projects made by third party developers.
 
-* [ModernTinyPedals - modernized, redesigned interface, new tools](https://github.com/Keenny38/ModernTinyPedals)
+* [NeoPedal - Telemetry overlays and analysis tools](https://github.com/Keenny38/NeoPedal)
 
 ## Community Support
 
-* [rFactor 2 Forum Thread](https://forum.studio-397.com/index.php?threads/tinypedal-open-source-overlay-for-rf2-pacenotes-radar-ffb-deltabest-relative-fuel-calculator.71557/)
+* [rFactor 2 Forum - Development Thread](https://forum.studio-397.com/index.php?threads/tinypedal-open-source-overlay-for-rf2-pacenotes-radar-ffb-deltabest-relative-fuel-calculator.71557/)
+* [LMU Forum - User Sharing Thread](https://community.lemansultimate.com/index.php?threads/tinypedal-brand-logos-standings-relative-widget.5262/)
 
 ## Development
 
