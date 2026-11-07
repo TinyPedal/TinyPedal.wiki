@@ -204,7 +204,7 @@ TinyPedal does not natively support displaying overlay in VR.
 
 However there are some VR programs capable of projecting application windows into VR. Some known third party programs include `CrewChief`, `OpenKneeboard`, etc.
 
-It is also recommened to enable `Combined Mode` option from `Overlay` menu, which may improve performance and compatibility with `VR`.
+It is also recommended to enable `Combined Mode` option from `Overlay` menu, which may improve performance and compatibility with `VR`.
 
 ### Q: VR Compatibility is enabled but overlay doesn't appear in VR?
 
