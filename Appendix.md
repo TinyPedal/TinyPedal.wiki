@@ -71,15 +71,15 @@ All units in millimeter. Untested (guessed) values with question mark (?).\
 | ACC Grip Level | Equivalent Laps | Equivalent Percent |
 |:-:|:-:|:-:|
 | Green | 0+ | 0% |
-| Fast | 100+ | 70% |
+| Fast | 100+ | 50% |
 | Optimum | 500+ | 100% |
 
 | LMU Grip Level | Equivalent Laps | Equivalent Percent |
 |:-:|:-:|:-:|
 | Green | 0+ | 0% |
 | Light | 1000+ | 50% |
-| Medium |  2000+ | 70% |
-| Heavy (High) | 3000+ | 90% |
+| Medium |  1800+ | 70% |
+| Heavy (High) | 2400+ | 80% |
 | Saturated | 4000+ | 100% |
 
 | RF2 Grip Level | Equivalent Laps | Equivalent Percent |
