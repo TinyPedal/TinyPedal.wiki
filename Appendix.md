@@ -67,10 +67,10 @@ All units in millimeter. Untested (guessed) values with question mark (?).\
 > [!NOTE]
 > All data are rough estimate based on testing.
 
-| Rubber Coverage | Equivalent Grip | Equivalent Laps (LMU) | Equivalent Laps (RF2) |
-|:-:|:-:|:-:|:-:|
-| 0.0 (0%) | Green | 0+ | 0+ |
-| 0.25 (25%) | Light | 600+ | 300+ |
-| 0.5 (50%) | Medium |  1200+ | 600+ |
-| 0.75 (75%) | Heavy (High) | 2000+ (Median) | 1000+ (Median) |
-| 1.0 (100%) | Saturated | 4000+ | 2000+ |
+| Equivalent Grip | Equivalent Laps/Percent (LMU) | Equivalent Laps/Percent (RF2) |
+|:-:|:-:|:-:|
+| Green | 0+ (0%) | 0+ (0%) |
+| Light | 1000+ (50%) | 300+ (25%) |
+| Medium |  1500+ (70%) | 600+ (50%) |
+| Heavy (High) | 2000+  (90%, Median) | 1000+ (75%, Median) |
+| Saturated | 4000+ (100%) | 2000+ (100%) |
