@@ -41,7 +41,8 @@ All units in millimeter. Untested (guessed) values with question mark (?).\
 **Version** = target game version which data was last tested on.
 
 > [!CAUTION]
-> All data are based on in-game testing, values may change with game updates.
+> All data are based on in-game testing, values may change with game updates.\
+> Why no data from some vehicles? Because testing brake endurance is extremely time consuming and difficult, sometimes impossible.
 
 | HYPER | Max F | Max R | Fail F | Fail R | Eff F | Eff R | Var | Version |
 |-|-|-|-|-|-|-|-|-|
