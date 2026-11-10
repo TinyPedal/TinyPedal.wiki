@@ -79,6 +79,7 @@ All units in millimeter. Untested (guessed) values with question mark (?).\
 | Green | 0+ | 0% |
 | Light | 1000+ | 50% |
 | Medium |  1800+ | 70% |
+| N/A | 2000+ (Median) | 75% |
 | Heavy (High) | 2400+ | 80% |
 | Saturated | 4000+ | 100% |
 
