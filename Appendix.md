@@ -62,15 +62,29 @@ All units in millimeter. Untested (guessed) values with question mark (?).\
 | 911GT3R | 36 | 32 | 35 ? | 31 ? | 1 ? | 1 ? | ±0.1 | v1.4.3 |
 | AMG | 36 | 32 | 35 | 31 | 1 | 1 | ±0.1 | v1.4.3 |
 
-## LMU & RF2 Rubber Coverage Reference Table
+## Rubber Coverage Reference Table
 
 > [!NOTE]
 > All data are rough estimate based on testing.
 
-| Equivalent Grip | Equivalent Laps/Percent (LMU) | Equivalent Laps/Percent (RF2) |
+| ACC Grip Level | Equivalent Laps | Equivalent Percent |
 |:-:|:-:|:-:|
-| Green | 0+ (0%) | 0+ (0%) |
-| Light | 1000+ (50%) | 300+ (25%) |
-| Medium |  1500+ (70%) | 600+ (50%) |
-| Heavy (High) | 2000+  (90%, Median) | 1000+ (75%, Median) |
-| Saturated | 4000+ (100%) | 2000+ (100%) |
+| Green | 0+ | 0% |
+| Fast | 100+ | 70% |
+| Optimum | 500+ | 100% |
+
+| LMU Grip Level | Equivalent Laps | Equivalent Percent |
+|:-:|:-:|:-:|
+| Green | 0+ | 0% |
+| Light | 1000+ | 50% |
+| Medium |  1500+ | 70% |
+| Heavy (High) | 2000+ (Median) | 90% |
+| Saturated | 4000+ | 100% |
+
+| RF2 Grip Level | Equivalent Laps | Equivalent Percent |
+|:-:|:-:|:-:|
+| Green | 0+ | 0% |
+| Light | 300+ | 25% |
+| Medium | 600+ | 50% |
+| Heavy (High) | 1000+ (Median) | 75% |
+| Saturated | 2000+ | 100% |
