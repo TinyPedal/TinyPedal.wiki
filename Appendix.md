@@ -65,7 +65,8 @@ All units in millimeter. Untested (guessed) values with question mark (?).\
 ## Rubber Coverage Reference Table
 
 > [!NOTE]
-> All data are rough estimate based on testing.
+> All data are rough estimate based on testing.\
+> **Last updated: 2026/11/10**
 
 | ACC Grip Level | Equivalent Laps | Equivalent Percent |
 |:-:|:-:|:-:|
@@ -77,8 +78,8 @@ All units in millimeter. Untested (guessed) values with question mark (?).\
 |:-:|:-:|:-:|
 | Green | 0+ | 0% |
 | Light | 1000+ | 50% |
-| Medium |  1500+ | 70% |
-| Heavy (High) | 2000+ (Median) | 90% |
+| Medium |  2000+ | 70% |
+| Heavy (High) | 3000+ | 90% |
 | Saturated | 4000+ | 100% |
 
 | RF2 Grip Level | Equivalent Laps | Equivalent Percent |
