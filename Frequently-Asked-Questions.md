@@ -116,13 +116,19 @@ Fortunately, TinyPedal comes with a `System Performance` Widget, which helps use
 
 See [System Performance](User-Guide#system-performance) section in User Guide for details.
 
-**Notes on G-Sync (or similar issues):**
-
-Since currently TinyPedal only utilizes CPU, it may not be compatible with G-Sync, especially when game is running in borderless or windowed mode. So it is possible that game may stutter if TinyPedal is running while G-Sync is enabled, as already reported by a number of users who running with G-Sync.
-
 **See following performance discussion for more info and solutions:**
 
 https://github.com/TinyPedal/TinyPedal/issues/233
+
+### Q: Is TinyPedal compatible with G-Sync (or similar)?
+
+It may depend on game, screen setup, APP setting, etc. Generally, since TinyPedal only utilizes CPU, it may not be compatible with G-Sync.
+
+However, there are reports that G-Sync can work with TinyPedal on single-screen monitor (borderless) while `NVIDIA Surround` is enabled for game like `LMU`.
+
+**See following discussion for more info and solutions:**
+
+https://github.com/TinyPedal/TinyPedal/issues/344
 
 ### Q: How to prevent overlay from gaining focus over game window?
 
