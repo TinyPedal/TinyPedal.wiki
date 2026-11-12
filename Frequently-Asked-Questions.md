@@ -124,7 +124,7 @@ https://github.com/TinyPedal/TinyPedal/issues/233
 
 It may depend on game, screen setup, APP setting, etc. Generally, since TinyPedal only utilizes CPU, it may not be compatible with G-Sync.
 
-However, there are reports that G-Sync can work with TinyPedal on single-screen monitor (borderless) while `NVIDIA Surround` is enabled for game like `LMU`.
+However, there are reports that G-Sync can work with TinyPedal on single-screen monitor (borderless).
 
 **See following discussion for more info and solutions:**
 
