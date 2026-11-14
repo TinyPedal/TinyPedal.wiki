@@ -124,11 +124,11 @@ https://github.com/TinyPedal/TinyPedal/issues/233
 
 It may depend on game, screen setup, APP setting, etc. Generally, since TinyPedal only utilizes CPU, it may not be compatible with G-Sync.
 
-However, there are reports that G-Sync can work with TinyPedal on single-screen monitor (borderless).
+However, there are reports that G-Sync can work with TinyPedal on single or multi-screen.
 
-**See following discussion for more info and solutions:**
-
+**See following discussions for more info and solutions:**
 https://github.com/TinyPedal/TinyPedal/issues/344
+https://www.reddit.com/r/LeMansUltimateWEC/s/mjsgJV63N5
 
 ### Q: How to prevent overlay from gaining focus over game window?
 
