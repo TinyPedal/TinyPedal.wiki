@@ -27,7 +27,6 @@ Welcome to **TinyPedal** project wiki.
 
 This is a friendly list of community utilities and spin-off (forked) projects made by third party developers.
 
-> [!IMPORTANT]
-> TinyPedal project has **NO AFFILIATION** with any **Forked** or **Third-party developed** applications, and has **NO RESPONSIBILITY** for any issues found in **Forked** or **Third-party developed** applications.
+TinyPedal is **not affiliated** with, **nor responsible** for any issues found in **Forked** or **Third-party developed** applications.
 
 * [NeoPedal - Telemetry overlays and analysis tools](https://github.com/Keenny38/NeoPedal)

@@ -6,11 +6,11 @@ TinyPedal is a Free and Open Source telemetry overlay application that displays 
 
 The primary focus of TinyPedal project is on minimalist design, light-weight and efficiency, with extensive user customization, data analysis, and editing tools.
 
-TinyPedal is free software, anyone is free to download, use, modify, or distribute it under the terms of the [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html). See [License](/TinyPedal/TinyPedal#license) for more info.
+TinyPedal is free software, anyone is free to download, use, modify, or distribute it **under the terms of the [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html)**. See [License](/TinyPedal/TinyPedal#license) for more info.
 
 For a list of supported games, see [Requirements](/TinyPedal/TinyPedal#requirements).
 
-Note, TinyPedal project has **NO AFFILIATION** with any **Forked** or **Third-party developed** applications, and has **NO RESPONSIBILITY** for any issues found in **Forked** or **Third-party developed** applications.
+TinyPedal is **not affiliated** with, **nor responsible** for any issues found in **Forked** or **Third-party developed** applications.
 
 ### Q: Why TinyPedal?
 
@@ -110,7 +110,9 @@ Many features are designed for specific purposes, which may not be useful otherw
 
 ### Q: Game is stuttering, is TinyPedal using too much CPU?
 
-There are usually wild speculations on third party APPs that would cause game performance issue when game is stuttering.
+TinyPedal is highly optimized, and has very low CPU usage on its own, which generally does not cause performance issue.
+
+Most of the reported stuttering cases were usually found out to be caused by other reasons like: frame sync (g-sync), out of system memory, other heavy background apps, etc.
 
 Fortunately, TinyPedal comes with a `System Performance` Widget, which helps user to monitor `CPU` and `Memory` usage from both `TinyPedal` and `Operation System`. So if there is any game stuttering or performance issue, be sure to check out `System Performance` Widget first to rule out any unrelated performance issue that may be caused by other things.
 
