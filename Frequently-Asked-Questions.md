@@ -40,7 +40,15 @@ No, TinyPedal does not retrieve game data from external source or service on the
 
 Game API such as `Rest API` and `UDP API` are all accessed via `localhost` (loopback address) on your local PC.
 
-The only info that TinyPedal retrieves from the Internet is `TinyPedal's version updates` info from github API via `api.github.com`, which can be completely disabled via `Check For Updates On Startup` option in `Application` config dialog.
+The only info that TinyPedal retrieves from the Internet is `TinyPedal's version updates` info via github API (api.github.com), which was added due to frequent community requests. It can be completely disabled via `Check For Updates On Startup` option in `Application` config dialog.
+
+Feel free to check out [project source code](https://github.com/TinyPedal/TinyPedal) when in doubt.
+
+### Q: Does TinyPedal share or upload user data?
+
+No. TinyPedal does not share nor upload user data. There is no data upload function in TinyPedal.
+
+All user data stays on your local PC.
 
 Feel free to check out [project source code](https://github.com/TinyPedal/TinyPedal) when in doubt.
 
@@ -61,6 +69,12 @@ No, TinyPedal cannot crash game or cause game to malfunction. TinyPedal only rea
 ### Q: Can I get disconnected from multiplayer for using TinyPedal?
 
 No, TinyPedal does not interfere with game's multiplayer network connection in any way. TinyPedal only reads game API data, as mentioned above.
+
+### Q: Is it possible to auto-update TinyPedal?
+
+No, there is no auto-update function in TinyPedal, as designed.
+
+It is intended for user to manually check, verify, and decide whether to download and install new updates.
 
 ### Q: Some anti-virus detected potential malware in build files, are the files safe to use?
 
