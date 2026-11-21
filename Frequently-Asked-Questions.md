@@ -10,8 +10,6 @@ TinyPedal is free software, anyone is free to download, use, modify, or distribu
 
 For a list of supported games, see [Requirements](/TinyPedal/TinyPedal#requirements).
 
-TinyPedal is **not affiliated** with, **nor responsible** for any issues found in **Forked** or **Third-party developed** applications.
-
 ### Q: Why TinyPedal?
 
 The fundamental purpose of TinyPedal project is to create a racing simulation overlay application that is freely accessible to anyone.
@@ -23,6 +21,8 @@ More importantly, we created TinyPedal for fun, and we are happy to share with e
 ### Q: How to report issue, request feature, or contribute code?
 
 Please follow [Contributing Guidelines](https://github.com/TinyPedal/TinyPedal/blob/master/CONTRIBUTING.md) for how to report issue, request feature, or contribute code.
+
+Note, TinyPedal is **not affiliated** with, **nor responsible** for any issues found in **Forked** or **Third-party developed** applications.
 
 ### Q: Is TinyPedal project written by AI?
 
@@ -84,7 +84,7 @@ Alternatively, for those still hold doubts and worried about `false positive` re
 
 ### Q: Something doesn't work! Why don't you fix or do ...?!
 
-First of all, this is a **Non-profit**, **Free** and **Open Source** project.
+First of all, this is a **Nonprofit**, **Free** and **Open Source** project.
 
 **This program comes with ABSOLUTELY NO WARRANTY**, as stated in [GNU General Public License](https://www.gnu.org/licenses/gpl-3.0.html).
 
