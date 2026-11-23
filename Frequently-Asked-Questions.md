@@ -98,7 +98,7 @@ Ask nicely, be reasonable and respectful, and you may find what you are looking 
 
 ### Q: Why not make overlay "prettier", instead of simple texts and rectangles like from last century?
 
-Minimalist is the core design focus of this project from the beginning. Everything in this project is created to be simple, clear, and just enough for its purpose.
+Minimalist is the core design principle of this project from the beginning. Everything in this project is created to be simple, clear, and just enough for its purpose, hence "Tiny" in the name.
 
 The simple design helps keeping the program running efficiently, avoiding unnecessarily complex and bloating code, while also providing extensive and flexible customization. More importantly, it helps to keep this project maintainable in the long run.
 
