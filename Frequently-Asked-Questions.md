@@ -220,6 +220,9 @@ VR functionality can only be achieved via other third-party software, where we h
 
 Finally, currently there are very few developers here who are actually owning a VR device, which means it is impossible to help with testing or answering VR related questions. For this reason, it is recommended to seek help from other users who may be experienced with VR instead.
 
+**Please report any VR issue or comment feedback in following discussion:**
+https://github.com/TinyPedal/TinyPedal/issues/338
+
 ### Q: How to display overlay in VR?
 
 TinyPedal does not natively support displaying overlay in VR.
