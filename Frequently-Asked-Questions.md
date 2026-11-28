@@ -133,8 +133,7 @@ Fortunately, TinyPedal comes with a `System Performance` Widget, which helps use
 See [System Performance](User-Guide#system-performance) section in User Guide for details.
 
 **See following performance discussion for more info and solutions:**
-
-https://github.com/TinyPedal/TinyPedal/issues/233
+- https://github.com/TinyPedal/TinyPedal/issues/233
 
 ### Q: Is TinyPedal compatible with G-Sync (or similar)?
 
@@ -143,8 +142,8 @@ It may depend on game, screen setup, APP setting, etc. Generally, since TinyPeda
 However, there are reports that G-Sync can work with TinyPedal on single or multi-screen.
 
 **See following discussions for more info and solutions:**
-https://github.com/TinyPedal/TinyPedal/issues/344
-https://www.reddit.com/r/LeMansUltimateWEC/s/mjsgJV63N5
+- https://github.com/TinyPedal/TinyPedal/issues/344
+- https://www.reddit.com/r/LeMansUltimateWEC/s/mjsgJV63N5
 
 ### Q: How to prevent overlay from gaining focus over game window?
 
