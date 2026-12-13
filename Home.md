@@ -27,6 +27,7 @@ Welcome to **TinyPedal** project wiki.
 
 This is a friendly list of community utilities and spin-off (forked) projects made by third party developers.
 
-TinyPedal is **not affiliated** with, **nor responsible** for any issues found in **Forked** or **Third-party developed** applications.
+Note: TinyPedal is **not affiliated** with, **nor responsible** for any issues found in **Forked** or **Third-party developed** applications.
 
+* [rF2TinyBridge - draws TinyPedal's widgets inside the rFactor 2 frame through a D3D11 plugin](https://github.com/skracing2727/rF2TinyBridge)
 * [NeoPedal - Telemetry overlays and analysis tools](https://github.com/Keenny38/NeoPedal)
